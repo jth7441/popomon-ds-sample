@@ -37,7 +37,7 @@ export function Footer({ device = 'mobile', showSupportLinks, defaultOpen, onCon
     <footer className={cn('bg-bg-gray font-sans text-text-primary', pc ? 'w-full px-[60px] py-6' : 'w-[360px] max-w-full px-4 pt-4 pb-4', className)}>
       {showSupportLinks && !pc && (
         <nav className="flex justify-between pt-1 pb-6 text-[12px] leading-4">
-          {([['Report', '오류 신고'], ['idea', '서비스 제안'], ['campaign', '이벤트']] as const).map(([ic, t]) => (
+          {([['Report_Siren', '오류 신고'], ['idea', '서비스 제안'], ['campaign', '이벤트']] as const).map(([ic, t]) => (
             <a key={t} href="#" className="flex w-[106px] items-center gap-1 text-text-primary no-underline">
               <Icon name={ic} variant="filled" className="text-gray-350" />
               {t}

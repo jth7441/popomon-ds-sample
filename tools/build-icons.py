@@ -15,9 +15,11 @@ for style in ('stroke','filled'):
         inner=s[s.index('>',s.index('<svg'))+1:s.rindex('</svg>')]
         inner=re.sub(r'>\s+<','><',inner).strip()
         if x or y: inner=f'<g transform="translate({-x:g} {-y:g})">{inner}</g>'
-        # 한 가지 색만 쓰면 currentColor로 바꿔 글자색으로 칠할 수 있게 합니다
+        # 회색 한 가지만 쓰면 currentColor로 바꿔 글자색으로 칠할 수 있게 합니다.
+        # 브랜드 색 한 가지(찜 빨강·포인트 노랑·인플루언서 보라)는 Figma 색 그대로 둡니다.
         cs=paints(inner)
-        if len(cs)==1 and 'CURRENTCOLOR' not in cs and 'WHITE' not in cs and '#FFFFFF' not in cs:
+        gray=lambda c: re.fullmatch(r'#([0-9A-F]{2})\1\1',c) is not None and c!='#FFFFFF'
+        if len(cs)==1 and gray(next(iter(cs))):
             c=cs.pop(); inner=re.sub(r'((?:fill|stroke|stop-color)=")'+re.escape(c)+'"',r'\1currentColor"',inner,flags=re.I)
         ids=list(dict.fromkeys(re.findall(r' id="([^"]+)"',inner)))
         for i,idv in enumerate(ids):

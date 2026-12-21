@@ -25,7 +25,7 @@ src/
   styles/tokens.css   디자인 토큰 (Figma 변수와 1:1)
   styles/index.css    Tailwind 진입점
   components/         컴포넌트 + *.stories.tsx
-  assets/icons/       아이콘 SVG 151종: stroke/ · filled/ (Figma style 옵션과 같음, 단색은 currentColor)
+  assets/icons/       아이콘 SVG 142종: stroke/ · filled/ (Figma style 옵션과 같음, 단색은 currentColor)
   assets/graphics/    로고·SNS·카테고리 등 그래픽 SVG
   foundations/        토큰 문서 스토리
   Intro.mdx           Storybook 소개 페이지
