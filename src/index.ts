@@ -29,4 +29,3 @@ export * from './components/Popup/Popup';
 export * from './components/BottomSheet/BottomSheet';
 export * from './components/Feedback/Feedback';
 export * from './components/Footer/Footer';
-export * from './components/Mockup/Mockup';

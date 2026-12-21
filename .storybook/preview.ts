@@ -21,7 +21,7 @@ const preview: Preview = {
           [
             'Icons & Touch Area', 'Buttons', 'Textfields', 'Dropdown', 'Selections', 'Calendar', 'Chips & Badges',
             'Category', 'Status', 'Item', 'Tabs', 'Top Navigation', 'Bottom Navigation', 'Popup', 'Sheets', 'Toast',
-            'Tooltip', 'Notification', 'Loader', 'Footer', 'UI Components (MO)',
+            'Tooltip', 'Notification', 'Loader', 'Footer',
           ],
         ],
       },
