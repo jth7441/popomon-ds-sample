@@ -1,0 +1,8 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@source '../';
+
+@layer base {
+  html { font-family: var(--font-sans); color: var(--color-text-primary); -webkit-font-smoothing: antialiased; }
+}

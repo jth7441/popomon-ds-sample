@@ -1,0 +1,89 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="소개" />
+
+# Popomon UI
+
+포포몬 디자인 시스템(Figma **Design System** 파일)을 React 컴포넌트로 옮긴 Storybook입니다.
+왼쪽 목록은 Figma 페이지 순서와 같습니다. 각 컴포넌트 문서 위쪽에 Figma 원본 링크가 있습니다.
+
+## 기술 스택
+
+| 항목 | 사용 |
+| --- | --- |
+| UI | React 19 + TypeScript |
+| 스타일 | Tailwind CSS v4 (`@theme` 토큰) |
+| 글꼴 | Pretendard Variable |
+| 문서 | Storybook (react-vite) |
+
+## 디자인 토큰 쓰는 법
+
+토큰은 `src/styles/tokens.css` 한 파일에 있습니다. Tailwind 기본 색·반경·글자 크기는 꺼 두었기 때문에 **디자인 시스템 값만** 클래스로 쓸 수 있습니다.
+
+| Figma | Tailwind 클래스 | CSS 변수 |
+| --- | --- | --- |
+| `Text/Primary` | `text-text-primary` | `--color-text-primary` |
+| `Primary/default` | `bg-primary` · `text-primary` | `--color-primary` |
+| `Border/default` | `border-border-default` | `--color-border-default` |
+| `BG/gray` | `bg-bg-gray` | `--color-bg-gray` |
+| `Icon/Primary` | `text-icon-primary` | `--color-icon-primary` |
+| `PopomonGray/gray-250` | `bg-gray-250` | `--color-gray-250` |
+| `Spacing/space-16` | `p-4` · `gap-4` (4px 단위) | `--spacing` × 4 |
+| `Radius/radius-m` | `rounded-m` | `--radius-m` |
+| `Web/Body/B2_14` | `text-web-b2` | `--text-web-b2` |
+| `Mobile/Caption/C1_12` | `text-mo-c1` | `--text-mo-c1` |
+
+아이콘 색은 `Icon/*`를 씁니다. `Icon/Primary·Secondary·Tertiary·White`는 같은 단계의 `Text/*`와 같은 색이라, 옆 글자와 같은 단계를 고르면 색이 맞습니다. 선택된 아이콘은 `Primary/default`(`text-primary`)를 씁니다.
+
+```tsx
+<p className="text-web-b2 text-text-secondary">보조 설명</p>
+<div className="rounded-m border border-border-default bg-bg-white p-4">카드</div>
+```
+
+## 컴포넌트 쓰는 법
+
+```tsx
+import { Button, TextField, Icon } from '@popomon/ui';
+import '@popomon/ui/styles/index.css';
+
+<Button size="M" leftIcon="add">캠페인 등록</Button>
+<TextField label="이메일" placeholder="이메일을 입력해 주세요" />
+<Icon name="search" className="text-icon-primary" />
+```
+
+## Figma 컴포넌트와 코드 대응
+
+| Figma 세트 | 코드 |
+| --- | --- |
+| ButtonPrimary · ButtonSecondary | `Button` (`variant`) |
+| FloatingButton · FloatingBTN/Variant6 | `FloatingButton` (`kind`) |
+| Payment | `PaymentMethodButton` |
+| TextField | `TextField` |
+| Dropdown | `Dropdown` · `MoreMenu` |
+| Radio · Checkbox · CheckboxLabel · ToggleSwitch · Select | `Radio` · `Checkbox` · `ToggleSwitch` · `RadioMark` · `CheckboxMark` |
+| Date | `CalendarDate` |
+| Chip · ChannelBadge · ProfileBadge | `Chip` · `ChannelBadge` · `ProfileBadge` |
+| SNS · Wishlist · Icons | `SnsIcon` · `WishlistButton` · `Icon` · `IconButton` |
+| Category | `CategoryIcon` |
+| Recommend | `Recommend` |
+| CampaignItem/Default · /Platinum · /Rec · SelectionBadge · CountryFlags | `CampaignItem` · `CampaignItemPlatinum` · `CampaignItemRec` (`platform`) · `SelectionBadge` · `CountryFlags` |
+| Tabs · TabGroup · TabItem · SegmentedControl | `Tab` · `TabGroup` · `SegmentedControl` |
+| NaviTop · PageHeader · NaviTopPC · NaviTopPC/SubMenu · Navigation | `NaviTop` · `PageHeader` · `NaviTopPC` (`user`, `menus[].children`) · `MobileNavigation` |
+| NaviItemMO · NaviItemPC · BottomNav | `NaviItem` (`device`) · `BottomNav` |
+| Popup · popup/Variant3 | `Popup` |
+| bottomsheet | `BottomSheet` |
+| Toast · Tooltip · Notification · Loader | `Toast` · `Tooltip` · `Notification` · `Loader` |
+| Footer | `Footer` |
+| SponsorshipHistory | `SponsorshipCount` |
+| iOS Status Bar · iOS/Indicator · Glass | `IosStatusBar` · `IosHomeIndicator` · `GlassSurface` |
+
+## 그래픽 자산
+
+로고·SNS·카테고리·결제 로고 같은 그림은 Figma에서 그대로 추출한 SVG입니다(`src/assets/graphics`).
+아이콘 151종은 `src/assets/icons/stroke`와 `src/assets/icons/filled`에 있습니다(Figma `Icons/<이름>` 세트의 `style=Stroke|Filled`). `<Icon name="home" variant="filled" />`처럼 고르고, 단색 아이콘은 `currentColor`라 글자색으로 칠할 수 있습니다.
+
+## 알아 둘 점
+
+- 채널 배지·프로필 배지의 브랜드 색은 Figma에 변수가 없어 컴포넌트 안에 값으로 들어 있습니다(`CHANNEL_BADGE`, `PROFILE_BADGE`).
+- 버튼 아이콘 크기(M 20 · S/XS 16)는 Figma에 L(24)만 있어 비율로 정했습니다.
+- `NaviTopPC`의 프로필 사진은 `avatarSrc`로 넣고, 없으면 이름 첫 글자로 표시됩니다.

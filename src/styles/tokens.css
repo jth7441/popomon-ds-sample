@@ -1,0 +1,158 @@
+/*
+ * Popomon 디자인 토큰 (Tailwind v4 @theme)
+ * 출처: Figma "Design System" 파일의 Variables / Text Styles
+ *   Color Primitives · Color Semantic · Color Grade · Spacing · Radius
+ *
+ * 이름 규칙: Figma 변수 경로를 소문자-케밥으로 바꾼 것
+ *   Text/Primary        → --color-text-primary      → text-text-primary
+ *   BG/gray             → --color-bg-gray           → bg-bg-gray
+ *   Border/default      → --color-border-default    → border-border-default
+ *   Primary/default     → --color-primary           → bg-primary
+ *   PopomonGray/gray-250→ --color-gray-250          → bg-gray-250
+ */
+@theme {
+  /* Tailwind 기본 팔레트·반경은 쓰지 않습니다. 디자인 시스템 값만 쓰도록 초기화 */
+  --color-*: initial;
+  --radius-*: initial;
+  --text-*: initial;
+
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+
+  /* ---------- Color Primitives ---------- */
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-purple-50: #f4f2ff;
+  --color-purple-100: #ebe6ff;
+  --color-purple-200: #d6ccff;
+  --color-purple-300: #c2b3ff;
+  --color-purple-400: #ae9afe;
+  --color-purple-500: #9980fe;
+  --color-purple-600: #8567fe;
+  --color-purple-700: #714dfe;
+  --color-purple-800: #5d34fe;
+
+  --color-yellow-100: #fff7cc;
+  --color-yellow-200: #fff099;
+  --color-yellow-300: #ffd700;
+
+  --color-white: #ffffff;
+  --color-gray-100: #fcfcfc;
+  --color-gray-150: #f5f5f5;
+  --color-gray-200: #efefef;
+  --color-gray-250: #e8e8e8;
+  --color-gray-300: #dfdfdf;
+  --color-gray-350: #c8c8c8;
+  --color-gray-400: #b7b7b7;
+  --color-gray-450: #949494;
+  --color-gray-500: #777777;
+  --color-gray-550: #616161;
+  --color-gray-600: #555555;
+  --color-gray-650: #3f3f3f;
+  --color-gray-700: #383838;
+  --color-gray-750: #2a2a2a;
+  --color-gray-800: #1f1f1f;
+  --color-gray-850: #1a1a1a;
+  --color-gray-900: #111111;
+  --color-black: #000000;
+
+  --color-red-warning: #ff5656;
+  --color-green-positive: #06be34;
+  --color-orange-noti: #ff4f17;
+  --color-point-pink: #ff6384;
+  --color-blue-click: #007aff;
+
+  /* ---------- Color Semantic ---------- */
+  --color-text-primary: var(--color-gray-750);
+  --color-text-secondary: var(--color-gray-550);
+  --color-text-tertiary: var(--color-gray-400);
+  --color-text-white: var(--color-white);
+
+  --color-bg-white: var(--color-white);
+  --color-bg-gray: var(--color-gray-150);
+  --color-bg-bluegray: #f2f3f7;
+  --color-bg-red-warning: #fff6f6;
+  --color-bg-green-positive: #f2fbf5;
+  --color-bg-orange-noti: #fff6f3;
+  --color-bg-blue-click: #f2f8ff;
+  --color-bg-point-pink: #fff0f3;
+
+  /* 아이콘: 같은 단계의 Text 색을 따릅니다 (Figma Icon/*) */
+  --color-icon-primary: var(--color-text-primary);
+  --color-icon-secondary: var(--color-text-secondary);
+  --color-icon-tertiary: var(--color-text-tertiary);
+  --color-icon-white: var(--color-text-white);
+
+  --color-border-default: var(--color-gray-250);
+  --color-border-secondary: var(--color-gray-300);
+  --color-border-active: var(--color-purple-700);
+
+  --color-primary: var(--color-purple-700);
+  --color-primary-pressed: var(--color-purple-800);
+  --color-primary-disabled: var(--color-purple-100);
+
+  --color-ad-text: var(--color-purple-700);
+  --color-ad-bg-line: var(--color-purple-700);
+  --color-ad-bg: var(--color-purple-50);
+  --color-ad-connect2: #5246ff;
+
+  /* ---------- Color Grade (지수 컬러) ---------- */
+  --color-grade-normal: #ff6058;   /* 일반 */
+  --color-grade-semi-1: #ff745e;   /* 준최1 */
+  --color-grade-semi-2: #ff8262;
+  --color-grade-semi-3: #ff9066;
+  --color-grade-semi-4: #ff9e6b;
+  --color-grade-semi-5: #ffac6f;
+  --color-grade-semi-6: #ffb973;
+  --color-grade-semi-7: #ffc778;
+  --color-grade-opt-1: #e8c875;    /* 최적1 */
+  --color-grade-opt-2: #cfc872;
+  --color-grade-opt-3: #bec77d;
+  --color-grade-opt-4: #9ac76b;
+  --color-grade-opt-5: #80c768;
+  --color-grade-opt-6: #66c665;
+  --color-grade-opt-7: #059669;
+
+  /* ---------- Spacing ----------
+   * Tailwind 기본 4px 배수 스케일을 그대로 씁니다.
+   * Figma space-4 = p-1, space-8 = p-2, space-12 = p-3, space-16 = p-4 … space-120 = p-30
+   */
+  --spacing: 4px;
+
+  /* ---------- Radius ---------- */
+  --radius-2xs: 2px;
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-l: 12px;
+  --radius-xl: 16px;
+  --radius-full: 999px;
+
+  /* ---------- Typography (Figma Text Styles) ----------
+   * 사용: className="text-web-h1"  → 32px / 40px / Bold
+   */
+  --text-web-h1: 32px;  --text-web-h1--line-height: 40px;  --text-web-h1--font-weight: 700;
+  --text-web-h2: 26px;  --text-web-h2--line-height: 34px;  --text-web-h2--font-weight: 700;
+  --text-web-h3: 22px;  --text-web-h3--line-height: 30px;  --text-web-h3--font-weight: 700;
+  --text-web-t1: 18px;  --text-web-t1--line-height: 26px;  --text-web-t1--font-weight: 700;
+  --text-web-t2: 16px;  --text-web-t2--line-height: 24px;  --text-web-t2--font-weight: 700;
+  --text-web-b1: 16px;  --text-web-b1--line-height: 24px;  --text-web-b1--font-weight: 400;
+  --text-web-b2: 14px;  --text-web-b2--line-height: 20px;  --text-web-b2--font-weight: 400;
+  --text-web-c1: 13px;  --text-web-c1--line-height: 18px;  --text-web-c1--font-weight: 400;
+  --text-web-c2: 13px;  --text-web-c2--line-height: 18px;  --text-web-c2--font-weight: 700;
+  --text-web-c3: 12px;  --text-web-c3--line-height: 16px;  --text-web-c3--font-weight: 400;
+
+  --text-mo-h1: 24px;  --text-mo-h1--line-height: 32px;  --text-mo-h1--font-weight: 700;
+  --text-mo-h2: 20px;  --text-mo-h2--line-height: 28px;  --text-mo-h2--font-weight: 700;
+  --text-mo-h3: 18px;  --text-mo-h3--line-height: 26px;  --text-mo-h3--font-weight: 700;
+  --text-mo-t1: 16px;  --text-mo-t1--line-height: 24px;  --text-mo-t1--font-weight: 700;
+  --text-mo-t2: 14px;  --text-mo-t2--line-height: 20px;  --text-mo-t2--font-weight: 700;
+  --text-mo-b1: 16px;  --text-mo-b1--line-height: 24px;  --text-mo-b1--font-weight: 400;
+  --text-mo-b2: 14px;  --text-mo-b2--line-height: 20px;  --text-mo-b2--font-weight: 400;
+  --text-mo-c1: 12px;  --text-mo-c1--line-height: 16px;  --text-mo-c1--font-weight: 400;
+  --text-mo-c2: 12px;  --text-mo-c2--line-height: 16px;  --text-mo-c2--font-weight: 700;
+  --text-mo-c3: 11px;  --text-mo-c3--line-height: 14px;  --text-mo-c3--font-weight: 400;
+
+  /* Figma 컴포넌트에 쓰인 스타일 밖의 작은 글자 */
+  --text-micro: 8px;  --text-micro--line-height: 10px;  --text-micro--font-weight: 600;
+  --text-xs10: 10px;  --text-xs10--line-height: 12px;
+}
