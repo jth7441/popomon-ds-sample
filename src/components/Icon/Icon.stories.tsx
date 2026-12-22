@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState } from 'react';
+import { useState, type ComponentType } from 'react';
 import { Icon, iconNames, iconVariants, type IconName, type IconVariant } from './Icon';
 import { iconData } from './iconData';
+import { IconButton, SNS_CHANNELS, SnsIcon, WishlistButton, type SnsIconProps } from '../SnsIcon/SnsIcon';
 import { figmaDoc } from '../../lib/figma';
 
 type Entry = { color: boolean };
@@ -11,13 +12,14 @@ const isMulti = (n: IconName, v: IconVariant) => {
 };
 
 const meta = {
-  title: 'Foundations/Icons',
+  title: 'Foundations/Icons & Touch Area',
   component: Icon,
+  subcomponents: { SnsIcon, WishlistButton, IconButton } as Record<string, ComponentType<any>>,
   parameters: {
     docs: {
       description: {
         component: figmaDoc(
-          `일반 아이콘 ${iconNames.length}종의 목록과 쓰는 법입니다. SNS 채널 아이콘·찜 버튼·터치 영역 버튼(IconButton)은 Components › Icons & Touch Area에 있습니다. ` +
+          `Figma Icons & Touch Area 페이지의 일반 아이콘 ${iconNames.length}종, SNS 채널 아이콘, 찜 버튼, 터치 영역 버튼(IconButton)입니다. ` +
             '이름은 Figma의 `Icons/<이름>` 세트와 같습니다(콜론은 `-`). ' +
             `아이콘마다 Figma \`style\` 옵션처럼 \`variant="stroke"\`(선)와 \`variant="filled"\`(채움)가 있습니다. 기본값은 stroke입니다. ` +
             '단색 아이콘은 `currentColor`를 써서 글자색으로 칠합니다. 색은 `text-icon-primary`·`text-icon-secondary`·`text-icon-tertiary`·`text-icon-white`(옆 글자와 같은 단계), 선택된 아이콘은 `text-primary`를 씁니다. ' +
@@ -121,4 +123,53 @@ export const AllIcons: Story = {
   name: '전체 아이콘',
   render: () => <Gallery />,
   parameters: { layout: 'padded' },
+};
+
+export const Sns: StoryObj<SnsIconProps> = {
+  name: 'SNS 채널',
+  args: { channel: 'Instagram', active: true, size: 24 },
+  argTypes: {
+    channel: { control: 'select', options: SNS_CHANNELS },
+    active: { control: 'boolean' },
+  },
+  parameters: {
+    controls: { include: ['channel', 'active', 'size'] },
+    docs: { description: { story: figmaDoc('SNS·커머스 채널 아이콘(24). `active={false}`면 회색 버전입니다(있는 채널만).', '2012:20320') } },
+  },
+  render: ({ channel, active, size }) => <SnsIcon channel={channel} active={active} size={size} />,
+};
+
+export const SnsAll: Story = {
+  name: 'SNS 전체 채널',
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div className="grid gap-3">
+      <div className="flex flex-wrap gap-3">{SNS_CHANNELS.map((c) => <SnsIcon key={c} channel={c} />)}</div>
+      <div className="flex flex-wrap gap-3">{SNS_CHANNELS.map((c) => <SnsIcon key={c} channel={c} active={false} />)}</div>
+    </div>
+  ),
+};
+
+export const Wishlist: Story = {
+  name: 'WishlistButton (찜)',
+  parameters: { controls: { disable: true }, docs: { description: { story: figmaDoc('찜하기 토글. 눌러서 켜고 끕니다.', '5357:57256') } } },
+  render: () => (
+    <div className="flex gap-3">
+      <WishlistButton defaultActive />
+      <WishlistButton />
+    </div>
+  ),
+};
+
+export const TouchArea: Story = {
+  name: 'IconButton (터치 영역)',
+  parameters: { controls: { disable: true }, docs: { description: { story: '40×40 버튼 안에 24 아이콘을 넣습니다.' } } },
+  render: () => (
+    <div className="flex gap-1">
+      <IconButton icon="search" label="검색" />
+      <IconButton icon="Comment" label="메시지" />
+      <IconButton icon="alarm_On" label="알림" />
+      <IconButton icon="menu" label="메뉴" />
+    </div>
+  ),
 };

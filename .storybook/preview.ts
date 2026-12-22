@@ -16,10 +16,10 @@ const preview: Preview = {
       storySort: {
         order: [
           '소개',
-          'Foundations', ['Tokens', 'Icons'],
+          'Foundations', ['Tokens', 'Icons & Touch Area'],
           'Components',
           [
-            'Icons & Touch Area', 'Buttons', 'Textfields', 'Dropdown', 'Selections', 'Calendar', 'Chips & Badges',
+            'Buttons', 'Textfields', 'Dropdown', 'Selections', 'Calendar', 'Chips & Badges',
             'Category', 'Status', 'Item', 'Tabs', 'Top Navigation', 'Bottom Navigation', 'Popup', 'Sheets', 'Toast',
             'Tooltip', 'Notification', 'Loader', 'Footer',
           ],
