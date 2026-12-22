@@ -3,11 +3,10 @@ import { cn } from '../../lib/cn';
 import { Graphic } from '../../lib/Graphic';
 import { Icon } from '../Icon/Icon';
 
-/** 회색(off) 버전이 있는 채널 */
-const HAS_OFF = ['Clip', 'Instagram', 'NaverBlog', 'Reels', 'Shorts', 'Threads', 'Tiktok', 'Xiao', 'Youtube'] as const;
+/** Figma `SNS` 세트에 놓인 순서 */
 export const SNS_CHANNELS = [
-  ...HAS_OFF,
-  'Coupang', 'Musinsa', 'NaverMate', 'NaverPlace', 'NaverReservation', 'Oliveyoung', 'SmartStore',
+  'Instagram', 'NaverBlog', 'Youtube', 'Clip', 'Reels', 'Threads', 'Shorts', 'Xiao', 'Tiktok', 'NaverMate',
+  'SmartStore', 'Musinsa', 'Coupang', 'Oliveyoung', 'NaverPlace', 'NaverReservation',
 ] as const;
 export type SnsChannel = (typeof SNS_CHANNELS)[number];
 
@@ -19,7 +18,7 @@ const LABEL: Record<SnsChannel, string> = {
 
 export interface SnsIconProps {
   channel: SnsChannel;
-  /** false면 회색(연결 안 됨). 회색 버전이 없는 채널은 그대로 */
+  /** false면 회색(연결 안 됨) */
   active?: boolean;
   /** 크기(px), 기본 24 */
   size?: number;
@@ -28,8 +27,7 @@ export interface SnsIconProps {
 
 /** SNS·커머스 채널 아이콘. Figma `SNS`(2012:20320) */
 export function SnsIcon({ channel, active = true, size = 24, className }: SnsIconProps) {
-  const off = !active && (HAS_OFF as readonly string[]).includes(channel);
-  return <Graphic name={`sns/${channel}${off ? '-off' : ''}`} width={size} label={LABEL[channel]} className={className} />;
+  return <Graphic name={`sns/${channel}${active ? '' : '-off'}`} width={size} label={LABEL[channel]} className={className} />;
 }
 
 export interface WishlistButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onChange'> {

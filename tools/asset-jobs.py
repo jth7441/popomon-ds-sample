@@ -55,9 +55,6 @@ for v in F['19747:526']['v']:
     a=v['a']; add('19747:526',{'file':f"recommend/{a['level'].lower()}-{a['device'].lower()}.svg",'gid':mj(v['n']),'rect':v['r'],'exclude':[mj(s) for s in ['매우추천','추천','보통','비추천']]})
 # 알림 앱 아이콘
 v=V('20436:132','theme=White'); x,y,w,h=v['r']; add('20436:132',{'file':'notification/app-icon.svg','rect':[x+14,y+13,40,40]})
-# iOS 목업
-for cid,fn in [('1998:10155','mockup/ios-status-bar.svg'),('19757:32','mockup/ios-home-indicator.svg')]:
-    v=F[cid]['v'][0]; add(cid,{'file':fn,'gid':mj(v['n']),'rect':v['r']})
 # 찜
 for v in F['5357:57256']['v']:
     add('5357:57256',{'file':f"wishlist/{'on' if v['a']['active']=='true' else 'off'}.svg",'gid':mj(v['n']),'rect':v['r']})

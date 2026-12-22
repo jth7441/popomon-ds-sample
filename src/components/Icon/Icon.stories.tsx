@@ -134,7 +134,7 @@ export const Sns: StoryObj<SnsIconProps> = {
   },
   parameters: {
     controls: { include: ['channel', 'active', 'size'] },
-    docs: { description: { story: figmaDoc('SNS·커머스 채널 아이콘(24). `active={false}`면 회색 버전입니다(있는 채널만).', '2012:20320') } },
+    docs: { description: { story: figmaDoc('SNS·커머스 채널 아이콘(24). `active={false}`면 회색 버전입니다.', '2012:20320') } },
   },
   render: ({ channel, active, size }) => <SnsIcon channel={channel} active={active} size={size} />,
 };

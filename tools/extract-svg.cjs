@@ -37,7 +37,8 @@ const {chromium}=require('playwright');const fs=require('fs');const path=require
   return r;},jobs);
  let ok=0;
  for(const x of res){if(x.err){console.log('ERR',x.file,x.err);continue}
-  let s=x.svg.replace(/ id="[^"]*"/g,m=>/(clip|mask|paint|filter|pattern|image|linear|radial)/i.test(m)?m:'');
+  const used=new Set([...x.svg.matchAll(/url\(#([^)]+)\)|href="#([^"]+)"/g)].map(m=>m[1]||m[2]));
+  let s=x.svg.replace(/ id="([^"]*)"/g,(m,id)=>used.has(id)?m:''); // 다른 곳에서 참조하는 id는 남겨야 그림이 안 깨짐
   // 단색이면 currentColor
   const job=jobs.find(j=>j.file===x.file);
   const i0=s.indexOf('</defs>');const head=i0>=0?s.slice(0,i0):'';let bodyS=i0>=0?s.slice(i0):s;
