@@ -6,7 +6,7 @@ import { figmaDoc } from '../../lib/figma';
 const meta = {
   title: 'Components/Chips & Badges/ProfileBadge',
   component: ProfileBadge,
-  parameters: { docs: { description: { component: figmaDoc('프로필에 붙는 인증·등급 배지. 아래 4개(Rster~Jlife)는 제휴 교육 배지로 색이 다릅니다.', '19773:190') } } },
+  parameters: { docs: { description: { component: figmaDoc('프로필에 표시되는 인증·등급 배지입니다. 아래 4종(Rster~Jlife)은 제휴 교육 배지로 별도 색상을 사용합니다.', '19773:190') } } },
   args: { type: 'Profile' },
 } satisfies Meta<typeof ProfileBadge>;
 export default meta;
@@ -23,7 +23,7 @@ export const All: Story = {
 };
 export const Sponsorship: Story = {
   name: 'SponsorshipCount (후원 이력)',
-  parameters: { docs: { description: { story: figmaDoc('후원(협찬) 이력 횟수. 노쇼는 빨간색.', '2077:3847') } } },
+  parameters: { docs: { description: { story: figmaDoc('후원(협찬) 이력 횟수를 표시하는 배지입니다. 노쇼 이력은 빨간색으로 강조합니다.', '2077:3847') } } },
   render: () => (
     <div className="flex gap-2">
       <SponsorshipCount count={34} />

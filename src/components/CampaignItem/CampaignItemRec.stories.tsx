@@ -9,7 +9,7 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: figmaDoc('추천 영역 가로 카드. `platform` pc 420 · mobile 328 (썸네일 90 · 88). 실구매가는 PC만 있습니다.', '21038:5764'),
+        component: figmaDoc('추천 영역 가로 카드입니다. `platform`은 pc(420, 썸네일 90)·mobile(328, 썸네일 88)을 지원하며, 실구매가는 PC에서만 노출됩니다.', '21038:5764'),
       },
     },
   },
@@ -38,7 +38,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Mobile: Story = {};
 export const PC: Story = {
-  args: { platform: 'pc', channels: ['Blog', 'ReceiptReview'], type: '방문형', title: '[부산/해운대]풀빌라 호텔', description: '불스원샷 DPF 클리너불스원샷 DPF 클리너불스원샷 DPF 클리너' },
+  args: { platform: 'pc', channels: ['Blog', 'ReceiptReview'], type: '방문형', title: '[부산/해운대] 풀빌라 호텔', description: '오션뷰 풀빌라 1박 숙박 및 조식 2인 체험권' },
 };
 
 export const Options: Story = {
@@ -47,7 +47,7 @@ export const Options: Story = {
   render: (args) => (
     <div className="flex flex-col items-start gap-10">
       <CampaignItemRec {...args} platform="mobile" />
-      <CampaignItemRec {...args} platform="pc" channels={['Blog', 'ReceiptReview']} type="방문형" title="[부산/해운대]풀빌라 호텔" />
+      <CampaignItemRec {...args} platform="pc" channels={['Blog', 'ReceiptReview']} type="방문형" title="[부산/해운대] 풀빌라 호텔" />
     </div>
   ),
 };

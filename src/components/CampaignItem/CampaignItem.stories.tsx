@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component: figmaDoc(
-          '메인 리스트 캠페인 카드. `platform` pc 280 · mobile 156. 원형 뱃지(`selection`)·국기(`countries`)·실구매가(`price`)는 값을 넣으면 보입니다.',
+          '메인 리스트 캠페인 카드입니다. `platform`은 pc(280)·mobile(156)을 지원하며, 원형 배지(`selection`)·국기(`countries`)·실구매가(`price`)는 값을 넣을 때만 표시됩니다.',
           '21033:3937',
         ),
       },

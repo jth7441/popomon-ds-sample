@@ -6,7 +6,7 @@ import { figmaDoc } from '../../lib/figma';
 const meta = {
   title: 'Components/Buttons/PaymentMethodButton',
   component: PaymentMethodButton,
-  parameters: { docs: { description: { component: figmaDoc('결제 수단 선택 버튼(150×44).', '19781:166') } } },
+  parameters: { docs: { description: { component: figmaDoc('결제 수단 선택 버튼(150×44)입니다.', '19781:166') } } },
   args: { method: 'card', selected: false, disabled: false },
 } satisfies Meta<typeof PaymentMethodButton>;
 export default meta;

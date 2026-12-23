@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 const meta = {
   title: 'Foundations/Tokens',
-  parameters: { layout: 'padded', docs: { description: { component: 'Figma 변수와 텍스트 스타일을 Tailwind v4 `@theme` 토큰으로 옮긴 값입니다. 원본 파일: `src/styles/tokens.css`' } } },
+  parameters: { layout: 'padded', docs: { description: { component: 'Figma 변수와 텍스트 스타일을 Tailwind v4 토큰으로 옮긴 값입니다. 원본 파일: `src/styles/tokens.css`' } } },
 } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -63,14 +63,16 @@ export const Colors: Story = {
     <div className="grid max-w-[960px] gap-8 font-sans">
       <section>
         <h2 className="mb-3 text-web-h3">Semantic</h2>
-        <p className="mb-4 text-web-b2 text-text-secondary">화면에는 이 이름을 씁니다. 값은 Primitive를 가리킵니다.</p>
+        <p className="mb-4 text-web-b2 text-text-secondary">실제 화면에는 Semantic 토큰을 우선 사용합니다. 각 값은 아래 Primitive 팔레트를 참조합니다.</p>
         {SEMANTIC.map(([g, rows]) => (
           <div key={g} className="mb-5">
             <h3 className="mb-2 text-web-t2">{g}</h3>
             {g === 'Icon' && (
-              <p className="mb-2 text-web-b2 text-text-secondary">
-                아이콘 색 규칙: Icon/*는 같은 단계의 Text/*와 같은 색입니다. 옆 글자와 같은 단계를 고르면 색이 맞습니다(예: 보조 글자 옆 아이콘 → Icon/Secondary). 선택·활성 아이콘은 Primary/default(<code>text-primary</code>)를 씁니다. 팔레트 값(<code>text-gray-700</code> 등)을 아이콘에 직접 쓰지 않습니다.
-              </p>
+              <ul className="mb-3 list-disc space-y-1 pl-4 text-web-b2 text-text-secondary">
+                <li><strong>기본</strong>: 옆 글자(<code>Text/*</code>)와 같은 단계의 <code>Icon/*</code>을 사용합니다. (예: 보조 글자 옆 → <code>Icon/Secondary</code>)</li>
+                <li><strong>선택·활성</strong>: <code>Primary/default</code>(<code>text-primary</code>)를 사용합니다.</li>
+                <li><strong>금지</strong>: <code>text-gray-700</code> 같은 기본 팔레트 값은 아이콘에 직접 쓰지 않습니다.</li>
+              </ul>
             )}
             <table className="w-full border-collapse text-web-b2">
               <thead><tr className="text-left text-web-c3 text-text-tertiary"><th className="w-14 py-1" /><th>Figma 변수</th><th>CSS 변수</th><th>Tailwind 예</th><th>가리키는 값</th></tr></thead>
@@ -127,7 +129,7 @@ const TYPE: [string, [string, string, string][]][] = [
 export const Typography: Story = {
   render: () => (
     <div className="grid max-w-[960px] gap-8 font-sans">
-      <p className="text-web-b2 text-text-secondary">글꼴은 Pretendard. 클래스 하나로 크기·줄높이·굵기가 함께 적용됩니다.</p>
+      <p className="text-web-b2 text-text-secondary">글꼴은 Pretendard를 사용하며, 클래스 하나로 크기·줄높이·굵기가 함께 적용됩니다.</p>
       {TYPE.map(([g, rows]) => (
         <section key={g}>
           <h2 className="mb-3 text-web-h3">{g}</h2>

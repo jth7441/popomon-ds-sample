@@ -7,9 +7,9 @@ import { figmaDoc } from '../../lib/figma';
 const meta = {
   title: 'Components/Popup',
   component: Popup,
-  parameters: { docs: { description: { component: figmaDoc('확인 팝업. 버튼 1개 · 2개. 제목 1줄, 본문 2줄을 권장합니다. Esc로 닫힙니다.', '1:40498') } } },
+  parameters: { docs: { description: { component: figmaDoc('확인 팝업입니다. 버튼 1개·2개 구성을 지원하며 제목 1줄, 본문 2줄을 권장합니다. Esc 키로 닫을 수 있습니다.', '1:40498') } } },
   argTypes: { title: { control: 'text' }, description: { control: 'text' }, cancelLabel: { control: 'text' }, emphasizeConfirm: { control: 'boolean' } },
-  args: { title: '텍스트 최대 1줄', description: '텍스트를 입력해주세요. 최대2줄을 권장합니다.', confirmLabel: '버튼명', modal: false, onClose: () => {} },
+  args: { title: '텍스트 최대 1줄', description: '텍스트를 입력해 주세요. 최대 2줄을 권장합니다.', confirmLabel: '버튼명', modal: false, onClose: () => {} },
 } satisfies Meta<typeof Popup>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -19,7 +19,7 @@ export const Playground: Story = {};
 export const OneButton: Story = { name: '버튼 1개' };
 export const TwoButtons: Story = { name: '버튼 2개', args: { cancelLabel: '버튼명' } };
 export const Membership: Story = {
-  name: '예시: 멤버십 권한 부족(popup/Variant3)',
+  name: '예시: 멤버십 권한 부족',
   args: { title: '멤버십 권한 부족', description: '데이터 분석 지표 확인을 위해서\n멤버십 구매가 필요합니다.', confirmLabel: '멤버십 구매하기' },
 };
 export const AsModal: Story = {

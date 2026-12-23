@@ -5,7 +5,7 @@ import { figmaDoc } from '../../lib/figma';
 const meta = {
   title: 'Components/Selections/ToggleSwitch',
   component: ToggleSwitch,
-  parameters: { docs: { description: { component: figmaDoc('즉시 켜고 끄는 설정(35×20). 켜짐은 Green-Positive.', '1:40405') } } },
+  parameters: { docs: { description: { component: figmaDoc('설정을 즉시 켜고 끄는 토글 스위치(35×20)입니다. 켜짐 상태에는 Green-Positive 색상을 사용합니다.', '1:40405') } } },
   args: { 'aria-label': '알림 받기', defaultChecked: true, disabled: false },
 } satisfies Meta<typeof ToggleSwitch>;
 export default meta;

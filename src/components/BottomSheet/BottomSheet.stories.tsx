@@ -8,7 +8,7 @@ import { figmaDoc } from '../../lib/figma';
 const meta = {
   title: 'Components/Sheets',
   component: BottomSheet,
-  parameters: { docs: { description: { component: figmaDoc('바텀시트(360). 제목 + 닫기, 내용 영역, 아래 주 버튼.', '1:40752') } } },
+  parameters: { docs: { description: { component: figmaDoc('모바일 바텀시트(360px)입니다. 상단 제목·닫기 버튼, 본문 영역, 하단 주 버튼으로 구성됩니다.', '1:40752') } } },
   args: { title: '타이틀', actionLabel: '확인', modal: false, onClose: () => {} },
 } satisfies Meta<typeof BottomSheet>;
 export default meta;

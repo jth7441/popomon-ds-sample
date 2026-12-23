@@ -9,7 +9,7 @@ const meta = {
     docs: {
       description: {
         component: figmaDoc(
-          '화면 오른쪽 아래에 떠 있는 48px 원형 버튼. `aiRegister`는 Figma에서 세트 밖에 있던 `FloatingBTN/Variant6`(11297:204111)입니다.',
+          '화면 오른쪽 아래에 고정되는 48px 원형 플로팅 버튼입니다. `kind`로 톡상담·캠페인·AI 간편 등록(`aiRegister`)·위로가기·홈·고객센터·채널 버튼을 선택합니다.',
           '8940:125417',
         ),
       },

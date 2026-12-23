@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component: figmaDoc(
-          '커넥트관(플래티넘) 가로 카드. `platform` pc 435 · mobile 328. PC는 남은 기간이 아래 줄 오른쪽에 나옵니다. 실구매가는 PC만 있습니다.',
+          '커넥트관(플래티넘) 가로 카드입니다. `platform`은 pc(435)·mobile(328)을 지원하며, PC에서는 남은 기간이 하단 오른쪽에 표시되고 실구매가는 PC에서만 노출됩니다.',
           '21034:4055',
         ),
       },
@@ -26,9 +26,9 @@ const meta = {
     image: sample,
     channels: ['Instagram', 'ReceiptReview'],
     type: '방문형',
-    title: '미스터멘션[부산/해운대] 텍스트123123',
+    title: '[부산/해운대] 미스터멘션',
     highlight: '7일 남음',
-    description: '부산 2주 살기 텍스트 한줄 텍스트 한줄 텍스트 두줄',
+    description: '해운대 오션뷰 2주 살기 숙박 체험',
     point: 50000,
     applicants: 1210,
     capacity: 15,
@@ -38,7 +38,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Mobile: Story = {};
-export const PC: Story = { args: { platform: 'pc', title: '[지역]미스터멘션', description: '그랜드조선 1박 체험 + 리워드' } };
+export const PC: Story = { args: { platform: 'pc', title: '[부산/해운대] 미스터멘션', description: '그랜드조선 1박 체험 + 리워드' } };
 
 export const Options: Story = {
   name: '옵션 모두 켠 예시',
@@ -46,7 +46,7 @@ export const Options: Story = {
   render: (args) => (
     <div className="flex flex-col items-start gap-10">
       <CampaignItemPlatinum {...args} platform="mobile" />
-      <CampaignItemPlatinum {...args} platform="pc" title="[지역]미스터멘션" description="그랜드조선 1박 체험 + 리워드" />
+      <CampaignItemPlatinum {...args} platform="pc" title="[부산/해운대] 미스터멘션" description="그랜드조선 1박 체험 + 리워드" />
     </div>
   ),
 };

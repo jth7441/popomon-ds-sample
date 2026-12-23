@@ -6,7 +6,7 @@ import { figmaDoc } from '../../lib/figma';
 const meta = {
   title: 'Components/Bottom Navigation',
   component: BottomNav,
-  parameters: { docs: { description: { component: figmaDoc('모바일 하단 탭바(375×64). 사용자 유형마다 메뉴 구성이 다릅니다. 인플루언서·광고주는 4번째 칸이 툴박스(광고주는 "광고주툴박스")입니다.', '19606:815') } } },
+  parameters: { docs: { description: { component: figmaDoc('모바일 하단 탭바(375×64)입니다. 사용자 유형에 따라 메뉴 구성이 달라지며, 인플루언서·광고주는 4번째 칸에 툴박스(광고주는 "광고주툴박스")가 표시됩니다.', '19606:815') } } },
   args: { userType: 'influencer', active: 'Home' },
 } satisfies Meta<typeof BottomNav>;
 export default meta;
@@ -30,7 +30,7 @@ export const UserTypes: Story = {
 };
 export const Items: Story = {
   name: 'NaviItem (MO · PC)',
-  parameters: { docs: { description: { story: figmaDoc('하단 탭 한 칸. 모바일 72×64 · PC 96×64.', '19606:633') } } },
+  parameters: { docs: { description: { story: figmaDoc('하단 탭의 단일 메뉴 항목입니다. 모바일 72×64, PC 96×64 크기를 지원합니다.', '19606:633') } } },
   render: () => (
     <div className="grid gap-3 bg-bg-gray p-2">
       {(['mobile', 'pc'] as const).map((d) => (

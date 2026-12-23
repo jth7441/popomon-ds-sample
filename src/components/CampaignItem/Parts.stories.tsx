@@ -9,7 +9,7 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: figmaDoc('캠페인 썸네일 오른쪽 아래 원형 뱃지. `size` l 54(PC 메인·커넥트관) · m 44(모바일·추천).', '21037:4168'),
+        component: figmaDoc('캠페인 썸네일 오른쪽 아래에 표시되는 원형 배지입니다. `size`는 l(54px, PC 메인·커넥트관)과 m(44px, 모바일·추천)을 지원합니다.', '21037:4168'),
       },
     },
   },

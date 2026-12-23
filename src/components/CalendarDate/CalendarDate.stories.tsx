@@ -7,7 +7,7 @@ const meta = {
   title: 'Components/Calendar',
   component: CalendarDate,
   parameters: {
-    docs: { description: { component: figmaDoc('달력 날짜 칸. 모바일(40) · PC 중간(66×48) · PC 큰 칸(142×130, 일정 목록과 등록 버튼).', '20054:7') } },
+    docs: { description: { component: figmaDoc('달력 날짜 셀입니다. 모바일(40px)·PC 중간(66×48)·PC 큰 칸(142×130, 일정 목록 및 등록 버튼 포함)을 지원합니다.', '20054:7') } },
   },
   args: { day: 12, device: 'mobile', selected: false, outside: false, hasData: false },
 } satisfies Meta<typeof CalendarDate>;
@@ -32,7 +32,7 @@ export const States: Story = {
       <div className="flex gap-2">
         <CalendarDate device="pcL" day={1} />
         <CalendarDate device="pcL" day={31} outside />
-        <CalendarDate device="pcL" day={2} schedules={[{ name: '인플루언서명', time: 'HH:MM' }, { name: '닉네임길이테스트', time: '11:30' }]} />
+        <CalendarDate device="pcL" day={2} schedules={[{ name: '인플루언서명', time: 'HH:MM' }, { name: '포포몬인플루언서', time: '11:30' }]} />
         <CalendarDate device="pcL" day={3} selected schedules={[{ name: '인플루언서명', time: 'HH:MM' }]} />
         <CalendarDate device="pcL" day={4} onAddSchedule={() => {}} />
       </div>

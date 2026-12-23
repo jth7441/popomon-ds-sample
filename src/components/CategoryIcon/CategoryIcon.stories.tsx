@@ -7,7 +7,7 @@ import { figmaDoc } from '../../lib/figma';
 const meta = {
   title: 'Components/Category',
   component: CategoryIcon,
-  parameters: { docs: { description: { component: figmaDoc('카테고리 아이콘(20). 선택하면 컬러, 아니면 회색.', '5884:65697') } } },
+  parameters: { docs: { description: { component: figmaDoc('카테고리 아이콘(20px)입니다. 활성(`active`) 상태는 컬러, 비활성 상태는 회색으로 표시됩니다.', '5884:65697') } } },
   args: { category: 'Food', active: true, size: 20 },
 } satisfies Meta<typeof CategoryIcon>;
 export default meta;

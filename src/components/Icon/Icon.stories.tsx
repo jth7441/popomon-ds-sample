@@ -19,11 +19,10 @@ const meta = {
     docs: {
       description: {
         component: figmaDoc(
-          `Figma Icons & Touch Area 페이지의 일반 아이콘 ${iconNames.length}종, SNS 채널 아이콘, 찜 버튼, 터치 영역 버튼(IconButton)입니다. ` +
-            '이름은 Figma의 `Icons/<이름>` 세트와 같습니다(콜론은 `-`). ' +
-            `아이콘마다 Figma \`style\` 옵션처럼 \`variant="stroke"\`(선)와 \`variant="filled"\`(채움)가 있습니다. 기본값은 stroke입니다. ` +
-            '단색 아이콘은 `currentColor`를 써서 글자색으로 칠합니다. 색은 `text-icon-primary`·`text-icon-secondary`·`text-icon-tertiary`·`text-icon-white`(옆 글자와 같은 단계), 선택된 아이콘은 `text-primary`를 씁니다. ' +
-            '브랜드 색이 들어간 아이콘(찜 빨강·포인트 노랑·인플루언서 보라, 여러 색 아이콘)은 Figma 색을 그대로 씁니다.',
+          `Figma Icons & Touch Area 페이지의 일반 아이콘 ${iconNames.length}종, SNS 채널 아이콘, 찜 버튼, 터치 영역 버튼(IconButton)을 제공합니다.\n\n` +
+            '- **이름·스타일**: Figma `Icons/<이름>` 세트와 동일하며(콜론은 `-`), `variant="stroke"`(기본)와 `variant="filled"`를 지원합니다.\n' +
+            '- **단색 아이콘**: `currentColor` 기반이라 글자색으로 색상을 바꿉니다. 옆 텍스트와 같은 단계(`text-icon-primary`~`white`), 선택 상태는 `text-primary`를 사용합니다.\n' +
+            '- **고정 색 아이콘**: 브랜드 색이 포함된 아이콘(찜·포인트·인플루언서 등)은 Figma 원본 색을 유지합니다.',
           '20767:63',
         ),
       },
@@ -134,7 +133,7 @@ export const Sns: StoryObj<SnsIconProps> = {
   },
   parameters: {
     controls: { include: ['channel', 'active', 'size'] },
-    docs: { description: { story: figmaDoc('SNS·커머스 채널 아이콘(24). `active={false}`면 회색 버전입니다.', '2012:20320') } },
+    docs: { description: { story: figmaDoc('SNS·커머스 채널 아이콘(24px)입니다. `active={false}`로 비활성 회색 버전을 표시합니다.', '2012:20320') } },
   },
   render: ({ channel, active, size }) => <SnsIcon channel={channel} active={active} size={size} />,
 };
@@ -152,7 +151,7 @@ export const SnsAll: Story = {
 
 export const Wishlist: Story = {
   name: 'WishlistButton (찜)',
-  parameters: { controls: { disable: true }, docs: { description: { story: figmaDoc('찜하기 토글. 눌러서 켜고 끕니다.', '5357:57256') } } },
+  parameters: { controls: { disable: true }, docs: { description: { story: figmaDoc('찜하기 토글 버튼입니다. 눌러서 켜고 끌 수 있습니다.', '5357:57256') } } },
   render: () => (
     <div className="flex gap-3">
       <WishlistButton defaultActive />
@@ -163,7 +162,7 @@ export const Wishlist: Story = {
 
 export const TouchArea: Story = {
   name: 'IconButton (터치 영역)',
-  parameters: { controls: { disable: true }, docs: { description: { story: '40×40 버튼 안에 24 아이콘을 넣습니다.' } } },
+  parameters: { controls: { disable: true }, docs: { description: { story: '40×40 터치 영역 안에 24px 아이콘을 배치하는 버튼입니다.' } } },
   render: () => (
     <div className="flex gap-1">
       <IconButton icon="search" label="검색" />

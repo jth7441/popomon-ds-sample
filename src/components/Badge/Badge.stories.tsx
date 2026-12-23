@@ -9,7 +9,7 @@ const meta = {
     docs: {
       description: {
         component: figmaDoc(
-          '캠페인 채널·유형 배지. PC(24px) · MO(18px). 채널별 브랜드 색은 `CHANNEL_BADGE`에 모여 있습니다(변수 없는 색).',
+          '캠페인 채널·유형 배지입니다. PC(24px)·MO(18px) 크기를 지원하며, 채널별 고유 브랜드 색은 `CHANNEL_BADGE`에 정의되어 있습니다.',
           '3721:50643',
         ),
       },
