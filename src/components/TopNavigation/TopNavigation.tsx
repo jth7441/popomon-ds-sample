@@ -30,10 +30,10 @@ export function NaviTop({ tabs, tab, onTabChange, onSearch, onMessage, onAlarm, 
           <Logo />
         </a>
         <nav className="flex">
-          <IconButton icon="search" label="검색" onClick={onSearch} />
-          <IconButton icon="Comment" label="메시지" onClick={onMessage} />
-          <IconButton icon="alarm_On" label="알림" onClick={onAlarm} />
-          <IconButton icon="menu" label="전체 메뉴" onClick={onMenu} />
+          <IconButton size={40} iconSize={24} icon="search" label="검색" onClick={onSearch} />
+          <IconButton size={40} iconSize={24} icon="Comment" label="메시지" onClick={onMessage} />
+          <IconButton size={40} iconSize={24} icon="alarm_On" label="알림" onClick={onAlarm} />
+          <IconButton size={40} iconSize={24} icon="menu" label="전체 메뉴" onClick={onMenu} />
         </nav>
       </div>
       {tabs && <TabGroup items={tabs} value={tab} onChange={onTabChange} aria-label="카테고리" />}
@@ -60,9 +60,9 @@ export function PageHeader({ title, onBack, actions = [], className }: PageHeade
   return (
     <header className={cn('relative flex h-[57px] w-[360px] max-w-full items-center justify-between bg-white px-2 pt-[9px] font-sans', className)}>
       <h1 className="pointer-events-none absolute inset-x-0 top-4 truncate px-24 text-center text-mo-h3 text-text-primary">{title}</h1>
-      <IconButton icon="arrow-back" label="뒤로 가기" onClick={onBack} />
+      <IconButton size={40} iconSize={24} icon="arrow-back" label="뒤로 가기" onClick={onBack} />
       <div className="flex">
-        {actions.slice(0, 3).map((a) => <IconButton key={a.label} icon={a.icon} label={a.label} onClick={a.onClick} />)}
+        {actions.slice(0, 3).map((a) => <IconButton size={40} iconSize={24} key={a.label} icon={a.icon} label={a.label} onClick={a.onClick} />)}
       </div>
     </header>
   );
@@ -81,8 +81,8 @@ export function MobileNavigation({ title, onBack, onShare, className }: MobileNa
   return (
     <header className={cn('relative flex h-14 w-[360px] max-w-full items-center justify-between bg-bg-white px-3 font-sans', className)}>
       <h1 className="pointer-events-none absolute inset-x-0 top-4 truncate px-20 text-center text-mo-h3 text-text-primary">{title}</h1>
-      <IconButton icon="arrow-back" label="뒤로 가기" onClick={onBack} />
-      {onShare && <IconButton icon="Share" label="공유하기" onClick={onShare} />}
+      <IconButton size={40} iconSize={24} icon="arrow-back" label="뒤로 가기" onClick={onBack} />
+      {onShare && <IconButton size={40} iconSize={24} icon="Share" label="공유하기" onClick={onShare} />}
     </header>
   );
 }

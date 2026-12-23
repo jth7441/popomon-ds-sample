@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState, type ComponentType } from 'react';
+import { useState, type ComponentType, type CSSProperties } from 'react';
 import { Icon, iconNames, iconVariants, type IconName, type IconVariant } from './Icon';
 import { iconData } from './iconData';
-import { IconButton, SNS_CHANNELS, SnsIcon, WishlistButton, type SnsIconProps } from '../SnsIcon/SnsIcon';
+import { IconButton, SNS_CHANNELS, SnsIcon, TOUCH_AREA_ICON, WishlistButton, type SnsIconProps, type TouchAreaSize } from '../SnsIcon/SnsIcon';
 import { figmaDoc } from '../../lib/figma';
 
 type Entry = { color: boolean };
@@ -160,15 +160,41 @@ export const Wishlist: Story = {
   ),
 };
 
+/** 터치 영역 표시용 색(Figma 문서 그림과 같은 색). 실제 버튼에는 칠해지지 않습니다. */
+const AREA = '#f2b3d5';
+const DIM = '#e8178a';
+
 export const TouchArea: Story = {
   name: 'IconButton (터치 영역)',
-  parameters: { controls: { disable: true }, docs: { description: { story: '40×40 터치 영역 안에 24px 아이콘을 배치하는 버튼입니다.' } } },
+  parameters: {
+    controls: { disable: true },
+    docs: {
+      description: {
+        story: figmaDoc(
+          '아이콘을 넣는 버튼입니다. 붉은색 박스는 누를 수 있는 범위(터치 영역)를 보여 주는 표시이며, 실제 버튼에는 나타나지 않습니다.\n\n' +
+            '- **크기**: `size`로 32, 40, 44(기본), 48을 지원합니다.\n' +
+            '- **아이콘**: 터치 영역에 맞춰 16, 20, 24, 24px로 자동 적용됩니다.',
+          '20526:1342',
+        ),
+      },
+    },
+  },
   render: () => (
-    <div className="flex gap-1">
-      <IconButton icon="search" label="검색" />
-      <IconButton icon="Comment" label="메시지" />
-      <IconButton icon="alarm_On" label="알림" />
-      <IconButton icon="menu" label="메뉴" />
+    <div className="flex flex-col gap-6">
+      <div className="flex items-end gap-10">
+        {([32, 40, 44, 48] as TouchAreaSize[]).map((s) => (
+          <div key={s} className="flex flex-col items-center gap-1">
+            <IconButton icon="home" variant="filled" label={`홈 ${s}`} size={s} className="rounded-none bg-(--area) hover:bg-(--area) [&_svg]:bg-white" style={{ '--area': AREA } as CSSProperties} />
+            <div className="relative flex h-3 items-center justify-center border-x" style={{ width: s, borderColor: DIM }}>
+              <span className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2" style={{ background: DIM }} />
+              <span className="relative rounded-[1px] px-px text-[9px] leading-[9px] font-medium text-white" style={{ background: DIM }}>{s}</span>
+            </div>
+            <span className="text-mo-c3 whitespace-nowrap text-text-primary">Icon {TOUCH_AREA_ICON[s]}px</span>
+          </div>
+        ))}
+      </div>
+      <pre className="text-web-c3 text-text-secondary">{`<IconButton icon="home" label="홈" />             // 터치 영역 44, 아이콘 24 (기본)
+<IconButton icon="home" label="홈" size={32} />   // 터치 영역 32, 아이콘 16`}</pre>
     </div>
   ),
 };

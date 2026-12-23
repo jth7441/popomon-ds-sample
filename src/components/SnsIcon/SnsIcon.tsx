@@ -1,7 +1,7 @@
 import { useState, type ButtonHTMLAttributes } from 'react';
 import { cn } from '../../lib/cn';
 import { Graphic } from '../../lib/Graphic';
-import { Icon } from '../Icon/Icon';
+import { Icon, type IconName, type IconVariant } from '../Icon/Icon';
 
 /** Figma `SNS` 세트에 놓인 순서 */
 export const SNS_CHANNELS = [
@@ -57,11 +57,28 @@ export function WishlistButton({ active, defaultActive, onChange, className, ...
   );
 }
 
-/** 터치 영역 44×44 안에 아이콘 24를 넣는 버튼. Figma 'Icons & Touch Area' 규칙 */
-export function IconButton({ icon, label, className, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { icon: Parameters<typeof Icon>[0]['name']; label: string }) {
+/** 터치 영역 크기별 아이콘 크기. Figma `Icons – Touch Area`(20526:1342) */
+export const TOUCH_AREA_ICON = { 32: 16, 40: 20, 44: 24, 48: 24 } as const;
+export type TouchAreaSize = keyof typeof TOUCH_AREA_ICON;
+
+export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  icon: IconName;
+  /** 화면에 안 보이는 버튼 이름(접근성) */
+  label: string;
+  /** 터치 영역 한 변(px): 32, 40, 44, 48. 기본 44 */
+  size?: TouchAreaSize;
+  /** 아이콘 크기(px). 비워 두면 터치 영역에 맞춰 16, 20, 24, 24 */
+  iconSize?: number;
+  variant?: IconVariant;
+}
+
+const TOUCH_AREA_CLASS: Record<TouchAreaSize, string> = { 32: 'size-8', 40: 'size-10', 44: 'size-11', 48: 'size-12' };
+
+/** 아이콘 하나만 있는 버튼. 누르는 범위(터치 영역)가 아이콘보다 큽니다. */
+export function IconButton({ icon, label, size = 44, iconSize = TOUCH_AREA_ICON[size], variant, className, ...rest }: IconButtonProps) {
   return (
-    <button type="button" aria-label={label} className={cn('inline-flex size-10 items-center justify-center rounded-m text-icon-primary hover:bg-bg-gray focus-visible:outline-2 focus-visible:outline-primary', className)} {...rest}>
-      <Icon name={icon} />
+    <button type="button" aria-label={label} className={cn('inline-flex shrink-0 items-center justify-center rounded-m text-icon-primary hover:bg-bg-gray focus-visible:outline-2 focus-visible:outline-primary', TOUCH_AREA_CLASS[size], className)} {...rest}>
+      <Icon name={icon} variant={variant} size={iconSize} />
     </button>
   );
 }
