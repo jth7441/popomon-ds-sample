@@ -13,7 +13,7 @@ const meta = {
       description: {
         component: figmaDoc(
           `Figma Icons & Touch Area 페이지의 일반 아이콘 ${iconNames.length}종, SNS 채널 아이콘, 찜 버튼, 터치 영역 버튼(IconButton)을 제공합니다.\n\n` +
-            '- **이름·스타일**: Figma `Icons/<이름>` 세트와 동일하며(콜론은 `-`), `variant="stroke"`(기본)와 `variant="filled"`를 지원합니다.\n' +
+            '- **이름·스타일**: Figma `Icons/<이름>` 세트와 동일하며, `variant="stroke"`(기본)와 `variant="filled"`를 지원합니다.\n' +
             '- **색상**: 모든 아이콘은 `className="text-primary"`나 `color`로 색을 바꿀 수 있습니다. 옆 텍스트와 같은 단계(`text-icon-primary`~`white`), 선택 상태는 `text-primary`를 사용합니다.\n' +
             '- **자기 색이 있는 아이콘**: 찜·포인트·인플루언서 등은 색을 지정하지 않으면 Figma 원본 색으로 표시됩니다.',
           '20767:63',

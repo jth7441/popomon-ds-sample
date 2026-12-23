@@ -14,7 +14,7 @@ export function iconVariants(name: IconName): IconVariant[] {
 }
 
 export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'name'> {
-  /** Figma `Icons/<이름>` 세트 이름(콜론은 `-`) */
+  /** Figma `Icons/<이름>` 세트 이름 */
   name: IconName;
   /** Figma `style` 옵션. 기본은 stroke. 그 스타일이 없는 아이콘은 있는 쪽을 그립니다. */
   variant?: IconVariant;

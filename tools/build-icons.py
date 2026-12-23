@@ -1,5 +1,5 @@
 # src/assets/icons/{stroke,filled}/*.svg -> src/components/Icon/iconData.ts
-# Figma "Icons/<이름>" 세트의 style=Stroke|Filled 와 같은 구조입니다. 파일 이름 = 세트 이름(콜론은 -).
+# Figma "Icons/<이름>" 세트의 style=Stroke|Filled 와 같은 구조입니다. 파일 이름 = 세트 이름.
 import os,re,json
 ROOT='src/assets/icons'; out={}
 PAINT=re.compile(r'((?:fill|stroke|stop-color)=")([^"]+)(")')
