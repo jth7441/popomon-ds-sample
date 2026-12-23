@@ -1,1 +1,57 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<script>
+  // 스토리북을 업데이트한 직후, 브라우저에 남은 예전 화면이 지워진 파일을 찾다가 멈추는 것을 막습니다.
+  // 예전 화면이거나 파일을 못 불러오면 최신 파일을 받아 자동으로 새로고침합니다(1분에 최대 3번).
+  (function () {
+    var KEY = 'popomon-auto-refresh';
+    var ENTRY = /assets\/iframe-[\w-]+\.(?:js|css)/g;
+    var running = false;
+
+    function refresh() {
+      if (running) return;
+      try {
+        var now = Date.now();
+        var recent = JSON.parse(sessionStorage.getItem(KEY) || '[]').filter(function (t) { return now - t < 60000; });
+        if (recent.length >= 3) return;
+        sessionStorage.setItem(KEY, JSON.stringify(recent.concat(now)));
+      } catch (e) {
+        return;
+      }
+      running = true;
+      var page = window;
+      var urls = [location.href, 'index.json'];
+      try {
+        if (window.parent !== window && window.parent.location.origin === location.origin) {
+          page = window.parent;
+          urls.push(page.location.href);
+        }
+      } catch (e) {}
+      Promise.all(urls.map(function (u) { return fetch(u, { cache: 'reload' }).catch(function () {}); }))
+        .then(function () { page.location.reload(); });
+    }
+
+    // 파일을 못 불러왔을 때. 메뉴에 마우스만 올려도 파일을 미리 받으므로, 이어지는 클릭이 사라지지 않게 잠깐 기다립니다.
+    function onLoadFail() {
+      setTimeout(refresh, document.readyState === 'complete' ? 800 : 0);
+    }
+    window.addEventListener('error', function (e) {
+      var el = e.target;
+      var url = el && el !== window ? el.src || el.href : '';
+      if (typeof url === 'string' && url.indexOf('/assets/') > -1) onLoadFail();
+    }, true);
+    window.addEventListener('vite:preloadError', onLoadFail);
+
+    // 열었을 때 이미 새 버전이 올라가 있으면
+    window.addEventListener('DOMContentLoaded', function () {
+      var mine = document.documentElement.innerHTML.match(ENTRY);
+      if (!mine) return;
+      fetch('iframe.html', { cache: 'no-cache' })
+        .then(function (r) { return r.ok ? r.text() : ''; })
+        .then(function (html) {
+          var latest = html.match(ENTRY);
+          if (latest && latest.some(function (f) { return mine.indexOf(f) < 0; })) refresh();
+        })
+        .catch(function () {});
+    });
+  })();
+</script>
