@@ -1,7 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { PROFILE_BADGE, ProfileBadge, type ProfileBadgeType } from './ProfileBadge';
 import { SponsorshipCount } from './SponsorshipCount';
+import { docs, docsOnly } from '../../lib/docs';
 import { figmaDoc } from '../../lib/figma';
+
+const { DocCard, DocCards } = docs;
 
 const meta = {
   title: 'Components/Chips & Badges/ProfileBadge',
@@ -15,19 +18,20 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 export const All: Story = {
   name: '전체 종류',
+  parameters: docsOnly('<ProfileBadge type="Profile" />'),
   render: () => (
-    <div className="flex max-w-[560px] flex-wrap gap-2">
-      {(Object.keys(PROFILE_BADGE) as ProfileBadgeType[]).map((t) => <ProfileBadge key={t} type={t} />)}
-    </div>
+    <DocCards perRow={4} width={208}>
+      {(Object.keys(PROFILE_BADGE) as ProfileBadgeType[]).map((t) => <DocCard key={t} name={t}><ProfileBadge type={t} /></DocCard>)}
+    </DocCards>
   ),
 };
 export const Sponsorship: Story = {
   name: 'SponsorshipCount (후원 이력)',
-  parameters: { docs: { description: { story: figmaDoc('후원(협찬) 이력 횟수를 표시하는 배지입니다. 노쇼 이력은 빨간색으로 강조합니다.', '2077:3847') } } },
+  parameters: docsOnly('<SponsorshipCount count={34} />\n<SponsorshipCount count={1} noShow />', figmaDoc('후원(협찬) 이력 횟수를 표시하는 배지입니다. 노쇼 이력은 빨간색으로 강조합니다.', '2077:3847')),
   render: () => (
-    <div className="flex gap-2">
-      <SponsorshipCount count={34} />
-      <SponsorshipCount count={1} noShow />
-    </div>
+    <DocCards>
+      <DocCard name="후원 이력"><SponsorshipCount count={34} /></DocCard>
+      <DocCard name="노쇼 이력"><SponsorshipCount count={1} noShow /></DocCard>
+    </DocCards>
   ),
 };

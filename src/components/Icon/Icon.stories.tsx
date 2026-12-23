@@ -2,7 +2,10 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState, type ComponentType } from 'react';
 import { Icon, iconNames, iconVariants, type IconName, type IconVariant } from './Icon';
 import { IconButton, SNS_CHANNELS, SnsIcon, TOUCH_AREA_ICON, WishlistButton, type SnsIconProps, type TouchAreaSize } from '../SnsIcon/SnsIcon';
+import { docs, docsOnly } from '../../lib/docs';
 import { figmaDoc } from '../../lib/figma';
+
+const { DocCard, DocCards, DocTable } = docs;
 
 const meta = {
   title: 'Foundations/Icons & Touch Area',
@@ -24,7 +27,7 @@ const meta = {
   argTypes: {
     name: { control: 'select', options: iconNames },
     variant: { control: 'inline-radio', options: ['stroke', 'filled'] },
-    color: { control: 'color' },
+    color: { control: 'color', description: '아이콘 색. 비우면 옆 글자색을 따라가고, 자기 색이 있는 아이콘은 Figma 색으로 표시됩니다.', table: { type: { summary: 'string' } } },
   },
   args: { name: 'home', variant: 'stroke', size: 24 },
 } satisfies Meta<typeof Icon>;
@@ -35,20 +38,20 @@ export const Playground: Story = {
   render: (args) => <div className="text-text-primary"><Icon {...args} /></div>,
 };
 
+const VARIANT_SAMPLES: IconName[] = ['home', 'bookmark', 'star', 'calendar', 'Check_Circle', 'mail'];
+
 export const Variants: Story = {
   name: 'Stroke와 Filled',
+  parameters: docsOnly('<Icon name="home" />\n<Icon name="home" variant="filled" />', '기본은 `stroke`이며, 선택된 탭처럼 강조할 때 `filled`를 사용합니다.'),
   render: () => (
-    <div className="flex flex-col gap-3 text-text-primary">
-      {(['home', 'bookmark', 'star', 'calendar', 'Check_Circle', 'mail'] as IconName[]).map((n) => (
-        <div key={n} className="flex items-center gap-4">
-          <code className="w-[120px] text-web-c3 text-text-secondary">{n}</code>
-          <Icon name={n} variant="stroke" />
-          <Icon name={n} variant="filled" />
-        </div>
-      ))}
-      <pre className="mt-2 text-web-c3 text-text-secondary">{`<Icon name="home" />                    // stroke (기본)
-<Icon name="home" variant="filled" />   // 선택된 탭 등`}</pre>
-    </div>
+    <DocTable
+      cols={VARIANT_SAMPLES}
+      colWidth={112}
+      rows={[
+        ['Stroke', ...VARIANT_SAMPLES.map((n) => <Icon name={n} />)],
+        ['Filled', ...VARIANT_SAMPLES.map((n) => <Icon name={n} variant="filled" />)],
+      ]}
+    />
   ),
 };
 
@@ -74,37 +77,17 @@ function Gallery() {
       <p className="mb-3 text-web-c3 text-text-secondary">
         {list.length}종 · 왼쪽 Stroke, 오른쪽 Filled · 아이콘을 누르면 코드가 복사됩니다 {copied && `· 복사됨: ${copied}`}
       </p>
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(112px,1fr))] gap-2">
-        {list.map((n) => {
-          const vs = iconVariants(n);
-          return (
-            <div key={n} className="flex flex-col items-center gap-2 rounded-m border border-border-default bg-bg-white px-1 py-3 text-text-primary">
-              <div className="flex gap-2">
-                {(['stroke', 'filled'] as IconVariant[]).map((v) =>
-                  vs.includes(v) ? (
-                    <button
-                      key={v}
-                      type="button"
-                      title={`${n} · ${v}`}
-                      onClick={() => copy(n, v)}
-                      className="rounded-s p-0.5 hover:bg-bg-gray hover:text-primary"
-                    >
-                      <Icon name={n} variant={v} />
-                    </button>
-                  ) : (
-                    <span key={v} title={`${v} 없음`} className="flex size-7 items-center justify-center text-mo-c3 text-text-tertiary">
-                      –
-                    </span>
-                  ),
-                )}
-              </div>
-              <span className="w-full truncate text-center text-mo-c3 text-text-secondary">
-                {n}
-              </span>
-            </div>
-          );
-        })}
-      </div>
+      <DocCards full width={124}>
+        {list.map((n) => (
+          <DocCard key={n} name={n}>
+            {iconVariants(n).map((v) => (
+              <button key={v} type="button" title={`${n} · ${v}`} onClick={() => copy(n, v)} className="rounded-s p-0.5 hover:bg-bg-gray hover:text-primary">
+                <Icon name={n} variant={v} />
+              </button>
+            ))}
+          </DocCard>
+        ))}
+      </DocCards>
     </div>
   );
 }
@@ -112,11 +95,13 @@ function Gallery() {
 export const AllIcons: Story = {
   name: '전체 아이콘',
   render: () => <Gallery />,
-  parameters: { layout: 'padded' },
+  parameters: { layout: 'padded', ...docsOnly('<Icon name="home" />\n<Icon name="home" variant="filled" />') },
 };
 
+/** 값을 바꿔 보는 화면. 문서에는 전체 목록(SnsAll)만 보여 줍니다. */
 export const Sns: StoryObj<SnsIconProps> = {
-  name: 'SNS 채널',
+  name: 'SNS Playground',
+  tags: ['!autodocs'],
   args: { channel: 'Instagram', active: true, size: 24 },
   argTypes: {
     channel: { control: 'select', options: SNS_CHANNELS },
@@ -124,30 +109,41 @@ export const Sns: StoryObj<SnsIconProps> = {
   },
   parameters: {
     controls: { include: ['channel', 'active', 'size'] },
-    docs: { description: { story: figmaDoc('SNS·커머스 채널 아이콘(24px)입니다. `active={false}`로 비활성 회색 버전을 표시합니다.', '2012:20320') } },
   },
   render: ({ channel, active, size }) => <SnsIcon channel={channel} active={active} size={size} />,
 };
 
 export const SnsAll: Story = {
-  name: 'SNS 전체 채널',
-  parameters: { controls: { disable: true } },
+  name: 'SNS 채널',
+  parameters: docsOnly(
+    '<SnsIcon channel="Instagram" />\n<SnsIcon channel="Instagram" active={false} />',
+    figmaDoc('SNS·커머스 채널 아이콘(24px)입니다. 왼쪽이 기본, 오른쪽이 비활성(`active={false}`)이며, 아래 이름을 `channel`에 넣어 사용합니다.', '2012:20320'),
+  ),
   render: () => (
-    <div className="grid gap-3">
-      <div className="flex flex-wrap gap-3">{SNS_CHANNELS.map((c) => <SnsIcon key={c} channel={c} />)}</div>
-      <div className="flex flex-wrap gap-3">{SNS_CHANNELS.map((c) => <SnsIcon key={c} channel={c} active={false} />)}</div>
-    </div>
+    <DocCards perRow={8}>
+      {SNS_CHANNELS.map((c) => (
+        <DocCard key={c} name={c}>
+          <SnsIcon channel={c} />
+          <SnsIcon channel={c} active={false} />
+        </DocCard>
+      ))}
+    </DocCards>
   ),
 };
 
+function WishlistDemo({ defaultActive = false }: { defaultActive?: boolean }) {
+  const [on, setOn] = useState(defaultActive);
+  return <DocCard name={on ? 'On' : 'Off'}><WishlistButton active={on} onChange={setOn} /></DocCard>;
+}
+
 export const Wishlist: Story = {
   name: 'WishlistButton (찜)',
-  parameters: { controls: { disable: true }, docs: { description: { story: figmaDoc('찜하기 토글 버튼입니다. 눌러서 켜고 끌 수 있습니다.', '5357:57256') } } },
+  parameters: docsOnly('<WishlistButton defaultActive onChange={(on) => {}} />', figmaDoc('찜하기 토글 버튼입니다. 눌러서 켜고 끌 수 있습니다.', '5357:57256')),
   render: () => (
-    <div className="flex gap-3">
-      <WishlistButton defaultActive />
-      <WishlistButton />
-    </div>
+    <DocCards>
+      <WishlistDemo defaultActive />
+      <WishlistDemo />
+    </DocCards>
   ),
 };
 

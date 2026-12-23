@@ -1,9 +1,11 @@
 import type { Preview } from '@storybook/react-vite';
 import '../src/styles/index.css';
+import { DocsPage } from './DocsPage';
 
 const preview: Preview = {
   parameters: {
     layout: 'centered',
+    docs: { page: DocsPage },
     controls: { expanded: true, sort: 'requiredFirst' },
     backgrounds: {
       options: {

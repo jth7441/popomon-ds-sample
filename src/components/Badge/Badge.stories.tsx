@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CHANNEL_BADGE, ChannelBadge, type ChannelBadgeChannel } from './ChannelBadge';
+import { docs, docsOnly } from '../../lib/docs';
 import { figmaDoc } from '../../lib/figma';
+
+const { DocCard, DocCards } = docs;
 
 const meta = {
   title: 'Components/Chips & Badges/ChannelBadge',
@@ -23,13 +26,15 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 export const All: Story = {
   name: '전체 채널',
+  parameters: docsOnly('<ChannelBadge channel="Blog" />\n<ChannelBadge channel="Blog" size="mo" />', '위가 PC, 가운데가 MO이며, 맨 아래 이름을 `channel`에 넣어 사용합니다.'),
   render: () => (
-    <div className="grid gap-3">
-      {(['pc', 'mo'] as const).map((s) => (
-        <div key={s} className="flex max-w-[640px] flex-wrap gap-1.5">
-          {(Object.keys(CHANNEL_BADGE) as ChannelBadgeChannel[]).map((c) => <ChannelBadge key={c} channel={c} size={s} />)}
-        </div>
+    <DocCards perRow={5} width={160}>
+      {(Object.keys(CHANNEL_BADGE) as ChannelBadgeChannel[]).map((c) => (
+        <DocCard key={c} name={c} stack>
+          <ChannelBadge channel={c} />
+          <ChannelBadge channel={c} size="mo" />
+        </DocCard>
       ))}
-    </div>
+    </DocCards>
   ),
 };

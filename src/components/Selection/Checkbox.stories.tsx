@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Checkbox, CheckboxMark, RadioMark } from './Selection';
+import { docs, docsOnly } from '../../lib/docs';
 import { figmaDoc } from '../../lib/figma';
+
+const { DocTable } = docs;
 
 const meta = {
   title: 'Components/Selections/Checkbox',
@@ -15,35 +18,46 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+const SHAPES = ['round', 'square', 'simple'] as const;
+
 export const AllStates: Story = {
   name: '전체 상태',
+  parameters: docsOnly('<Checkbox shape="round" label="레이블" defaultChecked />'),
   render: () => (
-    <div className="grid grid-cols-3 gap-4">
-      {(['round', 'square', 'simple'] as const).map((s) => (
-        <div key={s} className="grid gap-2">
-          <Checkbox shape={s} label="Default" />
-          <Checkbox shape={s} label="Checked" defaultChecked />
-          <Checkbox shape={s} label="Disabled" disabled />
-        </div>
-      ))}
-    </div>
+    <DocTable
+      cols={[...SHAPES]}
+      colWidth={120}
+      rows={[
+        ['Default', ...SHAPES.map((s) => <Checkbox className="flex" shape={s} label="레이블" />)],
+        ['Checked', ...SHAPES.map((s) => <Checkbox className="flex" shape={s} label="레이블" defaultChecked />)],
+        ['Disabled', ...SHAPES.map((s) => <Checkbox className="flex" shape={s} label="레이블" disabled />)],
+      ]}
+    />
   ),
 };
 export const Sizes: Story = {
   name: '크기',
+  parameters: docsOnly('<Checkbox size="large" label="레이블" />'),
   render: () => (
-    <div className="grid gap-3">
-      <Checkbox size="large" label="Large 16px" defaultChecked />
-      <Checkbox size="medium" label="Medium 14px" defaultChecked />
-    </div>
+    <DocTable
+      rows={[
+        ['large (16px)', <Checkbox size="large" className="flex" label="레이블" defaultChecked />],
+        ['medium (14px)', <Checkbox size="medium" className="flex" label="레이블" defaultChecked />],
+      ]}
+    />
   ),
 };
 export const SelectMarks: Story = {
   name: '선택 표시 아이콘(Select)',
-  parameters: { docs: { description: { story: figmaDoc('목록 항목 옆에 쓰는 표시 전용 아이콘입니다. 입력 요소 없이 모양만 그립니다.', '19633:209') } } },
+  parameters: docsOnly('<RadioMark checked />\n<CheckboxMark shape="square" checked />', figmaDoc('목록 항목 옆에 쓰는 표시 전용 아이콘입니다. 입력 요소 없이 모양만 그립니다.', '19633:209')),
   render: () => (
-    <div className="flex gap-3">
-      <RadioMark /> <RadioMark checked /> <CheckboxMark shape="square" /> <CheckboxMark shape="square" checked />
-    </div>
+    <DocTable
+      cols={['Default', 'Checked']}
+      colWidth={96}
+      rows={[
+        ['RadioMark', <RadioMark />, <RadioMark checked />],
+        ['CheckboxMark', <CheckboxMark shape="square" />, <CheckboxMark shape="square" checked />],
+      ]}
+    />
   ),
 };

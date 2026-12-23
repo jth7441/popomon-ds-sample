@@ -1,7 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { PaymentMethodButton, type PaymentMethod } from './PaymentMethodButton';
+import { docs, docsOnly } from '../../lib/docs';
 import { figmaDoc } from '../../lib/figma';
+
+const { DocTable } = docs;
 
 const meta = {
   title: 'Components/Buttons/PaymentMethodButton',
@@ -17,6 +20,7 @@ export const Playground: Story = {};
 const ALL: PaymentMethod[] = ['card', 'transfer', 'virtualAccount', 'naver', 'kakao', 'payco'];
 export const Group: Story = {
   name: '선택 그룹 예시',
+  parameters: docsOnly("<PaymentMethodButton method=\"card\" selected={method === 'card'} onClick={() => setMethod('card')} />"),
   render: () => {
     const [v, setV] = useState<PaymentMethod>('card');
     return (
@@ -30,13 +34,11 @@ export const Group: Story = {
 };
 export const States: Story = {
   name: '전체 상태',
+  parameters: docsOnly('<PaymentMethodButton method="card" selected />'),
   render: () => (
-    <div className="grid grid-cols-3 gap-2">
-      {ALL.flatMap((m) => [
-        <PaymentMethodButton key={m + 'd'} method={m} />,
-        <PaymentMethodButton key={m + 's'} method={m} selected />,
-        <PaymentMethodButton key={m + 'x'} method={m} disabled />,
-      ])}
-    </div>
+    <DocTable
+      cols={['Default', 'Active', 'Disabled']}
+      rows={ALL.map((m) => [m, <PaymentMethodButton method={m} />, <PaymentMethodButton method={m} selected />, <PaymentMethodButton method={m} disabled />])}
+    />
   ),
 };

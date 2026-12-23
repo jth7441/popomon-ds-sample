@@ -148,7 +148,7 @@ export function NaviTopPC({
       onMouseLeave={() => setHovered(undefined)}
       className={cn('relative flex h-[84px] w-full min-w-[1280px] items-start justify-between border-b border-border-default bg-white px-[60px] pt-[22px] font-sans', className)}
     >
-      <div className="flex items-center gap-[84px]">
+      <div className="flex shrink-0 items-center gap-[84px]">
         <a href="/" aria-label="포포몬 홈" className="flex">
           <Logo height={40} />
         </a>
@@ -176,20 +176,21 @@ export function NaviTopPC({
           ))}
         </nav>
       </div>
-      <div className="flex items-center gap-5">
-        <label className="relative flex h-[30px] w-[320px] items-start border-b-[1.5px] border-gray-700">
+      {/* 화면이 좁으면 검색창만 줄고, 로그인·이름은 줄바꿈되지 않습니다. */}
+      <div className="flex min-w-0 items-center gap-5">
+        <label className="relative flex h-[30px] w-[320px] min-w-0 items-start border-b-[1.5px] border-gray-700">
           <span className="sr-only">검색</span>
-          <input className="h-5 flex-1 bg-transparent pl-2.5 text-web-b2 text-text-primary outline-none placeholder:text-text-primary" placeholder={searchPlaceholder} />
-          <Icon name="search" className="text-icon-primary" />
+          <input className="h-5 min-w-0 flex-1 bg-transparent pl-2.5 text-web-b2 text-text-primary outline-none placeholder:text-text-primary" placeholder={searchPlaceholder} />
+          <Icon name="search" className="shrink-0 text-icon-primary" />
         </label>
-        <button type="button" aria-label="알림" className="text-icon-primary"><Icon name="alarm_On" /></button>
+        <button type="button" aria-label="알림" className="shrink-0 text-icon-primary"><Icon name="alarm_On" /></button>
         {who === 'Logout' ? (
-          <span className="flex gap-4 px-4 text-web-b2 text-black">
+          <span className="flex shrink-0 gap-4 px-4 text-web-b2 whitespace-nowrap text-black">
             <a href="#" className="no-underline text-inherit">로그인</a>
             <a href="#" className="no-underline text-inherit">회원가입</a>
           </span>
         ) : (
-          <button type="button" className="flex h-10 items-center gap-2 rounded-[20px] p-1 text-web-b2 font-bold text-text-primary hover:bg-bg-gray">
+          <button type="button" className="flex h-10 shrink-0 items-center gap-2 rounded-[20px] p-1 text-web-b2 font-bold whitespace-nowrap text-text-primary hover:bg-bg-gray">
             {avatarSrc ? (
               <img src={avatarSrc} alt="" className="size-8 rounded-full object-cover" />
             ) : (
@@ -199,7 +200,7 @@ export function NaviTopPC({
             <Icon name="dropdown" size={16} />
           </button>
         )}
-        <button type="button" aria-label="전체 메뉴" className="text-icon-primary"><Icon name="menu" /></button>
+        <button type="button" aria-label="전체 메뉴" className="shrink-0 text-icon-primary"><Icon name="menu" /></button>
       </div>
       {sub && sub.length > 0 && (
         <nav aria-label="하위 메뉴" className="absolute top-full left-0 z-10 flex h-14 w-full gap-8 bg-white pl-[279px]">

@@ -57,7 +57,7 @@ export function CheckboxMark({ checked, disabled, shape = 'round' }: { checked?:
 interface BaseProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'> {
   /** 오른쪽 레이블. 비우면 아이콘만 */
   label?: ReactNode;
-  /** 레이블 크기. Figma size=Large(16px, B1_16) · Medium(14px, B2_14). PC 폼은 large */
+  /** 레이블 크기. large 16px(`B1_16`) · medium 14px(`B2_14`). PC 폼은 large */
   size?: SelectionSize;
 }
 

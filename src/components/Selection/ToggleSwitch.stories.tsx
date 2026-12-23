@@ -1,6 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
 import { ToggleSwitch } from './Selection';
+import { docs, docsOnly } from '../../lib/docs';
 import { figmaDoc } from '../../lib/figma';
+
+const { DocCard, DocCards } = docs;
 
 const meta = {
   title: 'Components/Selections/ToggleSwitch',
@@ -12,12 +16,18 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+function ToggleDemo({ defaultOn = false }: { defaultOn?: boolean }) {
+  const [on, setOn] = useState(defaultOn);
+  return <DocCard name={on ? 'On' : 'Off'}><ToggleSwitch aria-label="알림 받기" checked={on} onChange={(e) => setOn(e.target.checked)} /></DocCard>;
+}
+
 export const OnOff: Story = {
   name: 'On / Off',
+  parameters: docsOnly('<ToggleSwitch aria-label="알림 받기" defaultChecked />'),
   render: () => (
-    <div className="flex gap-4">
-      <ToggleSwitch aria-label="꺼짐" />
-      <ToggleSwitch aria-label="켜짐" defaultChecked />
-    </div>
+    <DocCards>
+      <ToggleDemo defaultOn />
+      <ToggleDemo />
+    </DocCards>
   ),
 };

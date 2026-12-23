@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { TextField } from './TextField';
+import { docs, docsOnly } from '../../lib/docs';
 import { figmaDoc } from '../../lib/figma';
+
+const { DocTable } = docs;
 
 const meta = {
   title: 'Components/Textfields',
@@ -23,15 +26,18 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 export const States: Story = {
   name: '전체 상태',
+  parameters: docsOnly('<TextField label="필드 레이블" placeholder="플레이스 홀더" />\n<TextField status="error" helperText="도움 메시지" />'),
   render: () => (
-    <div className="grid gap-5">
-      <TextField placeholder="플레이스 홀더" />
-      <TextField defaultValue="내용입력" />
-      <TextField label="필드 레이블" placeholder="플레이스 홀더" />
-      <TextField defaultValue="내용입력" disabled />
-      <TextField defaultValue="내용 입력" status="error" helperText="도움 메시지" />
-      <TextField defaultValue="내용 입력" status="success" helperText="도움 메시지" />
-      <TextField placeholder="플레이스 홀더" select readOnly />
-    </div>
+    <DocTable
+      rows={[
+        ['Default', <TextField placeholder="플레이스 홀더" />],
+        ['Filled', <TextField defaultValue="내용 입력" />],
+        ['Label', <TextField label="필드 레이블" placeholder="플레이스 홀더" />],
+        ['Disabled', <TextField defaultValue="내용 입력" disabled />],
+        ['Error', <TextField defaultValue="내용 입력" status="error" helperText="도움 메시지" />],
+        ['Success', <TextField defaultValue="내용 입력" status="success" helperText="도움 메시지" />],
+        ['Select', <TextField placeholder="플레이스 홀더" select readOnly />],
+      ]}
+    />
   ),
 };

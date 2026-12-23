@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FloatingButton } from './FloatingButton';
+import { docs, docsOnly } from '../../lib/docs';
 import { figmaDoc } from '../../lib/figma';
+
+const { DocCard, DocCards } = docs;
 
 const meta = {
   title: 'Components/Buttons/FloatingButton',
@@ -23,11 +26,12 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 export const AllKinds: Story = {
   name: '전체 종류',
+  parameters: docsOnly('<FloatingButton kind="talk" />'),
   render: () => (
-    <div className="flex gap-3">
+    <DocCards>
       {(['talk', 'campaign', 'aiRegister', 'top', 'home', 'customerCenter', 'channel'] as const).map((k) => (
-        <FloatingButton key={k} kind={k} />
+        <DocCard key={k} name={k}><FloatingButton kind={k} /></DocCard>
       ))}
-    </div>
+    </DocCards>
   ),
 };

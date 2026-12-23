@@ -1,7 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { BottomNav, NAVI_ITEMS, NaviItem, type NaviItemIcon } from './BottomNavigation';
+import { docs, docsOnly } from '../../lib/docs';
 import { figmaDoc } from '../../lib/figma';
+
+const { DocCard, DocCards, DocTable } = docs;
 
 const meta = {
   title: 'Components/Bottom Navigation',
@@ -20,26 +23,29 @@ export const Playground: Story = {
 };
 export const UserTypes: Story = {
   name: '사용자 유형별',
+  parameters: docsOnly('<BottomNav userType="client" active="Client_Folder" />'),
   render: () => (
-    <div className="grid gap-3 bg-bg-gray p-2">
-      <BottomNav userType="influencer" />
-      <BottomNav userType="client" active="Client_Folder" />
-      <BottomNav userType="logout" active="Search_Campaign" />
-    </div>
+    <DocTable
+      rows={[
+        ['influencer', <div className="border-x border-b border-border-default"><BottomNav userType="influencer" /></div>],
+        ['client', <div className="border-x border-b border-border-default"><BottomNav userType="client" active="Client_Folder" /></div>],
+        ['logout', <div className="border-x border-b border-border-default"><BottomNav userType="logout" active="Search_Campaign" /></div>],
+      ]}
+    />
   ),
 };
 export const Items: Story = {
   name: 'NaviItem (MO · PC)',
-  parameters: { docs: { description: { story: figmaDoc('하단 탭의 단일 메뉴 항목입니다. 모바일 72×64, PC 96×64 크기를 지원합니다.', '19606:633') } } },
+  parameters: docsOnly('<NaviItem icon="Home" device="mobile" active />\n<NaviItem icon="Chat" device="pc" noti={1} />', figmaDoc('하단 탭의 단일 메뉴 항목입니다. 왼쪽이 모바일(72×64), 오른쪽이 PC(96×64)이며, 아래 이름을 `icon`에 넣어 사용합니다.', '19606:633')),
   render: () => (
-    <div className="grid gap-3 bg-bg-gray p-2">
-      {(['mobile', 'pc'] as const).map((d) => (
-        <div key={d} className="flex flex-wrap gap-px">
-          {(Object.keys(NAVI_ITEMS) as NaviItemIcon[]).map((ic, i) => (
-            <NaviItem key={ic} icon={ic} device={d} active={i === 0} noti={ic === 'Chat' ? 1 : undefined} className={d === 'mobile' ? 'flex-none' : ''} />
+    <DocCards perRow={5} width={178}>
+      {(Object.keys(NAVI_ITEMS) as NaviItemIcon[]).map((ic, i) => (
+        <DocCard key={ic} name={ic}>
+          {(['mobile', 'pc'] as const).map((d) => (
+            <NaviItem key={d} icon={ic} device={d} active={i === 0} noti={ic === 'Chat' ? 1 : undefined} className="flex-none" />
           ))}
-        </div>
+        </DocCard>
       ))}
-    </div>
+    </DocCards>
   ),
 };

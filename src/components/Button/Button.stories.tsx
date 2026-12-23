@@ -1,7 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from './Button';
 import { iconNames } from '../Icon/Icon';
+import { docs, docsOnly } from '../../lib/docs';
 import { figmaDoc } from '../../lib/figma';
+
+const { DocTable } = docs;
 
 const meta = {
   title: 'Components/Buttons/Button',
@@ -27,37 +30,39 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
+const SIZES = [['L', 48], ['M', 40], ['S', 32], ['XS', 24]] as const;
+
 export const Primary: Story = {
+  parameters: docsOnly('<Button size="L">버튼</Button>\n<Button size="L" buttonStyle="line">버튼</Button>\n<Button size="L" leftIcon="add">추가하기</Button>'),
   render: () => (
-    <div className="grid gap-3">
-      {(['L', 'M', 'S', 'XS'] as const).map((s) => (
-        <div key={s} className="flex items-center gap-2">
-          <span className="w-6 text-web-c3 text-text-tertiary">{s}</span>
-          <Button size={s}>버튼</Button>
-          <Button size={s} disabled>버튼</Button>
-          <Button size={s} buttonStyle="line">버튼</Button>
-          <Button size={s} buttonStyle="line" disabled>버튼</Button>
-          <Button size={s} leftIcon="add">추가하기</Button>
-          <Button size={s} rightIcon="arrow-next">다음</Button>
-        </div>
-      ))}
-    </div>
+    <DocTable
+      cols={['Solid', 'Solid Disabled', 'Line', 'Line Disabled', '왼쪽 아이콘', '오른쪽 아이콘']}
+      rows={SIZES.map(([s, h]) => [
+        `${s} (${h}px)`,
+        <Button size={s}>버튼</Button>,
+        <Button size={s} disabled>버튼</Button>,
+        <Button size={s} buttonStyle="line">버튼</Button>,
+        <Button size={s} buttonStyle="line" disabled>버튼</Button>,
+        <Button size={s} leftIcon="add">추가하기</Button>,
+        <Button size={s} rightIcon="arrow-next">다음</Button>,
+      ])}
+    />
   ),
 };
 
 export const Secondary: Story = {
+  parameters: docsOnly('<Button variant="secondary" size="L">버튼</Button>\n<Button variant="secondary" size="L" buttonStyle="line">버튼</Button>'),
   render: () => (
-    <div className="grid gap-3">
-      {(['L', 'M', 'S', 'XS'] as const).map((s) => (
-        <div key={s} className="flex items-center gap-2">
-          <span className="w-6 text-web-c3 text-text-tertiary">{s}</span>
-          <Button variant="secondary" size={s}>버튼</Button>
-          <Button variant="secondary" size={s} disabled>버튼</Button>
-          <Button variant="secondary" size={s} buttonStyle="line">버튼</Button>
-          <Button variant="secondary" size={s} leftIcon="add">추가하기</Button>
-        </div>
-      ))}
-    </div>
+    <DocTable
+      cols={['Solid', 'Solid Disabled', 'Line', '왼쪽 아이콘']}
+      rows={SIZES.map(([s, h]) => [
+        `${s} (${h}px)`,
+        <Button variant="secondary" size={s}>버튼</Button>,
+        <Button variant="secondary" size={s} disabled>버튼</Button>,
+        <Button variant="secondary" size={s} buttonStyle="line">버튼</Button>,
+        <Button variant="secondary" size={s} leftIcon="add">추가하기</Button>,
+      ])}
+    />
   ),
 };
 

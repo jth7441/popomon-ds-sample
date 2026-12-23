@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Recommend } from './Recommend';
+import { docs, docsOnly } from '../../lib/docs';
 import { figmaDoc } from '../../lib/figma';
+
+const { DocTable } = docs;
 
 const meta = {
   title: 'Components/Status',
@@ -12,15 +15,18 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+const LEVELS = ['best', 'good', 'normal', 'none'] as const;
+
 export const All: Story = {
   name: '전체 등급',
+  parameters: docsOnly('<Recommend level="best" device="pc" />'),
   render: () => (
-    <div className="grid gap-4">
-      {(['pc', 'mobile'] as const).map((d) => (
-        <div key={d} className="flex items-center gap-4">
-          {(['best', 'good', 'normal', 'none'] as const).map((l) => <Recommend key={l} level={l} device={d} />)}
-        </div>
-      ))}
-    </div>
+    <DocTable
+      cols={[...LEVELS]}
+      rows={[
+        ['pc (84px)', ...LEVELS.map((l) => <Recommend level={l} />)],
+        ['mobile (60px)', ...LEVELS.map((l) => <Recommend level={l} device="mobile" />)],
+      ]}
+    />
   ),
 };

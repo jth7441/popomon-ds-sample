@@ -1,7 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { CalendarDate } from './CalendarDate';
+import { docs, docsOnly } from '../../lib/docs';
 import { figmaDoc } from '../../lib/figma';
+
+const { DocTable } = docs;
 
 const meta = {
   title: 'Components/Calendar',
@@ -16,27 +19,37 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
+const PLAN = [{ name: '인플루언서명', time: 'HH:MM' }, { name: '포포몬인플루언서', time: '11:30' }];
+
 export const States: Story = {
   name: '전체 상태',
+  parameters: docsOnly(
+    '<CalendarDate device="mobile" day={1} selected hasData />\n<CalendarDate device="pcL" day={1} schedules={schedules} onAddSchedule={() => {}} />',
+    'pcL은 마우스를 올리면 일정 등록 버튼이 나타납니다.',
+  ),
   render: () => (
-    <div className="grid gap-4">
-      {(['mobile', 'pcM'] as const).map((d) => (
-        <div key={d} className="flex gap-2">
-          <CalendarDate device={d} day={1} />
-          <CalendarDate device={d} day={30} outside />
-          <CalendarDate device={d} day={2} hasData />
-          <CalendarDate device={d} day={3} selected />
-          <CalendarDate device={d} day={4} selected hasData />
-        </div>
-      ))}
-      <div className="flex gap-2">
-        <CalendarDate device="pcL" day={1} />
-        <CalendarDate device="pcL" day={31} outside />
-        <CalendarDate device="pcL" day={2} schedules={[{ name: '인플루언서명', time: 'HH:MM' }, { name: '포포몬인플루언서', time: '11:30' }]} />
-        <CalendarDate device="pcL" day={3} selected schedules={[{ name: '인플루언서명', time: 'HH:MM' }]} />
-        <CalendarDate device="pcL" day={4} onAddSchedule={() => {}} />
-      </div>
-    </div>
+    <DocTable
+      tight
+      cols={['Default', '다른 달', '일정 있음', 'Selected', 'Selected · 일정 있음']}
+      rows={[
+        ...(['mobile', 'pcM'] as const).map((d): [string, ...ReactNode[]] => [
+          d,
+          <CalendarDate device={d} day={1} />,
+          <CalendarDate device={d} day={30} outside />,
+          <CalendarDate device={d} day={2} hasData />,
+          <CalendarDate device={d} day={3} selected />,
+          <CalendarDate device={d} day={4} selected hasData />,
+        ]),
+        [
+          'pcL',
+          <CalendarDate device="pcL" day={1} onAddSchedule={() => {}} />,
+          <CalendarDate device="pcL" day={30} outside />,
+          <CalendarDate device="pcL" day={2} schedules={PLAN} />,
+          <CalendarDate device="pcL" day={3} selected />,
+          <CalendarDate device="pcL" day={4} selected schedules={PLAN.slice(0, 1)} />,
+        ],
+      ]}
+    />
   ),
 };
 

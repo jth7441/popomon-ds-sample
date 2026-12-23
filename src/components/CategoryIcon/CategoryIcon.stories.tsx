@@ -2,7 +2,10 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { CATEGORIES, CategoryIcon, type Category } from './CategoryIcon';
 import { Chip } from '../Chip/Chip';
+import { docs, docsOnly } from '../../lib/docs';
 import { figmaDoc } from '../../lib/figma';
+
+const { DocCard, DocCards } = docs;
 
 const meta = {
   title: 'Components/Category',
@@ -16,15 +19,21 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 export const All: Story = {
   name: '전체 카테고리',
+  parameters: docsOnly('<CategoryIcon category="Food" />\n<CategoryIcon category="Food" active={false} />', '왼쪽이 활성, 오른쪽이 비활성이며, 아래 이름을 `category`에 넣어 사용합니다.'),
   render: () => (
-    <div className="grid gap-3">
-      <div className="flex gap-3">{(Object.keys(CATEGORIES) as Category[]).map((c) => <CategoryIcon key={c} category={c} />)}</div>
-      <div className="flex gap-3">{(Object.keys(CATEGORIES) as Category[]).map((c) => <CategoryIcon key={c} category={c} active={false} />)}</div>
-    </div>
+    <DocCards perRow={6}>
+      {(Object.keys(CATEGORIES) as Category[]).map((c) => (
+        <DocCard key={c} name={c}>
+          <CategoryIcon category={c} />
+          <CategoryIcon category={c} active={false} />
+        </DocCard>
+      ))}
+    </DocCards>
   ),
 };
 export const WithChip: Story = {
   name: '칩과 함께 쓰기',
+  parameters: docsOnly('<Chip selected>\n  <CategoryIcon category="Food" />\n  맛집\n</Chip>'),
   render: () => {
     const [on, setOn] = useState<Category>('Food');
     return (

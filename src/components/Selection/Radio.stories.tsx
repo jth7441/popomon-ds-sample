@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Radio } from './Selection';
+import { docs, docsOnly } from '../../lib/docs';
 import { figmaDoc } from '../../lib/figma';
+
+const { DocTable } = docs;
 
 const meta = {
   title: 'Components/Selections/Radio',
@@ -15,6 +18,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 export const Group: Story = {
   name: '그룹 예시',
+  parameters: docsOnly('<Radio name="sort" label="최신순" defaultChecked />\n<Radio name="sort" label="인기순" />'),
   render: () => (
     <div role="radiogroup" aria-label="정렬" className="grid gap-2">
       <Radio name="sort" label="최신순" defaultChecked />
@@ -26,10 +30,13 @@ export const Group: Story = {
 };
 export const Sizes: Story = {
   name: '크기',
+  parameters: docsOnly('<Radio name="sort" size="large" label="레이블" />'),
   render: () => (
-    <div className="grid gap-3">
-      <Radio name="size-l" size="large" label="Large 16px" defaultChecked />
-      <Radio name="size-m" size="medium" label="Medium 14px" defaultChecked />
-    </div>
+    <DocTable
+      rows={[
+        ['large (16px)', <Radio name="size-l" size="large" className="flex" label="레이블" defaultChecked />],
+        ['medium (14px)', <Radio name="size-m" size="medium" className="flex" label="레이블" defaultChecked />],
+      ]}
+    />
   ),
 };
