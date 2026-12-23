@@ -14,7 +14,7 @@ const meta = {
   component: Dropdown,
   parameters: {
     layout: 'padded',
-    docs: { description: { component: figmaDoc('펼침 목록. 닫힘(Off) · 열림(On) · 더보기(More) 상태가 있습니다.', '19991:641') } },
+    docs: { description: { component: figmaDoc('드롭다운 메뉴입니다. Off(닫힘) · Open(열림) · More(더보기) 형태를 지원합니다.', '19991:641') } },
   },
   args: { options, defaultValue: 'default', 'aria-label': '정렬' },
   decorators: [(S) => <div style={{ minHeight: 220 }}><S /></div>],
@@ -23,9 +23,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
-export const Open: Story = { name: '열림(On)', args: { defaultOpen: true, defaultValue: 'o1' } };
+export const Open: Story = { name: 'Open', args: { defaultOpen: true, defaultValue: 'o1' } };
 export const More: Story = {
-  name: '더보기(More)',
+  name: 'More',
   render: () => <MoreMenu defaultOpen items={options.slice(1)} />,
   decorators: [(S) => <div style={{ paddingLeft: 140 }}><S /></div>],
 };

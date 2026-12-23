@@ -5,7 +5,7 @@ import { figmaDoc } from '../../lib/figma';
 const meta = {
   title: 'Components/Toast',
   component: Toast,
-  parameters: { docs: { description: { component: figmaDoc('잠시 떠오르는 안내 메시지(328). 경고 톤이며 오른쪽에 빨간 작은 버튼(`actionType="button"`)이나 글자+화살표(`actionType="text"`)를 붙일 수 있습니다.', '20625:718') } } },
+  parameters: { docs: { description: { component: figmaDoc('짧은 안내 메시지를 띄우는 토스트(328px)입니다. 경고 톤이며 오른쪽에 액션 버튼(`actionType="button"`) 또는 텍스트 링크(`actionType="text"`)를 추가할 수 있습니다.', '20625:718') } } },
   argTypes: { message: { control: 'text' }, actionLabel: { control: 'text' }, actionType: { control: 'inline-radio', options: ['button', 'text'] } },
   args: { message: 'Text' },
 } satisfies Meta<typeof Toast>;

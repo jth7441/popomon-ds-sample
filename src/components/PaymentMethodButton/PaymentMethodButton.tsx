@@ -18,7 +18,7 @@ const LOGO: Partial<Record<PaymentMethod, { name: string; label: string }>> = {
   payco: { name: 'payment/payco', label: '페이코' },
 };
 
-/** 결제 수단 선택 버튼. Figma `Payment`(19781:166). 상태: 기본 · 선택(Active) · 비활성(disabled) */
+/** 결제 수단 선택 버튼. Figma `Payment`(19781:166). 상태: Default · Active · Disabled */
 export function PaymentMethodButton({ method, selected, disabled, className, ...rest }: PaymentMethodButtonProps) {
   const logo = LOGO[method];
   return (

@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component: figmaDoc(
-          '주요·보조 행동 버튼. 크기 4단계 × 채움/라인 × 상태(기본·눌림·비활성), 좌우 아이콘을 넣을 수 있습니다.',
+          'Primary · Secondary 버튼입니다. 크기 4단계(L·M·S·XS) × Solid/Line × 상태(Default·Pressed·Disabled)를 지원하며 좌우 아이콘을 넣을 수 있습니다.',
           '1:37185',
         ),
       },
@@ -62,7 +62,7 @@ export const Secondary: Story = {
 };
 
 export const FullWidth: Story = {
-  name: '전체 너비',
+  name: 'Full Width',
   args: { fullWidth: true, children: '신청하기' },
   decorators: [(S) => <div style={{ width: 328 }}><S /></div>],
 };

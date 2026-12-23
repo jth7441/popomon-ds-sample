@@ -6,7 +6,7 @@ import { Button } from '../Button/Button';
 export interface BottomSheetProps {
   title: ReactNode;
   children?: ReactNode;
-  /** 아래 주 버튼 글자 */
+  /** 하단 Primary 버튼 레이블 */
   actionLabel?: string;
   onAction?: () => void;
   onClose?: () => void;

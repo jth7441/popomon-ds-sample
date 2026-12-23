@@ -29,7 +29,7 @@ function useOutside(ref: React.RefObject<HTMLElement | null>, onOut: () => void)
   }, [ref, onOut]);
 }
 
-/** 펼침 목록. Figma `Dropdown`(19991:641)의 Off(닫힘)·On(열림) 상태 */
+/** 드롭다운 메뉴. Figma `Dropdown`(19991:641)의 Off(닫힘)·Open(열림) 상태 */
 export function Dropdown({ options, value, defaultValue, onChange, placeholder = '선택', defaultOpen, className, ...aria }: DropdownProps) {
   const [open, setOpen] = useState(!!defaultOpen);
   const [own, setOwn] = useState(defaultValue);

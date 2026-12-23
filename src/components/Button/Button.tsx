@@ -7,9 +7,9 @@ export type ButtonStyle = 'solid' | 'line';
 export type ButtonSize = 'L' | 'M' | 'S' | 'XS';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  /** 색 위계. Figma ButtonPrimary / ButtonSecondary */
+  /** 버튼 위계(primary · secondary). Figma ButtonPrimary / ButtonSecondary */
   variant?: ButtonVariant;
-  /** 채움(solid) · 라인(line) */
+  /** Solid / Line 스타일 */
   buttonStyle?: ButtonStyle;
   /** 높이 L 48 · M 40 · S 32 · XS 24 */
   size?: ButtonSize;
@@ -17,7 +17,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   leftIcon?: IconName;
   /** 오른쪽 아이콘 (Figma right-icon) */
   rightIcon?: IconName;
-  /** 부모 너비를 꽉 채움 */
+  /** 부모 너비에 맞춤 (Full Width) */
   fullWidth?: boolean;
   children?: ReactNode;
 }
@@ -45,7 +45,7 @@ const toneCls: Record<ButtonVariant, Record<ButtonStyle, string>> = {
 
 /**
  * 버튼. Figma `ButtonPrimary`(1:37185) · `ButtonSecondary`(1:37369)를 하나로 합친 컴포넌트입니다.
- * 눌림(pressed) 상태는 `:active`로, 비활성은 `disabled`로 표현합니다.
+ * Pressed 상태는 `:active`로, Disabled 상태는 `disabled`로 표현합니다.
  */
 export function Button({
   variant = 'primary',

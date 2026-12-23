@@ -9,7 +9,7 @@ const meta = {
     docs: {
       description: {
         component: figmaDoc(
-          '입력 필드(328×48). 포커스하면 보라 테두리와 지우기 버튼이 나타나고, `status`로 오류·성공을 표시합니다.',
+          '입력 필드(328×48)입니다. Focus 시 Primary 테두리와 지우기 버튼이 표시되며, `status`로 Error · Success 상태를 표현합니다.',
           '1:39422',
         ),
       },
