@@ -1,5 +1,6 @@
 import { useState, type ButtonHTMLAttributes } from 'react';
 import { cn } from '../../lib/cn';
+import { hasTextColor } from '../../lib/textColor';
 import { Graphic } from '../../lib/Graphic';
 import { Icon, type IconName, type IconVariant } from '../Icon/Icon';
 
@@ -78,7 +79,7 @@ const TOUCH_AREA_CLASS: Record<TouchAreaSize, string> = { 32: 'size-8', 40: 'siz
 export function IconButton({ icon, label, size = 44, iconSize = TOUCH_AREA_ICON[size], variant, className, ...rest }: IconButtonProps) {
   return (
     <button type="button" aria-label={label} className={cn('inline-flex shrink-0 items-center justify-center rounded-m text-icon-primary hover:bg-bg-gray focus-visible:outline-2 focus-visible:outline-primary', TOUCH_AREA_CLASS[size], className)} {...rest}>
-      <Icon name={icon} variant={variant} size={iconSize} />
+      <Icon name={icon} variant={variant} size={iconSize} className={hasTextColor(className) ? 'text-current' : undefined} />
     </button>
   );
 }

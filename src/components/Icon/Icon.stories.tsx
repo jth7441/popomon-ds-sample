@@ -1,15 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState, type ComponentType } from 'react';
 import { Icon, iconNames, iconVariants, type IconName, type IconVariant } from './Icon';
-import { iconData } from './iconData';
 import { IconButton, SNS_CHANNELS, SnsIcon, TOUCH_AREA_ICON, WishlistButton, type SnsIconProps, type TouchAreaSize } from '../SnsIcon/SnsIcon';
 import { figmaDoc } from '../../lib/figma';
-
-type Entry = { color: boolean };
-const isMulti = (n: IconName, v: IconVariant) => {
-  const set = iconData[n] as Partial<Record<IconVariant, Entry>>;
-  return set[v] ? !set[v]!.color : false;
-};
 
 const meta = {
   title: 'Foundations/Icons & Touch Area',
@@ -21,8 +14,8 @@ const meta = {
         component: figmaDoc(
           `Figma Icons & Touch Area 페이지의 일반 아이콘 ${iconNames.length}종, SNS 채널 아이콘, 찜 버튼, 터치 영역 버튼(IconButton)을 제공합니다.\n\n` +
             '- **이름·스타일**: Figma `Icons/<이름>` 세트와 동일하며(콜론은 `-`), `variant="stroke"`(기본)와 `variant="filled"`를 지원합니다.\n' +
-            '- **단색 아이콘**: `currentColor` 기반이라 글자색으로 색상을 바꿉니다. 옆 텍스트와 같은 단계(`text-icon-primary`~`white`), 선택 상태는 `text-primary`를 사용합니다.\n' +
-            '- **고정 색 아이콘**: 브랜드 색이 포함된 아이콘(찜·포인트·인플루언서 등)은 Figma 원본 색을 유지합니다.',
+            '- **색상**: 모든 아이콘은 `className="text-primary"`나 `color`로 색을 바꿀 수 있습니다. 옆 텍스트와 같은 단계(`text-icon-primary`~`white`), 선택 상태는 `text-primary`를 사용합니다.\n' +
+            '- **자기 색이 있는 아이콘**: 찜·포인트·인플루언서 등은 색을 지정하지 않으면 Figma 원본 색으로 표시됩니다.',
           '20767:63',
         ),
       },
@@ -39,7 +32,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
-  render: (args) => <Icon {...args} style={{ color: (args as { color?: string }).color ?? 'var(--color-text-primary)' }} />,
+  render: (args) => <div className="text-text-primary"><Icon {...args} /></div>,
 };
 
 export const Variants: Story = {
@@ -107,13 +100,11 @@ function Gallery() {
               </div>
               <span className="w-full truncate text-center text-mo-c3 text-text-secondary">
                 {n}
-                {vs.some((v) => isMulti(n, v)) && ' ●'}
               </span>
             </div>
           );
         })}
       </div>
-      <p className="mt-3 text-web-c3 text-text-tertiary">● 표시는 Figma 색 그대로 고정된 아이콘입니다(브랜드 색·여러 색). 글자색으로 바꿀 수 없습니다.</p>
     </div>
   );
 }
