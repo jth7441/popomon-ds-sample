@@ -10,7 +10,7 @@
  *   Primary/default     → --color-primary           → bg-primary
  *   PopomonGray/gray-250→ --color-gray-250          → bg-gray-250
  */
-@theme {
+@theme static {
   /* Tailwind 기본 팔레트·반경은 쓰지 않습니다. 디자인 시스템 값만 쓰도록 초기화 */
   --color-*: initial;
   --radius-*: initial;
