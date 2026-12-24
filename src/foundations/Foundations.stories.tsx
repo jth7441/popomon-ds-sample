@@ -123,7 +123,7 @@ const TYPE: [string, [string, string, string][]][] = [
     ['Mobile/Title/T1_16', 'text-mo-t1', '16 / 24 · Bold'], ['Mobile/Title/T2_14', 'text-mo-t2', '14 / 20 · Bold'],
     ['Mobile/Body/B1_16', 'text-mo-b1', '16 / 24 · Regular'], ['Mobile/Body/B2_14', 'text-mo-b2', '14 / 20 · Regular'],
     ['Mobile/Caption/C1_12', 'text-mo-c1', '12 / 16 · Regular'], ['Mobile/Caption/C2_12', 'text-mo-c2', '12 / 16 · Bold'], ['Mobile/Caption/C3_11', 'text-mo-c3', '11 / 14 · Regular'],
-    ['Mobile/Caption/C4_10', 'text-mo-c4', '10 / 16 · Bold'],
+    ['Mobile/Caption/C4_10', 'text-mo-c4', '10 / 14 · SemiBold'],
   ]],
 ];
 
