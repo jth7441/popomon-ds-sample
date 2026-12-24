@@ -58,7 +58,7 @@ export function Popup({
       aria-labelledby={tid}
       aria-describedby={description ? did : undefined}
       tabIndex={-1}
-      className={cn('relative flex w-[295px] flex-col gap-8 overflow-hidden rounded-xl bg-bg-white font-sans outline-none', className)}
+      className={cn('relative flex w-[295px] flex-col gap-8 overflow-hidden rounded-16 bg-bg-white font-sans outline-none', className)}
     >
       <div className="flex flex-col gap-[5px] px-4 pt-10 text-center">
         <h2 id={tid} className="text-mo-h3 text-text-primary">{title}</h2>

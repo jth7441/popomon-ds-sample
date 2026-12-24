@@ -53,7 +53,7 @@ export function Dropdown({ options, value, defaultValue, onChange, placeholder =
         aria-label={aria['aria-label']}
         onClick={() => setOpen((o) => !o)}
         className={cn(
-          'flex h-12 w-full items-center justify-between gap-1 rounded-s border border-border-default bg-bg-white px-4 py-3 text-web-b2 text-text-primary',
+          'flex h-12 w-full items-center justify-between gap-1 rounded-4 border border-border-default bg-bg-white px-4 py-3 text-web-b2 text-text-primary',
           open && 'invisible',
         )}
       >
@@ -64,7 +64,7 @@ export function Dropdown({ options, value, defaultValue, onChange, placeholder =
         <ul
           id={listId}
           role="listbox"
-          className="absolute top-0 left-0 z-10 w-full overflow-hidden rounded-s border border-border-default bg-bg-white"
+          className="absolute top-0 left-0 z-10 w-full overflow-hidden rounded-4 border border-border-default bg-bg-white"
         >
           {(sel ? [sel, ...options.filter((o) => o !== sel)] : options).map((o) => {
             const on = o.value === cur;
@@ -109,7 +109,7 @@ export function MoreMenu({ items, onSelect, defaultOpen, className }: MoreMenuPr
         <Icon name="more" />
       </button>
       {open && (
-        <ul role="menu" className="absolute top-[30px] right-0 z-10 w-[140px] overflow-hidden rounded-s bg-bg-white outline outline-border-default">
+        <ul role="menu" className="absolute top-[30px] right-0 z-10 w-[140px] overflow-hidden rounded-4 bg-bg-white outline outline-border-default">
           {items.map((it) => (
             <li
               key={it.value}

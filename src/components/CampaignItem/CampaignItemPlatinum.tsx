@@ -28,7 +28,7 @@ export function CampaignItemPlatinum({
   href = '#',
   className,
 }: CampaignItemPlatinumProps) {
-  const box = 'flex flex-col rounded-m border-2 border-gray-250 bg-bg-white font-sans text-text-primary no-underline';
+  const box = 'flex flex-col rounded-8 border-2 border-gray-250 bg-bg-white font-sans text-text-primary no-underline';
 
   if (platform === 'pc') {
     return (
@@ -45,14 +45,14 @@ export function CampaignItemPlatinum({
             </span>
             {applicants !== undefined && <Recruit label={recruitLabel} applicants={applicants} capacity={capacity} className="text-web-b2" />}
           </span>
-          <Thumb image={image} size={152} radius="rounded-m">
+          <Thumb image={image} size={152} radius="rounded-8">
             {countries?.length ? <CountryFlags countries={countries} size="l" className="absolute top-1.5 left-1.5" /> : null}
             {selection && <SelectionBadge type={selection} size="l" className="absolute right-1.5 bottom-1.5" />}
           </Thumb>
         </span>
         <span className="flex items-center justify-between gap-2">
           <Tags channels={channels} type={type} size="pc" />
-          {highlight && <span className="shrink-0 text-web-b3 font-bold text-primary">{highlight}</span>}
+          {highlight && <span className="shrink-0 text-web-b3 font-bold text-brand">{highlight}</span>}
         </span>
       </a>
     );
@@ -76,7 +76,7 @@ export function CampaignItemPlatinum({
             )}
           </span>
         </span>
-        <Thumb image={image} size={88} radius="rounded-s">
+        <Thumb image={image} size={88} radius="rounded-4">
           {countries?.length ? <CountryFlags countries={countries} size="xs" className="absolute top-1 left-1" /> : null}
           {selection && <SelectionBadge type={selection} size="m" className="absolute right-1 bottom-1" />}
         </Thumb>

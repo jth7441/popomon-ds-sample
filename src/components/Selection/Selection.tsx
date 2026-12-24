@@ -97,10 +97,10 @@ export function Radio({ label, size = 'medium', disabled, id, className, ...rest
         )}
       >
         <input id={rid} type="radio" className="peer sr-only" disabled={disabled} {...rest} />
-        <span className="rounded-full peer-checked:hidden peer-focus-visible:outline-2 peer-focus-visible:outline-primary">
+        <span className="rounded-full peer-checked:hidden peer-focus-visible:outline-2 peer-focus-visible:outline-brand">
           <RadioMark disabled={disabled} />
         </span>
-        <span className="hidden rounded-full peer-checked:inline peer-focus-visible:outline-2 peer-focus-visible:outline-primary">
+        <span className="hidden rounded-full peer-checked:inline peer-focus-visible:outline-2 peer-focus-visible:outline-brand">
           <RadioMark checked disabled={disabled} />
         </span>
         {label}
@@ -123,7 +123,7 @@ export function Checkbox({ label, size = 'medium', shape = 'round', checked, def
       <Labeled id={id ?? auto} label={label} size={size} disabled={disabled} checked={on}>
         <input id={id ?? auto} type="checkbox" className="peer sr-only" checked={ctl ? checked : on} disabled={disabled}
           onChange={(e) => { if (!ctl) setOn(e.target.checked); onChange?.(e); }} {...rest} />
-        <span className="rounded-s peer-focus-visible:outline-2 peer-focus-visible:outline-primary">
+        <span className="rounded-4 peer-focus-visible:outline-2 peer-focus-visible:outline-brand">
           <CheckboxMark checked={on} disabled={disabled} shape={shape} />
         </span>
       </Labeled>
@@ -143,7 +143,7 @@ export function ToggleSwitch({ checked, defaultChecked, disabled, onChange, clas
     <label className={cn('relative inline-flex', disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer', className)}>
       <input type="checkbox" role="switch" className="peer sr-only" checked={on} disabled={disabled}
         onChange={(e) => { if (!ctl) setOn(e.target.checked); onChange?.(e); }} {...rest} />
-      <span className={cn('flex h-5 w-[35px] items-center rounded-full p-0.5 transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary',
+      <span className={cn('flex h-5 w-[35px] items-center rounded-full p-0.5 transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand',
         on ? 'bg-green-positive' : 'bg-border-secondary')}>
         <span className={cn('size-4 rounded-full bg-bg-white shadow-[0_1px_2px_rgb(0_0_0/0.15)] transition-transform', on && 'translate-x-[15px]')} />
       </span>

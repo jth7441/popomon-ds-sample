@@ -21,7 +21,7 @@ export function Tab({ selected, tabStyle = 'flex', count, noti, children, classN
       aria-selected={selected}
       className={cn(
         'relative inline-flex h-[38px] shrink-0 items-center justify-center font-sans text-web-t2 whitespace-nowrap',
-        'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary',
+        'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand',
         tabStyle === 'flex' ? 'px-[18px]' : 'flex-1 px-0',
         selected ? 'text-text-primary' : 'text-text-secondary hover:text-text-primary',
         selected && tabStyle === 'full' && 'shadow-[inset_0_-2px_0_var(--color-text-primary)]',
@@ -113,7 +113,7 @@ export function SegmentedControl({ items, value, defaultValue, onChange, classNa
             }}
             className={cn(
               'relative -ml-px flex h-12 flex-1 items-center justify-center border px-4 font-sans text-web-b2 first:ml-0',
-              'focus-visible:z-20 focus-visible:outline-2 focus-visible:outline-primary',
+              'focus-visible:z-20 focus-visible:outline-2 focus-visible:outline-brand',
               i === 0 && 'rounded-l-[6px]',
               i === items.length - 1 && 'rounded-r-[6px]',
               on ? 'z-10 border-purple-700 text-purple-700' : 'border-border-default bg-bg-white text-text-secondary hover:text-text-primary',

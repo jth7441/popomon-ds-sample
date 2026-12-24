@@ -33,8 +33,8 @@ const iconSize: Record<ButtonSize, number> = { L: 24, M: 20, S: 16, XS: 16 };
 const toneCls: Record<ButtonVariant, Record<ButtonStyle, string>> = {
   primary: {
     solid:
-      'bg-primary text-text-white active:bg-primary-pressed active:shadow-[inset_0_0_0_999px_rgb(0_0_0/0.04)] disabled:bg-primary-disabled',
-    line: 'border border-primary text-primary active:bg-purple-50 disabled:border-primary-disabled disabled:text-primary-disabled disabled:bg-transparent',
+      'bg-brand text-text-white active:bg-brand-pressed active:shadow-[inset_0_0_0_999px_rgb(0_0_0/0.04)] disabled:bg-brand-disabled',
+    line: 'border border-brand text-brand active:bg-purple-50 disabled:border-brand-disabled disabled:text-brand-disabled disabled:bg-transparent',
   },
   secondary: {
     solid:
@@ -63,8 +63,8 @@ export function Button({
     <button
       type={type}
       className={cn(
-        'inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-s font-sans transition-colors',
-        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+        'inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-4 font-sans transition-colors',
+        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand',
         'disabled:cursor-not-allowed',
         sizeCls[size],
         toneCls[variant][buttonStyle],

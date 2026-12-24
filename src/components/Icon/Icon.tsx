@@ -27,7 +27,7 @@ export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'name'> {
 /**
  * Figma 아이콘 라이브러리(20767:63)의 아이콘.
  * 아이콘마다 Stroke와 Filled 두 스타일이 있고 `variant`로 고릅니다.
- * 색은 `className="text-primary"`나 `color="#8567fe"`로 바꿉니다. 정하지 않으면 옆 글자색을 따라가고,
+ * 색은 `className="text-brand"`나 `color="#8567fe"`로 바꿉니다. 정하지 않으면 옆 글자색을 따라가고,
  * 찜·포인트처럼 자기 색이 있는 아이콘은 Figma 색으로 나옵니다.
  */
 export function Icon({ name, variant = 'stroke', size, label, ...rest }: IconProps) {

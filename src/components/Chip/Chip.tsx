@@ -16,8 +16,8 @@ export function Chip({ kind = 'default', selected, className, children, ...rest 
       aria-pressed={selected}
       className={cn(
         'inline-flex h-10 shrink-0 items-center gap-1 rounded-full border bg-bg-white px-4 font-sans text-web-b3 whitespace-nowrap',
-        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
-        selected ? 'border-border-active text-primary' : 'border-border-default text-text-primary hover:border-border-secondary',
+        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand',
+        selected ? 'border-border-active text-brand' : 'border-border-default text-text-primary hover:border-border-secondary',
         className,
       )}
       {...rest}

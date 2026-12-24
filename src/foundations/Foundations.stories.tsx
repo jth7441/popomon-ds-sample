@@ -23,10 +23,10 @@ const SEMANTIC: [string, Row[]][] = [
     ['Icon/Tertiary', 'icon-tertiary', 'text-icon-tertiary', 'Text/Tertiary'],
     ['Icon/White', 'icon-white', 'text-icon-white', 'Text/White'],
   ]],
-  ['Primary', [
-    ['Primary/default', 'primary', 'bg-primary', 'purple-700'],
-    ['Primary/pressed', 'primary-pressed', 'bg-primary-pressed', 'purple-800'],
-    ['Primary/disabled', 'primary-disabled', 'bg-primary-disabled', 'purple-100'],
+  ['Brand', [
+    ['Brand/default', 'brand', 'bg-brand', 'purple-700'],
+    ['Brand/pressed', 'brand-pressed', 'bg-brand-pressed', 'purple-800'],
+    ['Brand/disabled', 'brand-disabled', 'bg-brand-disabled', 'purple-100'],
   ]],
   ['Border', [
     ['Border/default', 'border-default', 'border-border-default', 'gray-250'],
@@ -70,7 +70,7 @@ export const Colors: Story = {
             {g === 'Icon' && (
               <ul className="mb-3 list-disc space-y-1 pl-4 text-web-b3 text-text-secondary">
                 <li><strong>기본</strong>: 옆 글자(<code>Text/*</code>)와 같은 단계의 <code>Icon/*</code>을 사용합니다. (예: 보조 글자 옆 → <code>Icon/Secondary</code>)</li>
-                <li><strong>선택·활성</strong>: <code>Primary/default</code>(<code>text-primary</code>)를 사용합니다.</li>
+                <li><strong>선택·활성</strong>: <code>Brand/default</code>(<code>text-brand</code>)를 사용합니다.</li>
                 <li><strong>금지</strong>: <code>text-gray-700</code> 같은 기본 팔레트 값은 아이콘에 직접 쓰지 않습니다.</li>
               </ul>
             )}
@@ -79,7 +79,7 @@ export const Colors: Story = {
               <tbody>
                 {rows.map(([f, t, c, n]) => (
                   <tr key={f} className="border-t border-border-default">
-                    <td className="py-2"><span className="block size-9 rounded-m ring-1 ring-black/10" style={{ background: css(t) }} /></td>
+                    <td className="py-2"><span className="block size-9 rounded-8 ring-1 ring-black/10" style={{ background: css(t) }} /></td>
                     <td>{f}</td>
                     <td><code className="text-web-c1">--color-{t}</code></td>
                     <td><code className="text-web-c1">{c}</code></td>
@@ -98,7 +98,7 @@ export const Colors: Story = {
             <h3 className="mb-2 text-web-t2">{g}</h3>
             <div className="grid grid-cols-[repeat(auto-fill,minmax(104px,1fr))] gap-2">
               {list.map((t) => (
-                <div key={t} className="overflow-hidden rounded-m border border-border-default">
+                <div key={t} className="overflow-hidden rounded-8 border border-border-default">
                   <div className="h-12" style={{ background: css(t) }} />
                   <div className="px-2 py-1.5 text-web-c1">{t}<br /><Hex token={t} /></div>
                 </div>
@@ -146,7 +146,7 @@ export const Typography: Story = {
 };
 
 const SPACE = [2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 80, 120];
-const RADIUS: [string, string, string][] = [['radius-2xs', 'rounded-2xs', '2px'], ['radius-s', 'rounded-s', '4px'], ['radius-m', 'rounded-m', '8px'], ['radius-l', 'rounded-l', '12px'], ['radius-xl', 'rounded-xl', '16px'], ['radius-full', 'rounded-full', '999px']];
+const RADIUS: [string, string, string][] = [['radius-2', 'rounded-2', '2px'], ['radius-4', 'rounded-4', '4px'], ['radius-8', 'rounded-8', '8px'], ['radius-12', 'rounded-12', '12px'], ['radius-16', 'rounded-16', '16px'], ['radius-full', 'rounded-full', '999px']];
 
 export const SpacingAndRadius: Story = {
   name: 'Spacing & Radius',
@@ -159,7 +159,7 @@ export const SpacingAndRadius: Story = {
           <div key={s} className="grid grid-cols-[120px_90px_1fr] items-center gap-3 border-t border-border-default py-1.5 text-web-c1">
             <span>Spacing/space-{s}</span>
             <code>{s / 4 === Math.floor(s / 4) ? `p-${s / 4}` : `p-${s / 4}`}</code>
-            <i className="block h-3 rounded-2xs bg-purple-300" style={{ width: s * 2 }} />
+            <i className="block h-3 rounded-2 bg-purple-300" style={{ width: s * 2 }} />
           </div>
         ))}
       </section>

@@ -30,8 +30,8 @@ export function CampaignItemRec({
 }: CampaignItemRecProps) {
   const pc = platform === 'pc';
   return (
-    <a href={href} className={cn('flex rounded-s bg-bg-white font-sans text-text-primary no-underline', pc ? 'w-[420px] gap-3' : 'w-[328px] gap-2', className)}>
-      <Thumb image={image} size={pc ? 90 : 88} radius="rounded-s">
+    <a href={href} className={cn('flex rounded-4 bg-bg-white font-sans text-text-primary no-underline', pc ? 'w-[420px] gap-3' : 'w-[328px] gap-2', className)}>
+      <Thumb image={image} size={pc ? 90 : 88} radius="rounded-4">
         {countries?.length ? <CountryFlags countries={countries} size={pc ? 's' : 'xs'} className="absolute top-1 left-1" /> : null}
         {selection && <SelectionBadge type={selection} size="m" className="absolute right-0.5 bottom-0.5" />}
       </Thumb>

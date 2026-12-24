@@ -41,7 +41,7 @@ function DocCards({ perRow, width = 104, full, children }: { perRow?: number; wi
 /** 그림 아래에 이름이 있는 카드 */
 function DocCard({ name, stack, children }: { name: string; stack?: boolean; children: ReactNode }) {
   return (
-    <div className="flex flex-col items-center gap-2 rounded-m border border-border-default bg-bg-white px-1 py-3 text-text-primary">
+    <div className="flex flex-col items-center gap-2 rounded-8 border border-border-default bg-bg-white px-1 py-3 text-text-primary">
       <div className={cn('flex flex-1 items-center justify-center gap-2', stack && 'flex-col')}>{children}</div>
       <span title={name} className="w-full truncate text-center text-mo-c3 text-text-secondary">{name}</span>
     </div>

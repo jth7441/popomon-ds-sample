@@ -47,7 +47,7 @@ export function CampaignItem({
   const pc = platform === 'pc';
   return (
     <a href={href} className={cn('flex flex-col font-sans text-text-primary no-underline', pc ? 'w-[280px] gap-3' : 'w-[156px] gap-2', className)}>
-      <Thumb image={image} size={pc ? 280 : 156} radius="rounded-m">
+      <Thumb image={image} size={pc ? 280 : 156} radius="rounded-8">
         {countries?.length ? (
           <CountryFlags countries={countries} size={pc ? 'l' : 'm'} className={cn('absolute', pc ? 'top-2.5 left-2.5' : 'top-1 left-1')} />
         ) : null}
@@ -64,7 +64,7 @@ export function CampaignItem({
               highlight={highlight}
               description={description}
               className={pc ? 'text-web-b3' : 'text-mo-c1'}
-              highlightClass={pc ? 'text-purple-600' : 'text-primary'}
+              highlightClass={pc ? 'text-purple-600' : 'text-brand'}
             />
             {price && <PriceRow price={price} size={pc ? 'pc' : 'mo'} />}
           </span>

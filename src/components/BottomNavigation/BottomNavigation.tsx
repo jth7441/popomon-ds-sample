@@ -37,7 +37,7 @@ export function NaviItem({ icon, label, active, noti, device = 'mobile', classNa
         'relative flex h-16 flex-col items-center bg-bg-white font-sans',
         device === 'pc' ? 'w-24 pt-[11px] text-mo-c2' : 'min-w-[72px] flex-1 pt-3 text-[11px] leading-4',
         active ? 'text-purple-700' : 'text-text-secondary',
-        'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary',
+        'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand',
         className,
       )}
       {...rest}

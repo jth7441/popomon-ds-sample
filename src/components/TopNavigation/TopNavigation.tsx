@@ -163,13 +163,13 @@ export function NaviTopPC({
               onMouseEnter={() => setHovered(m.label)}
               onFocus={() => setHovered(m.label)}
               className={cn('relative flex h-[38px] items-center px-[18px] text-[16px] leading-[22px] font-semibold whitespace-nowrap no-underline first:pl-0',
-                m.label === activeMenu ? 'text-primary' : 'text-text-secondary hover:text-text-primary')}
+                m.label === activeMenu ? 'text-brand' : 'text-text-secondary hover:text-text-primary')}
             >
               {m.label}
               {m.badge && (
                 <span className="absolute top-[39px] left-1/2 z-20 flex -translate-x-1/2 flex-col items-center drop-shadow-[0_0_3.5px_rgb(0_0_0/0.25)]">
                   <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden><path d="M5 0l5 6H0z" fill="#ff5894" /></svg>
-                  <span className="rounded-s bg-[#ff5894] px-2.5 py-1 text-[12px] leading-4 font-semibold whitespace-nowrap text-white">{m.badge}</span>
+                  <span className="rounded-4 bg-[#ff5894] px-2.5 py-1 text-[12px] leading-4 font-semibold whitespace-nowrap text-white">{m.badge}</span>
                 </span>
               )}
             </a>
@@ -210,7 +210,7 @@ export function NaviTopPC({
               href={s.href ?? '#'}
               aria-current={s.label === activeSubMenu ? 'page' : undefined}
               className={cn('flex items-center text-[16px] leading-[22px] whitespace-nowrap no-underline',
-                s.label === activeSubMenu ? 'font-semibold text-primary' : 'font-normal text-text-secondary hover:text-text-primary')}
+                s.label === activeSubMenu ? 'font-semibold text-brand' : 'font-normal text-text-secondary hover:text-text-primary')}
             >
               {s.label}
             </a>

@@ -27,11 +27,11 @@ export function PaymentMethodButton({ method, selected, disabled, className, ...
       aria-pressed={selected}
       disabled={disabled}
       className={cn(
-        'inline-flex h-11 w-[150px] items-center justify-center gap-2 overflow-hidden rounded-s border font-sans text-web-b3',
+        'inline-flex h-11 w-[150px] items-center justify-center gap-2 overflow-hidden rounded-4 border font-sans text-web-b3',
         disabled
           ? 'cursor-not-allowed border-border-default bg-gray-200 text-text-tertiary'
           : selected
-            ? 'border-2 border-primary bg-bg-white text-text-secondary'
+            ? 'border-2 border-brand bg-bg-white text-text-secondary'
             : 'border-border-default bg-bg-white text-text-secondary hover:border-border-secondary',
         !logo && 'px-3',
         className,

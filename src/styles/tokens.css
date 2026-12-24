@@ -7,7 +7,7 @@
  *   Text/Primary        → --color-text-primary      → text-text-primary
  *   BG/gray             → --color-bg-gray           → bg-bg-gray
  *   Border/default      → --color-border-default    → border-border-default
- *   Primary/default     → --color-primary           → bg-primary
+ *   Brand/default       → --color-brand             → bg-brand
  *   PopomonGray/gray-250→ --color-gray-250          → bg-gray-250
  */
 @theme static {
@@ -87,9 +87,9 @@
   --color-border-secondary: var(--color-gray-300);
   --color-border-active: var(--color-purple-700);
 
-  --color-primary: var(--color-purple-700);
-  --color-primary-pressed: var(--color-purple-800);
-  --color-primary-disabled: var(--color-purple-100);
+  --color-brand: var(--color-purple-700);
+  --color-brand-pressed: var(--color-purple-800);
+  --color-brand-disabled: var(--color-purple-100);
 
   --color-ad-text: var(--color-purple-700);
   --color-ad-bg-line: var(--color-purple-700);
@@ -120,11 +120,11 @@
   --spacing: 4px;
 
   /* ---------- Radius ---------- */
-  --radius-2xs: 2px;
-  --radius-s: 4px;
-  --radius-m: 8px;
-  --radius-l: 12px;
-  --radius-xl: 16px;
+  --radius-2: 2px;
+  --radius-4: 4px;
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
   --radius-full: 999px;
 
   /* ---------- Typography (Figma Text Styles) ----------

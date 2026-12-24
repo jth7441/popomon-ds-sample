@@ -57,7 +57,7 @@ export function Tags({ channels = [], type, size, gap = 'gap-1' }: { channels?: 
 }
 
 /** 남은 기간(굵은 보라) + 제공 내역 */
-export function Description({ highlight, description, className, highlightClass = 'text-primary' }: { highlight?: string; description?: string; className: string; highlightClass?: string }) {
+export function Description({ highlight, description, className, highlightClass = 'text-brand' }: { highlight?: string; description?: string; className: string; highlightClass?: string }) {
   if (!highlight && !description) return null;
   return (
     <span className={cn('block truncate', className)}>
@@ -82,13 +82,13 @@ export function PriceRow({ price, size }: { price: { sale: number; original?: nu
 
 const POINT = {
   /** 메인 PC·커넥트관 PC: 아이콘 20, 12px */
-  l: { box: 'h-6 rounded-s px-1', icon: 20, text: 'text-[12px] leading-4 font-normal' },
+  l: { box: 'h-6 rounded-4 px-1', icon: 20, text: 'text-[12px] leading-4 font-normal' },
   /** 메인 MO: 아이콘 16, 10px */
-  m: { box: 'h-5 rounded-s px-1', icon: 16, text: 'text-[10px] leading-4 font-semibold' },
+  m: { box: 'h-5 rounded-4 px-1', icon: 16, text: 'text-[10px] leading-4 font-semibold' },
   /** 커넥트관 MO·추천: 아이콘 12, 10px */
-  s: { box: 'h-[17px] rounded-2xs px-1.5', icon: 12, text: 'text-[10px] leading-[15px] font-semibold' },
+  s: { box: 'h-[17px] rounded-2 px-1.5', icon: 12, text: 'text-[10px] leading-[15px] font-semibold' },
   /** 추천 MO: s와 같고 좌우 여백만 4 */
-  xs: { box: 'h-[17px] rounded-2xs px-1', icon: 12, text: 'text-[10px] leading-[15px] font-semibold' },
+  xs: { box: 'h-[17px] rounded-2 px-1', icon: 12, text: 'text-[10px] leading-[15px] font-semibold' },
 } as const;
 
 /** 보라색 포인트 알약 */

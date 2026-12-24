@@ -26,7 +26,7 @@ const LABEL: Record<FloatingButtonType, string> = {
 /** 화면 오른쪽 아래에 떠 있는 48px 원형 버튼. Figma `FloatingButton`(8940:125417) */
 export function FloatingButton({ kind = 'campaign', className, ...rest }: FloatingButtonProps) {
   const base =
-    'relative inline-flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full font-sans focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+    'relative inline-flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full font-sans focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand';
   const content = () => {
     switch (kind) {
       case 'top':

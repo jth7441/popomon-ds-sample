@@ -46,7 +46,7 @@ export function ChannelBadge({ channel, size = 'pc', children, className }: Chan
       className={cn(
         'inline-flex shrink-0 items-center px-1 font-sans font-semibold whitespace-nowrap',
         size === 'pc' ? 'h-6 text-[12px] leading-4' : 'h-[18px] text-[10px] leading-4',
-        size === 'pc' && !c.sharp ? 'rounded-s' : 'rounded-2xs',
+        size === 'pc' && !c.sharp ? 'rounded-4' : 'rounded-2',
         c.border && 'border border-border-default',
         className,
       )}

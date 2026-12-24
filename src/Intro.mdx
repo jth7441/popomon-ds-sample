@@ -23,21 +23,21 @@ import { Meta } from '@storybook/addon-docs/blocks';
 | Figma | Tailwind 클래스 | CSS 변수 |
 | --- | --- | --- |
 | `Text/Primary` | `text-text-primary` | `--color-text-primary` |
-| `Primary/default` | `bg-primary` · `text-primary` | `--color-primary` |
+| `Brand/default` | `bg-brand` · `text-brand` | `--color-brand` |
 | `Border/default` | `border-border-default` | `--color-border-default` |
 | `BG/gray` | `bg-bg-gray` | `--color-bg-gray` |
 | `Icon/Primary` | `text-icon-primary` | `--color-icon-primary` |
 | `PopomonGray/gray-250` | `bg-gray-250` | `--color-gray-250` |
 | `Spacing/space-16` | `p-4` · `gap-4` (4px 단위) | `--spacing` × 4 |
-| `Radius/radius-m` | `rounded-m` | `--radius-m` |
+| `Radius/radius-8` | `rounded-8` | `--radius-8` |
 | `Web/Body/B3_14` | `text-web-b3` | `--text-web-b3` |
 | `Mobile/Caption/C1_12` | `text-mo-c1` | `--text-mo-c1` |
 
-아이콘 색은 `Icon/*`를 사용합니다. 옆 텍스트(`Text/*`)와 같은 단계를 맞추고, 선택·활성 상태에는 `Primary/default`(`text-primary`)를 사용합니다.
+아이콘 색은 `Icon/*`를 사용합니다. 옆 텍스트(`Text/*`)와 같은 단계를 맞추고, 선택·활성 상태에는 `Brand/default`(`text-brand`)를 사용합니다.
 
 ```tsx
 <p className="text-web-b3 text-text-secondary">보조 설명</p>
-<div className="rounded-m border border-border-default bg-bg-white p-4">카드</div>
+<div className="rounded-8 border border-border-default bg-bg-white p-4">카드</div>
 ```
 
 ## 컴포넌트 쓰는 법
@@ -79,7 +79,7 @@ import '@popomon/ui/styles/index.css';
 ## 그래픽 자산
 
 로고·SNS·카테고리·결제 로고 같은 그림은 Figma에서 그대로 추출한 SVG입니다(`src/assets/graphics`).
-아이콘 142종은 `src/assets/icons/stroke`와 `src/assets/icons/filled`에 있습니다(Figma `Icons/<이름>` 세트의 `style=Stroke|Filled`). `<Icon name="home" variant="filled" />`처럼 고르고, 색은 `className="text-primary"`나 `color`로 바꿉니다.
+아이콘 142종은 `src/assets/icons/stroke`와 `src/assets/icons/filled`에 있습니다(Figma `Icons/<이름>` 세트의 `style=Stroke|Filled`). `<Icon name="home" variant="filled" />`처럼 고르고, 색은 `className="text-brand"`나 `color`로 바꿉니다.
 
 ## 알아 둘 점
 
