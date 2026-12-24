@@ -152,6 +152,7 @@
   --text-mo-c1: 12px;  --text-mo-c1--line-height: 16px;  --text-mo-c1--font-weight: 400;
   --text-mo-c2: 12px;  --text-mo-c2--line-height: 16px;  --text-mo-c2--font-weight: 700;
   --text-mo-c3: 11px;  --text-mo-c3--line-height: 14px;  --text-mo-c3--font-weight: 400;
+  --text-mo-c4: 10px;  --text-mo-c4--line-height: 16px;  --text-mo-c4--font-weight: 700;
 
   /* Figma 컴포넌트에 쓰인 스타일 밖의 작은 글자 */
   --text-micro: 8px;  --text-micro--line-height: 10px;  --text-micro--font-weight: 600;
