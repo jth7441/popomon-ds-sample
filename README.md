@@ -44,7 +44,7 @@ Tailwind 기본 색·반경·글자 크기는 꺼 두었습니다. 디자인 시
 | Border/default | `border-border-default` |
 | Spacing/space-16 | `p-4`, `gap-4` (4px 단위) |
 | Radius/radius-m | `rounded-m` |
-| Web/Body/B2_14 | `text-web-b2` (크기·줄높이·굵기 함께) |
+| Web/Body/B3_14 | `text-web-b3` (크기·줄높이·굵기 함께) |
 
 ## 참고
 
