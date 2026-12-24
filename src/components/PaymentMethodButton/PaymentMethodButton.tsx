@@ -27,7 +27,7 @@ export function PaymentMethodButton({ method, selected, disabled, className, ...
       aria-pressed={selected}
       disabled={disabled}
       className={cn(
-        'inline-flex h-11 w-[150px] items-center justify-center gap-2 overflow-hidden rounded-s border font-sans text-web-b2',
+        'inline-flex h-11 w-[150px] items-center justify-center gap-2 overflow-hidden rounded-s border font-sans text-web-b3',
         disabled
           ? 'cursor-not-allowed border-border-default bg-gray-200 text-text-tertiary'
           : selected

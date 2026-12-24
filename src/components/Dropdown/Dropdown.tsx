@@ -53,7 +53,7 @@ export function Dropdown({ options, value, defaultValue, onChange, placeholder =
         aria-label={aria['aria-label']}
         onClick={() => setOpen((o) => !o)}
         className={cn(
-          'flex h-12 w-full items-center justify-between gap-1 rounded-s border border-border-default bg-bg-white px-4 py-3 text-web-b1 text-text-primary',
+          'flex h-12 w-full items-center justify-between gap-1 rounded-s border border-border-default bg-bg-white px-4 py-3 text-web-b2 text-text-primary',
           open && 'invisible',
         )}
       >
@@ -77,7 +77,7 @@ export function Dropdown({ options, value, defaultValue, onChange, placeholder =
                 onClick={() => pick(o.value)}
                 onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && pick(o.value)}
                 className={cn(
-                  'flex h-[46px] cursor-pointer items-center border-b border-border-default px-4 text-web-b1 last:border-b-0',
+                  'flex h-[46px] cursor-pointer items-center border-b border-border-default px-4 text-web-b2 last:border-b-0',
                   on ? 'bg-purple-50 font-bold text-purple-700' : 'text-text-secondary hover:bg-bg-gray',
                 )}
               >
@@ -119,7 +119,7 @@ export function MoreMenu({ items, onSelect, defaultOpen, className }: MoreMenuPr
                 onSelect?.(it.value);
                 setOpen(false);
               }}
-              className="flex h-[46px] cursor-pointer items-center px-3 text-web-b1 text-text-primary hover:bg-bg-gray"
+              className="flex h-[46px] cursor-pointer items-center px-3 text-web-b2 text-text-primary hover:bg-bg-gray"
             >
               {it.label}
             </li>

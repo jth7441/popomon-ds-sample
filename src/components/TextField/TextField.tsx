@@ -36,7 +36,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
   return (
     <div className={cn('flex w-[328px] max-w-full flex-col gap-1.5 font-sans', className)}>
       {label && (
-        <label htmlFor={inputId} className="text-web-b2 font-bold text-text-primary">
+        <label htmlFor={inputId} className="text-web-b3 font-bold text-text-primary">
           {label}
         </label>
       )}
@@ -73,7 +73,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
             rest.onBlur?.(e);
           }}
           className={cn(
-            'min-w-0 flex-1 bg-transparent text-web-b1 outline-none placeholder:text-text-secondary',
+            'min-w-0 flex-1 bg-transparent text-web-b2 outline-none placeholder:text-text-secondary',
             disabled ? 'text-text-tertiary placeholder:text-text-tertiary' : 'text-text-primary',
           )}
           {...rest}
@@ -101,7 +101,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
         <p
           id={`${inputId}-help`}
           className={cn(
-            'text-web-c3',
+            'text-web-c1',
             status === 'error' ? 'text-red-warning' : status === 'success' ? 'text-green-positive' : 'text-text-secondary',
           )}
         >

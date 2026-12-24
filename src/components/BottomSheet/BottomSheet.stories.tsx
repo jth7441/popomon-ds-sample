@@ -35,7 +35,7 @@ export const AsModal: Story = {
       <>
         <Button onClick={() => setOpen(true)}>시트 열기</Button>
         <BottomSheet title="정렬" open={open} actionLabel="적용" onAction={() => setOpen(false)} onClose={() => setOpen(false)}>
-          <p className="py-2 text-web-b2 text-text-secondary">바깥을 누르거나 X를 누르면 닫힙니다.</p>
+          <p className="py-2 text-web-b3 text-text-secondary">바깥을 누르거나 X를 누르면 닫힙니다.</p>
         </BottomSheet>
       </>
     );

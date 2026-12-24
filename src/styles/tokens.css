@@ -131,15 +131,16 @@
    * 사용: className="text-web-h1"  → 32px / 40px / Bold
    */
   --text-web-h1: 32px;  --text-web-h1--line-height: 40px;  --text-web-h1--font-weight: 700;
-  --text-web-h2: 26px;  --text-web-h2--line-height: 34px;  --text-web-h2--font-weight: 700;
-  --text-web-h3: 22px;  --text-web-h3--line-height: 30px;  --text-web-h3--font-weight: 700;
+  --text-web-h2: 24px;  --text-web-h2--line-height: 32px;  --text-web-h2--font-weight: 700;
+  --text-web-h3: 20px;  --text-web-h3--line-height: 28px;  --text-web-h3--font-weight: 700;
   --text-web-t1: 18px;  --text-web-t1--line-height: 26px;  --text-web-t1--font-weight: 700;
   --text-web-t2: 16px;  --text-web-t2--line-height: 24px;  --text-web-t2--font-weight: 700;
-  --text-web-b1: 16px;  --text-web-b1--line-height: 24px;  --text-web-b1--font-weight: 400;
-  --text-web-b2: 14px;  --text-web-b2--line-height: 20px;  --text-web-b2--font-weight: 400;
-  --text-web-c1: 13px;  --text-web-c1--line-height: 18px;  --text-web-c1--font-weight: 400;
-  --text-web-c2: 13px;  --text-web-c2--line-height: 18px;  --text-web-c2--font-weight: 700;
-  --text-web-c3: 12px;  --text-web-c3--line-height: 16px;  --text-web-c3--font-weight: 400;
+  --text-web-t3: 14px;  --text-web-t3--line-height: 20px;  --text-web-t3--font-weight: 700;
+  --text-web-b1: 18px;  --text-web-b1--line-height: 26px;  --text-web-b1--font-weight: 400;
+  --text-web-b2: 16px;  --text-web-b2--line-height: 24px;  --text-web-b2--font-weight: 400;
+  --text-web-b3: 14px;  --text-web-b3--line-height: 20px;  --text-web-b3--font-weight: 400;
+  --text-web-c1: 12px;  --text-web-c1--line-height: 16px;  --text-web-c1--font-weight: 400;
+  --text-web-c2: 12px;  --text-web-c2--line-height: 16px;  --text-web-c2--font-weight: 700;
 
   --text-mo-h1: 24px;  --text-mo-h1--line-height: 32px;  --text-mo-h1--font-weight: 700;
   --text-mo-h2: 20px;  --text-mo-h2--line-height: 28px;  --text-mo-h2--font-weight: 700;

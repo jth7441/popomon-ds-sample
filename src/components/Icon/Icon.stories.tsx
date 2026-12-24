@@ -68,13 +68,13 @@ function Gallery() {
     <div className="w-[960px] max-w-full">
       <div className="mb-4 flex gap-2">
         <input
-          className="h-10 flex-1 rounded-s border border-border-default px-3 text-web-b2 outline-none focus:border-border-active"
+          className="h-10 flex-1 rounded-s border border-border-default px-3 text-web-b3 outline-none focus:border-border-active"
           placeholder="아이콘 이름 검색"
           value={q}
           onChange={(e) => setQ(e.target.value)}
         />
       </div>
-      <p className="mb-3 text-web-c3 text-text-secondary">
+      <p className="mb-3 text-web-c1 text-text-secondary">
         {list.length}종 · 왼쪽 Stroke, 오른쪽 Filled · 아이콘을 누르면 코드가 복사됩니다 {copied && `· 복사됨: ${copied}`}
       </p>
       <DocCards full width={124}>
@@ -164,7 +164,7 @@ export const TouchArea: Story = {
     },
   },
   render: () => (
-    <table className="text-center text-web-b2 text-text-primary">
+    <table className="text-center text-web-b3 text-text-primary">
       <tbody>
         <tr>
           <td />

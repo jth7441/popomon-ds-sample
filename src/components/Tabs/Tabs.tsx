@@ -112,7 +112,7 @@ export function SegmentedControl({ items, value, defaultValue, onChange, classNa
               onChange?.(it.value);
             }}
             className={cn(
-              'relative -ml-px flex h-12 flex-1 items-center justify-center border px-4 font-sans text-web-b1 first:ml-0',
+              'relative -ml-px flex h-12 flex-1 items-center justify-center border px-4 font-sans text-web-b2 first:ml-0',
               'focus-visible:z-20 focus-visible:outline-2 focus-visible:outline-primary',
               i === 0 && 'rounded-l-[6px]',
               i === items.length - 1 && 'rounded-r-[6px]',

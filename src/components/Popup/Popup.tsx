@@ -62,7 +62,7 @@ export function Popup({
     >
       <div className="flex flex-col gap-[5px] px-4 pt-10 text-center">
         <h2 id={tid} className="text-mo-h3 text-text-primary">{title}</h2>
-        {description && <p id={did} className="text-web-b2 whitespace-pre-line text-text-secondary">{description}</p>}
+        {description && <p id={did} className="text-web-b3 whitespace-pre-line text-text-secondary">{description}</p>}
       </div>
       <div className="flex h-[60px] border-t border-border-default">
         {two && (

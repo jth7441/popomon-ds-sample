@@ -54,7 +54,7 @@ function PCList({ docs, bottom, children }: { docs: boolean; bottom?: string; ch
     <div className="grid gap-8 overflow-x-auto py-6" style={{ zoom: docs ? 0.69 : undefined }}>
       {USERS.map((u) => (
         <div key={u.user} className={cn(docs ? 'min-w-[1440px]' : 'min-w-[1280px]', bottom)}>
-          <p className="px-[60px] pb-2 text-web-b1 text-text-secondary">{u.title}</p>
+          <p className="px-[60px] pb-2 text-web-b2 text-text-secondary">{u.title}</p>
           {children(u)}
         </div>
       ))}

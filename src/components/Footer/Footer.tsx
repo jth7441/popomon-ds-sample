@@ -48,7 +48,7 @@ export function Footer({ device = 'mobile', showSupportLinks, defaultOpen, onCon
       <div className="flex items-start justify-between gap-4">
         <div className="flex flex-col gap-1">
           <strong className="text-[16px] leading-6 font-bold">포포몬 고객센터</strong>
-          <span className={pc ? 'text-web-b1' : 'text-[12px] leading-4'}>평일 09:30~18:30{pc ? ' ' : ''}(점심시간 12:30~13:30)</span>
+          <span className={pc ? 'text-web-b2' : 'text-[12px] leading-4'}>평일 09:30~18:30{pc ? ' ' : ''}(점심시간 12:30~13:30)</span>
         </div>
         {connect}
       </div>
@@ -58,14 +58,14 @@ export function Footer({ device = 'mobile', showSupportLinks, defaultOpen, onCon
           <Icon name={open ? 'arrow-up' : 'arrow-down'} className="text-icon-primary" />
         </button>
         {open && (
-          <ul id={infoId} className={cn('flex flex-col text-text-secondary', pc ? 'gap-0 text-web-b2' : 'gap-1.5 text-[12px] leading-5')}>
+          <ul id={infoId} className={cn('flex flex-col text-text-secondary', pc ? 'gap-0 text-web-b3' : 'gap-1.5 text-[12px] leading-5')}>
             {BUSINESS_INFO.map((l) => <li key={l}>{l}</li>)}
           </ul>
         )}
         {pc ? (
-          <p className="mt-6 text-web-b2 text-text-secondary">Copyright © popomon. All rights reserved.</p>
+          <p className="mt-6 text-web-b3 text-text-secondary">Copyright © popomon. All rights reserved.</p>
         ) : (
-          <nav className="flex items-center gap-[11px] text-web-b2 text-text-secondary">
+          <nav className="flex items-center gap-[11px] text-web-b3 text-text-secondary">
             <a href="#" className="text-inherit no-underline">이용약관</a>
             <i className="h-3 w-px bg-border-default" />
             <a href="#" className="text-inherit no-underline">개인정보 처리방침</a>

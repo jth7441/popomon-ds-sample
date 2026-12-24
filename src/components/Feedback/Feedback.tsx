@@ -25,14 +25,14 @@ export function Toast({ message, actionLabel, actionType = 'button', onAction, c
         className,
       )}
     >
-      <p className="flex-1 text-web-b2 font-semibold text-text-primary">{message}</p>
+      <p className="flex-1 text-web-b3 font-semibold text-text-primary">{message}</p>
       {actionLabel && actionType === 'button' && (
-        <button type="button" onClick={onAction} className="rounded-2xs bg-red-warning px-1 py-0.5 text-web-c3 text-text-white">
+        <button type="button" onClick={onAction} className="rounded-2xs bg-red-warning px-1 py-0.5 text-web-c1 text-text-white">
           {actionLabel}
         </button>
       )}
       {actionLabel && actionType === 'text' && (
-        <button type="button" onClick={onAction} className="flex items-center gap-0.5 text-web-b2 font-semibold text-text-primary">
+        <button type="button" onClick={onAction} className="flex items-center gap-0.5 text-web-b3 font-semibold text-text-primary">
           {actionLabel}
           <Icon name="arrow-next" size={20} className="text-icon-primary" />
         </button>
@@ -57,7 +57,7 @@ export function Tooltip({ children, theme = 'black', className }: TooltipProps) 
       <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden className={cn('-mb-px', black ? 'fill-gray-700' : 'fill-white')}>
         <path d="M5 0l5 6H0z" />
       </svg>
-      <div className={cn('rounded-s py-2.5 text-web-b2', black ? 'bg-gray-700 px-2.5 text-text-white' : 'bg-bg-white px-3 text-text-secondary')}>
+      <div className={cn('rounded-s py-2.5 text-web-b3', black ? 'bg-gray-700 px-2.5 text-text-white' : 'bg-bg-white px-3 text-text-secondary')}>
         {children}
       </div>
     </div>

@@ -63,7 +63,7 @@ export function CampaignItem({
             <Description
               highlight={highlight}
               description={description}
-              className={pc ? 'text-web-b2' : 'text-mo-c1'}
+              className={pc ? 'text-web-b3' : 'text-mo-c1'}
               highlightClass={pc ? 'text-purple-600' : 'text-primary'}
             />
             {price && <PriceRow price={price} size={pc ? 'pc' : 'mo'} />}
@@ -77,7 +77,7 @@ export function CampaignItem({
                 label={recruitLabel}
                 applicants={applicants}
                 capacity={capacity}
-                className={cn('text-text-secondary', pc ? 'text-web-b2' : 'text-mo-c1')}
+                className={cn('text-text-secondary', pc ? 'text-web-b3' : 'text-mo-c1')}
               />
             )}
           </span>

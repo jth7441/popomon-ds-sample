@@ -7,7 +7,7 @@ import { cn } from './cn';
 function DocTable({ cols, rows, colWidth, tight }: { cols?: ReactNode[]; rows: [ReactNode, ...ReactNode[]][]; colWidth?: number; tight?: boolean }) {
   const x = tight ? 'px-2' : 'px-4';
   return (
-    <table className="text-web-b2 text-text-primary">
+    <table className="text-web-b3 text-text-primary">
       {cols && (
         <thead>
           <tr>

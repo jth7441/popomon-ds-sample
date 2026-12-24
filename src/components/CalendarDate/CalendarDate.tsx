@@ -50,7 +50,7 @@ export function CalendarDate({
         <div className="flex justify-end">
           <span
             className={cn(
-              'rounded-s px-1 text-web-b1',
+              'rounded-s px-1 text-web-b2',
               selected ? 'bg-primary font-bold text-text-white' : outside ? 'text-text-tertiary' : 'text-text-primary',
             )}
           >
@@ -75,7 +75,7 @@ export function CalendarDate({
             <button
               type="button"
               onClick={onAddSchedule}
-              className="flex h-[30px] w-[126px] items-center justify-center gap-0.5 rounded-s border border-border-default bg-bg-white text-web-b2 text-text-primary"
+              className="flex h-[30px] w-[126px] items-center justify-center gap-0.5 rounded-s border border-border-default bg-bg-white text-web-b3 text-text-primary"
             >
               <Icon name="add" size={20} className="text-icon-primary" />
               방문 일정 등록
@@ -93,7 +93,7 @@ export function CalendarDate({
       disabled={outside}
       className={cn(
         'relative flex flex-col items-center justify-center font-sans',
-        pc ? 'h-12 w-[66px] text-web-b1' : 'size-10 text-web-b2',
+        pc ? 'h-12 w-[66px] text-web-b2' : 'size-10 text-web-b3',
         selected ? 'bg-primary text-text-white' : 'bg-bg-white',
         !selected && (outside ? 'text-text-tertiary' : 'text-text-primary hover:bg-bg-gray'),
         className,

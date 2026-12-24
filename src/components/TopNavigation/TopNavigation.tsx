@@ -180,17 +180,17 @@ export function NaviTopPC({
       <div className="flex min-w-0 items-center gap-5">
         <label className="relative flex h-[30px] w-[320px] min-w-0 items-start border-b-[1.5px] border-gray-700">
           <span className="sr-only">검색</span>
-          <input className="h-5 min-w-0 flex-1 bg-transparent pl-2.5 text-web-b2 text-text-primary outline-none placeholder:text-text-primary" placeholder={searchPlaceholder} />
+          <input className="h-5 min-w-0 flex-1 bg-transparent pl-2.5 text-web-b3 text-text-primary outline-none placeholder:text-text-primary" placeholder={searchPlaceholder} />
           <Icon name="search" className="shrink-0 text-icon-primary" />
         </label>
         <button type="button" aria-label="알림" className="shrink-0 text-icon-primary"><Icon name="alarm_On" /></button>
         {who === 'Logout' ? (
-          <span className="flex shrink-0 gap-4 px-4 text-web-b2 whitespace-nowrap text-black">
+          <span className="flex shrink-0 gap-4 px-4 text-web-b3 whitespace-nowrap text-black">
             <a href="#" className="no-underline text-inherit">로그인</a>
             <a href="#" className="no-underline text-inherit">회원가입</a>
           </span>
         ) : (
-          <button type="button" className="flex h-10 shrink-0 items-center gap-2 rounded-[20px] p-1 text-web-b2 font-bold whitespace-nowrap text-text-primary hover:bg-bg-gray">
+          <button type="button" className="flex h-10 shrink-0 items-center gap-2 rounded-[20px] p-1 text-web-b3 font-bold whitespace-nowrap text-text-primary hover:bg-bg-gray">
             {avatarSrc ? (
               <img src={avatarSrc} alt="" className="size-8 rounded-full object-cover" />
             ) : (
