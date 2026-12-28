@@ -9,6 +9,7 @@ const meta = {
   title: 'Components/Sheets',
   component: BottomSheet,
   parameters: { docs: { description: { component: figmaDoc('모바일 바텀시트(360px)입니다. 상단 제목·닫기 버튼, 본문 영역, 하단 Primary 버튼으로 구성됩니다.', '1:40752') } } },
+  argTypes: { className: { control: false } },
   args: { title: '타이틀', actionLabel: '확인', modal: false, open: true, onClose: () => {} },
 } satisfies Meta<typeof BottomSheet>;
 export default meta;

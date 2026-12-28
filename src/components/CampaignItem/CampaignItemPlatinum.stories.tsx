@@ -20,6 +20,8 @@ const meta = {
     platform: { control: 'inline-radio', options: ['pc', 'mobile'] },
     selection: { control: 'inline-radio', options: [undefined, 'FirstCome', 'PremierOnly'] },
     countries: { control: 'check', options: ['Korea', 'US', 'China', 'Japan', 'Taiwan'] },
+    href: { control: false },
+    className: { control: false },
   },
   args: {
     platform: 'mobile',
@@ -30,6 +32,7 @@ const meta = {
     highlight: '7일 남음',
     description: '해운대 오션뷰 2주 살기 숙박 체험',
     point: 50000,
+    recruitLabel: '신청',
     applicants: 1210,
     capacity: 15,
   },

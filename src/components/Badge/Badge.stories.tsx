@@ -18,6 +18,7 @@ const meta = {
       },
     },
   },
+  argTypes: { className: { control: false } },
   args: { channel: 'Blog', size: 'pc' },
 } satisfies Meta<typeof ChannelBadge>;
 export default meta;

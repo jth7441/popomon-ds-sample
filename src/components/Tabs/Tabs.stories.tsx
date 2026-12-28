@@ -13,6 +13,7 @@ const meta = {
   parameters: {
     docs: { description: { component: figmaDoc('탭 2~5개 묶음입니다. `flex`(글자 폭 기준 왼쪽 정렬)와 `full`(균등 분할) 스타일을 지원합니다.', '1:38916') } },
   },
+  argTypes: { value: { control: false }, defaultValue: { control: false }, className: { control: false } },
   args: { items: items.slice(0, 3), tabStyle: 'flex', 'aria-label': '캠페인 유형' },
 } satisfies Meta<typeof TabGroup>;
 export default meta;

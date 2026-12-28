@@ -28,6 +28,7 @@ const meta = {
     name: { control: 'select', options: iconNames },
     variant: { control: 'inline-radio', options: ['stroke', 'filled'] },
     color: { control: 'color', description: '아이콘 색. 비우면 옆 글자색을 따라가고, 자기 색이 있는 아이콘은 Figma 색으로 표시됩니다.', table: { type: { summary: 'string' } } },
+    label: { control: false },
   },
   args: { name: 'home', variant: 'stroke', size: 24 },
 } satisfies Meta<typeof Icon>;

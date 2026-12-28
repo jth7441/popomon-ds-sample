@@ -9,6 +9,7 @@ const meta = {
   title: 'Components/Status',
   component: Recommend,
   parameters: { docs: { description: { component: figmaDoc('추천 등급(매우추천·추천·보통·비추천)을 원형 게이지로 보여 줍니다.', '19747:526') } } },
+  argTypes: { className: { control: false } },
   args: { level: 'best', device: 'pc' },
 } satisfies Meta<typeof Recommend>;
 export default meta;

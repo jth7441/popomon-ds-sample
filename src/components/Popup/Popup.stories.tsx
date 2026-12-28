@@ -10,8 +10,8 @@ const meta = {
   title: 'Components/Popup',
   component: Popup,
   parameters: { layout: 'fullscreen', docs: { description: { component: figmaDoc('확인 팝업입니다. 버튼 1개·2개 구성을 지원하며 제목 1줄, 본문 2줄을 권장합니다. Esc 키로 닫을 수 있습니다.', '1:40498') } } },
-  argTypes: { title: { control: 'text' }, description: { control: 'text' }, cancelLabel: { control: 'text' }, emphasizeConfirm: { control: 'boolean' } },
-  args: { title: '텍스트 최대 1줄', description: '텍스트를 입력해 주세요. 최대 2줄을 권장합니다.', confirmLabel: '버튼명', emphasizeConfirm: false, modal: false, open: true, onClose: () => {} },
+  argTypes: { title: { control: 'text' }, description: { control: 'text' }, cancelLabel: { control: 'text' }, emphasizeConfirm: { control: 'boolean' }, className: { control: false } },
+  args: { title: '텍스트 최대 1줄', description: '텍스트를 입력해 주세요. 최대 2줄을 권장합니다.', confirmLabel: '버튼명', cancelLabel: '', emphasizeConfirm: false, modal: false, open: true, onClose: () => {} },
   // 실제로 띄울 때와 같은 딤드 배경. modal이면 팝업이 직접 배경을 깝니다.
   decorators: [
     (S, { args, viewMode }) =>

@@ -12,6 +12,7 @@ const meta = {
   title: 'Components/Top Navigation',
   component: NaviTop,
   parameters: { docs: { description: { component: figmaDoc('모바일 상단 바(360×64)입니다. 로고와 검색·메시지·알림·메뉴로 구성되며, `tabs`를 넘기면 하단에 탭이 붙습니다.', '1:40198') } } },
+  argTypes: { tab: { control: false }, className: { control: false } },
   args: {},
 } satisfies Meta<typeof NaviTop>;
 export default meta;

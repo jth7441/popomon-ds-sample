@@ -20,6 +20,8 @@ const meta = {
     platform: { control: 'inline-radio', options: ['pc', 'mobile'] },
     selection: { control: 'inline-radio', options: [undefined, 'FirstCome', 'PremierOnly'] },
     countries: { control: 'check', options: ['Korea', 'US', 'China', 'Japan', 'Taiwan'] },
+    href: { control: false },
+    className: { control: false },
   },
   args: {
     platform: 'mobile',
@@ -30,6 +32,7 @@ const meta = {
     highlight: '5일 남음',
     description: '호텔 2주 숙박권',
     point: 50000,
+    recruitLabel: '신청',
     applicants: 8312,
     capacity: 5,
     selection: 'FirstCome',

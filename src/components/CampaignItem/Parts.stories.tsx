@@ -16,6 +16,7 @@ const meta = {
       },
     },
   },
+  argTypes: { className: { control: false } },
   args: { type: 'FirstCome', size: 'm' },
 } satisfies Meta<typeof SelectionBadge>;
 export default meta;

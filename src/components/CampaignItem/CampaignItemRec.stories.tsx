@@ -17,6 +17,8 @@ const meta = {
     platform: { control: 'inline-radio', options: ['pc', 'mobile'] },
     selection: { control: 'inline-radio', options: [undefined, 'FirstCome', 'PremierOnly'] },
     countries: { control: 'check', options: ['Korea', 'US', 'China', 'Japan', 'Taiwan'] },
+    href: { control: false },
+    className: { control: false },
   },
   args: {
     platform: 'mobile',

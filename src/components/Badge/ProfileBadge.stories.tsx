@@ -10,6 +10,7 @@ const meta = {
   title: 'Components/Chips & Badges/ProfileBadge',
   component: ProfileBadge,
   parameters: { docs: { description: { component: figmaDoc('프로필에 표시되는 인증·등급 배지입니다. 아래 4종(Rster~Jlife)은 제휴 교육 배지로 별도 색상을 사용합니다.', '19773:190') } } },
+  argTypes: { className: { control: false } },
   args: { type: 'Profile' },
 } satisfies Meta<typeof ProfileBadge>;
 export default meta;
