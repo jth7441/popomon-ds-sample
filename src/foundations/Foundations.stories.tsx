@@ -131,10 +131,7 @@ const TYPE: TypeRow[] = [
 export const Typography: Story = {
   render: () => (
     <div className="grid max-w-[960px] gap-4 font-sans">
-      <div className="text-b3 text-text-secondary">
-        <p>글꼴은 Pretendard를 사용하며, 클래스 하나로 크기·줄높이·굵기가 함께 적용됩니다. PC와 모바일이 같은 스타일을 씁니다.</p>
-        <p>문장 일부만 강조할 때는 Title로 바꾸지 않고 그 부분만 <code>font-bold</code>로 굵게 합니다. 예: <span className="text-text-primary">신청 <b className="font-bold">824</b>/10명</span></p>
-      </div>
+      <p className="text-b3 text-text-secondary">글꼴은 Pretendard를 사용하며, 클래스 하나로 크기·줄높이·굵기가 함께 적용됩니다.</p>
       <div>
         <div className="grid grid-cols-[210px_1fr_180px_190px] gap-4 pb-2 text-c2">
           <span>스타일</span><span>예시</span><span>PC 용도</span><span>모바일 용도</span>
