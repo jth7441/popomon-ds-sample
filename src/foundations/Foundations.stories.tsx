@@ -26,7 +26,6 @@ const SEMANTIC: [string, Row[]][] = [
   ]],
   ['Brand', [
     ['Brand/default', 'brand', 'bg-brand', 'purple-700'],
-    ['Brand/pressed', 'brand-pressed', 'bg-brand-pressed', 'purple-800'],
     ['Brand/disabled', 'brand-disabled', 'bg-brand-disabled', 'purple-100'],
   ]],
   ['State', [
@@ -53,7 +52,7 @@ const SEMANTIC: [string, Row[]][] = [
   ]],
 ];
 const PRIM: [string, string[]][] = [
-  ['Purple', ['50', '100', '200', '300', '400', '500', '600', '700', '800'].map((n) => 'purple-' + n)],
+  ['Purple', ['50', '100', '200', '300', '400', '500', '600', '700'].map((n) => 'purple-' + n)],
   ['Gray', ['white', ...['100', '150', '200', '250', '300', '350', '400', '450', '500', '550', '600', '650', '700', '750', '800', '850', '900'].map((n) => 'gray-' + n), 'black']],
   ['Yellow', ['yellow-100', 'yellow-200', 'yellow-300']],
   ['Grade (지수)', ['grade-normal', ...[1, 2, 3, 4, 5, 6, 7].map((n) => 'grade-semi-' + n), ...[1, 2, 3, 4, 5, 6, 7].map((n) => 'grade-opt-' + n)]],
