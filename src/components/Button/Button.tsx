@@ -34,19 +34,19 @@ const iconSize: Record<ButtonSize, number> = { L: 24, M: 20, S: 16, XS: 16 };
 const toneCls: Record<ButtonVariant, Record<ButtonStyle, string>> = {
   primary: {
     solid:
-      'bg-brand text-text-white active:bg-brand-pressed active:shadow-[inset_0_0_0_999px_rgb(0_0_0/0.04)] disabled:bg-brand-disabled',
-    line: 'border border-brand text-brand active:bg-purple-50 disabled:border-brand-disabled disabled:text-brand-disabled disabled:bg-transparent',
+      'bg-brand text-text-white disabled:bg-brand-disabled',
+    line: 'border border-brand bg-bg-white text-brand disabled:border-brand-disabled disabled:text-brand-disabled disabled:bg-transparent',
   },
   secondary: {
     solid:
-      'bg-bg-gray border border-border-default text-text-secondary active:border-transparent active:shadow-[inset_0_0_0_999px_rgb(0_0_0/0.04)] disabled:text-text-tertiary disabled:shadow-none',
-    line: 'border border-border-default text-text-secondary active:bg-bg-gray disabled:text-text-tertiary disabled:bg-transparent',
+      'bg-bg-gray border border-border-default text-text-secondary active:border-transparent disabled:text-text-tertiary',
+    line: 'border border-border-default bg-bg-white text-text-secondary disabled:text-text-tertiary disabled:bg-transparent',
   },
 };
 
 /**
  * 버튼. Figma `ButtonPrimary`(1:37185) · `ButtonSecondary`(1:37369)를 하나로 합친 컴포넌트입니다.
- * Pressed 상태는 `:active`로, Disabled 상태는 `disabled`로 표현합니다.
+ * Hover는 평소 색에 검정 4%, Pressed(`:active`)는 검정 8%를 덮고, Disabled 상태는 `disabled`로 표현합니다.
  */
 export function Button({
   variant = 'primary',
@@ -66,7 +66,7 @@ export function Button({
       className={cn(
         'inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-4 font-sans transition-colors',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand',
-        'disabled:cursor-not-allowed',
+        'hover:state-hover active:state-pressed disabled:cursor-not-allowed disabled:bg-none',
         sizeCls[size],
         toneCls[variant][buttonStyle],
         fullWidth && 'w-full',

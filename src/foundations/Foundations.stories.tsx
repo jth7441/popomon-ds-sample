@@ -29,6 +29,10 @@ const SEMANTIC: [string, Row[]][] = [
     ['Brand/pressed', 'brand-pressed', 'bg-brand-pressed', 'purple-800'],
     ['Brand/disabled', 'brand-disabled', 'bg-brand-disabled', 'purple-100'],
   ]],
+  ['State', [
+    ['State/hover', 'state-hover', 'hover:state-hover', '검정 4%'],
+    ['State/pressed', 'state-pressed', 'active:state-pressed', '검정 8%'],
+  ]],
   ['Border', [
     ['Border/default', 'border-default', 'border-border-default', 'gray-250'],
     ['Border/secondary', 'border-secondary', 'border-border-secondary', 'gray-300'],

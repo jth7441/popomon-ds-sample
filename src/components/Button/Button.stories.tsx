@@ -13,7 +13,7 @@ const meta = {
     docs: {
       description: {
         component: figmaDoc(
-          'Primary · Secondary 버튼입니다. 크기 4단계(L·M·S·XS) × Solid/Line × 상태(Default·Pressed·Disabled)를 지원하며 좌우 아이콘을 넣을 수 있습니다.',
+          'Primary · Secondary 버튼입니다. 크기 4단계(L·M·S·XS) × Solid/Line × 상태(Default·Hover·Pressed·Disabled)를 지원하며 좌우 아이콘을 넣을 수 있습니다.',
           '1:37185',
         ),
       },

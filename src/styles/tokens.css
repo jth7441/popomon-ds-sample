@@ -91,6 +91,10 @@
   --color-brand-pressed: var(--color-purple-800);
   --color-brand-disabled: var(--color-purple-100);
 
+  /* 마우스를 올렸을 때·눌렀을 때 평소 색 위에 덮는 색 (Figma State/*). 쓸 때는 index.css의 state-hover · state-pressed */
+  --color-state-hover: rgb(0 0 0 / 0.04);
+  --color-state-pressed: rgb(0 0 0 / 0.08);
+
   --color-ad-text: var(--color-purple-700);
   --color-ad-bg-line: var(--color-purple-700);
   --color-ad-bg: var(--color-purple-50);
