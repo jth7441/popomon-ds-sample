@@ -33,7 +33,7 @@ export function ProfileBadge({ type, className }: ProfileBadgeProps) {
     <span
       style={{ background: b.bg ?? '#fff5bc', color: b.fg ?? '#b58e00' }}
       className={cn(
-        'inline-flex h-5 shrink-0 items-center gap-0.5 rounded-full py-0.5 font-sans text-mo-c2 whitespace-nowrap',
+        'inline-flex h-5 shrink-0 items-center gap-0.5 rounded-full py-0.5 font-sans text-c2 whitespace-nowrap',
         partner ? 'px-[7px]' : 'px-1.5',
         className,
       )}

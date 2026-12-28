@@ -38,12 +38,12 @@ export function CampaignItemPlatinum({
             <span className="flex flex-col gap-2">
               <span className="flex flex-col gap-1">
                 <span className="block truncate text-[18px] leading-[25px] font-bold">{title}</span>
-                {description && <span className="block truncate text-web-b2">{description}</span>}
+                {description && <span className="block truncate text-b2">{description}</span>}
               </span>
               {price && <PriceRow price={price} size="pc" />}
               {point !== undefined && <PointPill point={point} size="l" className="self-start" />}
             </span>
-            {applicants !== undefined && <Recruit label={recruitLabel} applicants={applicants} capacity={capacity} className="text-web-b2" />}
+            {applicants !== undefined && <Recruit label={recruitLabel} applicants={applicants} capacity={capacity} className="text-b2" />}
           </span>
           <Thumb image={image} size={152} radius="rounded-8">
             {countries?.length ? <CountryFlags countries={countries} size="l" className="absolute top-1.5 left-1.5" /> : null}
@@ -52,7 +52,7 @@ export function CampaignItemPlatinum({
         </span>
         <span className="flex items-center justify-between gap-2">
           <Tags channels={channels} type={type} size="pc" />
-          {highlight && <span className="shrink-0 text-web-b3 font-bold text-brand">{highlight}</span>}
+          {highlight && <span className="shrink-0 text-b3 font-bold text-brand">{highlight}</span>}
         </span>
       </a>
     );
@@ -65,8 +65,8 @@ export function CampaignItemPlatinum({
           <span className="flex flex-col gap-1">
             <Tags channels={channels} type={type} size="mo" />
             <span className="flex flex-col gap-1">
-              <span className="block truncate text-mo-b2">{title}</span>
-              <Description highlight={highlight} description={description} className="text-mo-c1" />
+              <span className="block truncate text-b3">{title}</span>
+              <Description highlight={highlight} description={description} className="text-c1" />
             </span>
           </span>
           <span className="flex items-center justify-between gap-2">

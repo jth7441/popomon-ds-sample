@@ -62,28 +62,28 @@ export const Colors: Story = {
   render: () => (
     <div className="grid max-w-[960px] gap-8 font-sans">
       <section>
-        <h2 className="mb-3 text-web-h3">Semantic</h2>
-        <p className="mb-4 text-web-b3 text-text-secondary">실제 화면에는 Semantic 토큰을 우선 사용합니다. 각 값은 아래 Primitive 팔레트를 참조합니다.</p>
+        <h2 className="mb-3 text-h3">Semantic</h2>
+        <p className="mb-4 text-b3 text-text-secondary">실제 화면에는 Semantic 토큰을 우선 사용합니다. 각 값은 아래 Primitive 팔레트를 참조합니다.</p>
         {SEMANTIC.map(([g, rows]) => (
           <div key={g} className="mb-5">
-            <h3 className="mb-2 text-web-t2">{g}</h3>
+            <h3 className="mb-2 text-t2">{g}</h3>
             {g === 'Icon' && (
-              <ul className="mb-3 list-disc space-y-1 pl-4 text-web-b3 text-text-secondary">
+              <ul className="mb-3 list-disc space-y-1 pl-4 text-b3 text-text-secondary">
                 <li><strong>기본</strong>: 옆 글자(<code>Text/*</code>)와 같은 단계의 <code>Icon/*</code>을 사용합니다. (예: 보조 글자 옆 → <code>Icon/Secondary</code>)</li>
                 <li><strong>선택·활성</strong>: <code>Brand/default</code>(<code>text-brand</code>)를 사용합니다.</li>
                 <li><strong>금지</strong>: <code>text-gray-700</code> 같은 기본 팔레트 값은 아이콘에 직접 쓰지 않습니다.</li>
               </ul>
             )}
-            <table className="w-full border-collapse text-web-b3">
-              <thead><tr className="text-left text-web-c1 text-text-tertiary"><th className="w-14 py-1" /><th>Figma 변수</th><th>CSS 변수</th><th>Tailwind 예</th><th>가리키는 값</th></tr></thead>
+            <table className="w-full border-collapse text-b3">
+              <thead><tr className="text-left text-c1 text-text-tertiary"><th className="w-14 py-1" /><th>Figma 변수</th><th>CSS 변수</th><th>Tailwind 예</th><th>가리키는 값</th></tr></thead>
               <tbody>
                 {rows.map(([f, t, c, n]) => (
                   <tr key={f} className="border-t border-border-default">
                     <td className="py-2"><span className="block size-9 rounded-8 ring-1 ring-black/10" style={{ background: css(t) }} /></td>
                     <td>{f}</td>
-                    <td><code className="text-web-c1">--color-{t}</code></td>
-                    <td><code className="text-web-c1">{c}</code></td>
-                    <td className="text-web-c1 text-text-secondary">{n ?? ''} <Hex token={t} /></td>
+                    <td><code className="text-c1">--color-{t}</code></td>
+                    <td><code className="text-c1">{c}</code></td>
+                    <td className="text-c1 text-text-secondary">{n ?? ''} <Hex token={t} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -92,15 +92,15 @@ export const Colors: Story = {
         ))}
       </section>
       <section>
-        <h2 className="mb-3 text-web-h3">Primitive</h2>
+        <h2 className="mb-3 text-h3">Primitive</h2>
         {PRIM.map(([g, list]) => (
           <div key={g} className="mb-5">
-            <h3 className="mb-2 text-web-t2">{g}</h3>
+            <h3 className="mb-2 text-t2">{g}</h3>
             <div className="grid grid-cols-[repeat(auto-fill,minmax(104px,1fr))] gap-2">
               {list.map((t) => (
                 <div key={t} className="overflow-hidden rounded-8 border border-border-default">
                   <div className="h-12" style={{ background: css(t) }} />
-                  <div className="px-2 py-1.5 text-web-c1">{t}<br /><Hex token={t} /></div>
+                  <div className="px-2 py-1.5 text-c1">{t}<br /><Hex token={t} /></div>
                 </div>
               ))}
             </div>
@@ -111,37 +111,47 @@ export const Colors: Story = {
   ),
 };
 
-const TYPE: [string, [string, string, string][]][] = [
-  ['Web', [
-    ['Web/Heading/H1_32', 'text-web-h1', '32 / 40 · Bold'], ['Web/Heading/H2_24', 'text-web-h2', '24 / 32 · Bold'], ['Web/Heading/H3_20', 'text-web-h3', '20 / 28 · Bold'],
-    ['Web/Title/T1_18', 'text-web-t1', '18 / 26 · Bold'], ['Web/Title/T2_16', 'text-web-t2', '16 / 24 · Bold'], ['Web/Title/T3_14', 'text-web-t3', '14 / 20 · Bold'],
-    ['Web/Body/B1_18', 'text-web-b1', '18 / 26 · Regular'], ['Web/Body/B2_16', 'text-web-b2', '16 / 24 · Regular'], ['Web/Body/B3_14', 'text-web-b3', '14 / 20 · Regular'],
-    ['Web/Caption/C1_12', 'text-web-c1', '12 / 16 · Regular'], ['Web/Caption/C2_12', 'text-web-c2', '12 / 16 · Bold'],
-  ]],
-  ['Mobile', [
-    ['Mobile/Heading/H1_24', 'text-mo-h1', '24 / 32 · Bold'], ['Mobile/Heading/H2_20', 'text-mo-h2', '20 / 28 · Bold'], ['Mobile/Heading/H3_18', 'text-mo-h3', '18 / 26 · Bold'],
-    ['Mobile/Title/T1_16', 'text-mo-t1', '16 / 24 · Bold'], ['Mobile/Title/T2_14', 'text-mo-t2', '14 / 20 · Bold'],
-    ['Mobile/Body/B1_16', 'text-mo-b1', '16 / 24 · Regular'], ['Mobile/Body/B2_14', 'text-mo-b2', '14 / 20 · Regular'],
-    ['Mobile/Caption/C1_12', 'text-mo-c1', '12 / 16 · Regular'], ['Mobile/Caption/C2_12', 'text-mo-c2', '12 / 16 · Bold'], ['Mobile/Caption/C3_11', 'text-mo-c3', '11 / 14 · Regular'],
-    ['Mobile/Caption/C4_10', 'text-mo-c4', '10 / 14 · SemiBold'],
-  ]],
+type TypeRow = [figma: string, cls: string, spec: string, pc: string, mobile: string, base?: string];
+const TYPE: TypeRow[] = [
+  ['Heading/H1_32', 'text-h1', '32 / 40 · Bold', '화면 최상단 타이틀', '–'],
+  ['Heading/H2_24', 'text-h2', '24 / 32 · Bold', '섹션 제목', '화면 최상단 타이틀'],
+  ['Heading/H3_20', 'text-h3', '20 / 28 · Bold', '서브섹션 제목', '섹션 제목'],
+  ['Title/T1_18', 'text-t1', '18 / 26 · Bold', '카드/리스트 대표 제목', '서브섹션 제목'],
+  ['Title/T2_16', 'text-t2', '16 / 24 · Bold', '강조 서브텍스트, 버튼', '카드/리스트 대표 제목'],
+  ['Title/T3_14', 'text-t3', '14 / 20 · Bold', '표 제목, 작은 강조 텍스트', '강조 서브텍스트, 버튼'],
+  ['Body/B1_18', 'text-b1', '18 / 26 · Regular', '큰 본문, 금액 옆 단위', '–'],
+  ['Body/B2_16', 'text-b2', '16 / 24 · Regular', '기본 본문', '큰 본문', 'PC Base size'],
+  ['Body/B3_14', 'text-b3', '14 / 20 · Regular', '보조 설명, 부가 정보', '기본 본문', '모바일 Base size'],
+  ['Caption/C1_12', 'text-c1', '12 / 16 · Regular', '부연 설명, 헬퍼 텍스트, 배지', '부연 설명, 헬퍼 텍스트'],
+  ['Caption/C2_12', 'text-c2', '12 / 16 · Bold', '강조가 필요한 캡션', '강조가 필요한 캡션'],
+  ['Caption/C3_11', 'text-c3', '11 / 14 · Regular', '–', '배지, 태그 등 작은 라벨'],
+  ['Caption/C4_10', 'text-c4', '10 / 14 · SemiBold', '–', '포인트, 채널 등 작은 배지 전용'],
 ];
 
 export const Typography: Story = {
   render: () => (
-    <div className="grid max-w-[960px] gap-8 font-sans">
-      <p className="text-web-b3 text-text-secondary">글꼴은 Pretendard를 사용하며, 클래스 하나로 크기·줄높이·굵기가 함께 적용됩니다.</p>
-      {TYPE.map(([g, rows]) => (
-        <section key={g}>
-          <h2 className="mb-3 text-web-h3">{g}</h2>
-          {rows.map(([f, c, spec]) => (
-            <div key={f} className="grid grid-cols-[220px_1fr] items-baseline gap-4 border-t border-border-default py-3">
-              <div className="text-web-c1 text-text-secondary">{f}<br /><code>{c}</code> · {spec}</div>
-              <div className={c}>포포몬과 함께하는 체험단 Popomon 123</div>
+    <div className="grid max-w-[960px] gap-4 font-sans">
+      <div className="text-b3 text-text-secondary">
+        <p>글꼴은 Pretendard를 사용하며, 클래스 하나로 크기·줄높이·굵기가 함께 적용됩니다. PC와 모바일이 같은 스타일을 씁니다.</p>
+        <p>문장 일부만 강조할 때는 Title로 바꾸지 않고 그 부분만 <code>font-bold</code>로 굵게 합니다. 예: <span className="text-text-primary">신청 <b className="font-bold">824</b>/10명</span></p>
+      </div>
+      <div>
+        <div className="grid grid-cols-[210px_1fr_180px_190px] gap-4 pb-2 text-c2">
+          <span>스타일</span><span>예시</span><span>PC 용도</span><span>모바일 용도</span>
+        </div>
+        {TYPE.map(([f, c, spec, pc, mobile, base]) => (
+          <div key={f} className="grid grid-cols-[210px_1fr_180px_190px] items-center gap-4 border-t border-border-default py-3 text-c1">
+            <div className="text-text-secondary">
+              <span className="text-text-primary">{f}</span>
+              {base && <span className="ml-2 rounded-4 bg-purple-50 px-1.5 py-0.5 text-purple-700">{base}</span>}
+              <br /><code>{c}</code> · {spec}
             </div>
-          ))}
-        </section>
-      ))}
+            <div className={c}>포포몬 Popomon 123</div>
+            <span>{pc}</span>
+            <span>{mobile}</span>
+          </div>
+        ))}
+      </div>
     </div>
   ),
 };
@@ -154,10 +164,10 @@ export const SpacingAndRadius: Story = {
   render: () => (
     <div className="grid max-w-[960px] gap-8 font-sans">
       <section>
-        <h2 className="mb-2 text-web-h3">Spacing</h2>
-        <p className="mb-3 text-web-b3 text-text-secondary">Tailwind 기본 4px 스케일과 같습니다. Figma <code>space-N</code> = Tailwind <code>N÷4</code> (예: space-12 → <code>p-3</code>, space-20 → <code>gap-5</code>)</p>
+        <h2 className="mb-2 text-h3">Spacing</h2>
+        <p className="mb-3 text-b3 text-text-secondary">Tailwind 기본 4px 스케일과 같습니다. Figma <code>space-N</code> = Tailwind <code>N÷4</code> (예: space-12 → <code>p-3</code>, space-20 → <code>gap-5</code>)</p>
         {SPACE.map((s) => (
-          <div key={s} className="grid grid-cols-[120px_90px_1fr] items-center gap-3 border-t border-border-default py-1.5 text-web-c1">
+          <div key={s} className="grid grid-cols-[120px_90px_1fr] items-center gap-3 border-t border-border-default py-1.5 text-c1">
             <span>Spacing/space-{s}</span>
             <code>{s / 4 === Math.floor(s / 4) ? `p-${s / 4}` : `p-${s / 4}`}</code>
             <i className="block h-3 rounded-2 bg-purple-300" style={{ width: s * 2 }} />
@@ -165,10 +175,10 @@ export const SpacingAndRadius: Story = {
         ))}
       </section>
       <section>
-        <h2 className="mb-3 text-web-h3">Radius</h2>
+        <h2 className="mb-3 text-h3">Radius</h2>
         <div className="flex flex-wrap gap-4">
           {RADIUS.map(([n, c, v]) => (
-            <div key={n} className="text-center text-web-c1">
+            <div key={n} className="text-center text-c1">
               <div className={`mb-2 size-20 border-2 border-purple-400 bg-purple-50 ${c}`} />
               {n}<br /><code>{c}</code> · {v}
             </div>

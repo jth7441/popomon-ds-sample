@@ -45,7 +45,7 @@ export function ChannelBadge({ channel, size = 'pc', children, className }: Chan
       style={{ background: c.bg, color: c.fg }}
       className={cn(
         'inline-flex shrink-0 items-center px-1 font-sans whitespace-nowrap',
-        size === 'pc' ? 'h-6 text-[12px] leading-4 font-semibold' : 'h-[18px] text-mo-c4',
+        size === 'pc' ? 'h-6 text-[12px] leading-4 font-semibold' : 'h-[18px] text-c4',
         size === 'pc' && !c.sharp ? 'rounded-4' : 'rounded-2',
         c.border && 'border border-border-default',
         className,

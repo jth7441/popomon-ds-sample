@@ -59,7 +59,7 @@ export interface PageHeaderProps {
 export function PageHeader({ title, onBack, actions = [], className }: PageHeaderProps) {
   return (
     <header className={cn('relative flex h-[57px] w-[360px] max-w-full items-center justify-between bg-white px-2 pt-[9px] font-sans', className)}>
-      <h1 className="pointer-events-none absolute inset-x-0 top-4 truncate px-24 text-center text-mo-h3 text-text-primary">{title}</h1>
+      <h1 className="pointer-events-none absolute inset-x-0 top-4 truncate px-24 text-center text-t1 text-text-primary">{title}</h1>
       <IconButton size={40} iconSize={24} icon="arrow-back" label="뒤로 가기" onClick={onBack} />
       <div className="flex">
         {actions.slice(0, 3).map((a) => <IconButton size={40} iconSize={24} key={a.label} icon={a.icon} label={a.label} onClick={a.onClick} />)}
@@ -80,7 +80,7 @@ export interface MobileNavigationProps {
 export function MobileNavigation({ title, onBack, onShare, className }: MobileNavigationProps) {
   return (
     <header className={cn('relative flex h-14 w-[360px] max-w-full items-center justify-between bg-bg-white px-3 font-sans', className)}>
-      <h1 className="pointer-events-none absolute inset-x-0 top-4 truncate px-20 text-center text-mo-h3 text-text-primary">{title}</h1>
+      <h1 className="pointer-events-none absolute inset-x-0 top-4 truncate px-20 text-center text-t1 text-text-primary">{title}</h1>
       <IconButton size={40} iconSize={24} icon="arrow-back" label="뒤로 가기" onClick={onBack} />
       {onShare && <IconButton size={40} iconSize={24} icon="Share" label="공유하기" onClick={onShare} />}
     </header>
@@ -180,21 +180,21 @@ export function NaviTopPC({
       <div className="flex min-w-0 items-center gap-5">
         <label className="relative flex h-[30px] w-[320px] min-w-0 items-start border-b-[1.5px] border-gray-700">
           <span className="sr-only">검색</span>
-          <input className="h-5 min-w-0 flex-1 bg-transparent pl-2.5 text-web-b3 text-text-primary outline-none placeholder:text-text-primary" placeholder={searchPlaceholder} />
+          <input className="h-5 min-w-0 flex-1 bg-transparent pl-2.5 text-b3 text-text-primary outline-none placeholder:text-text-primary" placeholder={searchPlaceholder} />
           <Icon name="search" className="shrink-0 text-icon-primary" />
         </label>
         <button type="button" aria-label="알림" className="shrink-0 text-icon-primary"><Icon name="alarm_On" /></button>
         {who === 'Logout' ? (
-          <span className="flex shrink-0 gap-4 px-4 text-web-b3 whitespace-nowrap text-black">
+          <span className="flex shrink-0 gap-4 px-4 text-b3 whitespace-nowrap text-black">
             <a href="#" className="no-underline text-inherit">로그인</a>
             <a href="#" className="no-underline text-inherit">회원가입</a>
           </span>
         ) : (
-          <button type="button" className="flex h-10 shrink-0 items-center gap-2 rounded-[20px] p-1 text-web-b3 font-bold whitespace-nowrap text-text-primary hover:bg-bg-gray">
+          <button type="button" className="flex h-10 shrink-0 items-center gap-2 rounded-[20px] p-1 text-b3 font-bold whitespace-nowrap text-text-primary hover:bg-bg-gray">
             {avatarSrc ? (
               <img src={avatarSrc} alt="" className="size-8 rounded-full object-cover" />
             ) : (
-              <span className="flex size-8 items-center justify-center rounded-full bg-yellow-200 text-mo-c2 text-text-primary">{name.slice(0, 1)}</span>
+              <span className="flex size-8 items-center justify-center rounded-full bg-yellow-200 text-c2 text-text-primary">{name.slice(0, 1)}</span>
             )}
             {name}
             <Icon name="dropdown" size={16} />

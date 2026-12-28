@@ -13,7 +13,7 @@ export function SponsorshipCount({ count, noShow, className }: SponsorshipCountP
   return (
     <span
       className={cn(
-        'inline-flex h-[30px] items-center justify-center rounded-full px-4 py-1 font-sans text-web-t2',
+        'inline-flex h-[30px] items-center justify-center rounded-full px-4 py-1 font-sans text-t2',
         noShow ? 'bg-[#ffe7e7] text-[#ec7171]' : 'bg-purple-50 text-purple-600',
         className,
       )}

@@ -128,31 +128,21 @@
   --radius-full: 999px;
 
   /* ---------- Typography (Figma Text Styles) ----------
-   * 사용: className="text-web-h1"  → 32px / 40px / Bold
+   * 사용: className="text-h1"  → 32px / 40px / Bold
    */
-  --text-web-h1: 32px;  --text-web-h1--line-height: 40px;  --text-web-h1--font-weight: 700;
-  --text-web-h2: 24px;  --text-web-h2--line-height: 32px;  --text-web-h2--font-weight: 700;
-  --text-web-h3: 20px;  --text-web-h3--line-height: 28px;  --text-web-h3--font-weight: 700;
-  --text-web-t1: 18px;  --text-web-t1--line-height: 26px;  --text-web-t1--font-weight: 700;
-  --text-web-t2: 16px;  --text-web-t2--line-height: 24px;  --text-web-t2--font-weight: 700;
-  --text-web-t3: 14px;  --text-web-t3--line-height: 20px;  --text-web-t3--font-weight: 700;
-  --text-web-b1: 18px;  --text-web-b1--line-height: 26px;  --text-web-b1--font-weight: 400;
-  --text-web-b2: 16px;  --text-web-b2--line-height: 24px;  --text-web-b2--font-weight: 400;
-  --text-web-b3: 14px;  --text-web-b3--line-height: 20px;  --text-web-b3--font-weight: 400;
-  --text-web-c1: 12px;  --text-web-c1--line-height: 16px;  --text-web-c1--font-weight: 400;
-  --text-web-c2: 12px;  --text-web-c2--line-height: 16px;  --text-web-c2--font-weight: 700;
-
-  --text-mo-h1: 24px;  --text-mo-h1--line-height: 32px;  --text-mo-h1--font-weight: 700;
-  --text-mo-h2: 20px;  --text-mo-h2--line-height: 28px;  --text-mo-h2--font-weight: 700;
-  --text-mo-h3: 18px;  --text-mo-h3--line-height: 26px;  --text-mo-h3--font-weight: 700;
-  --text-mo-t1: 16px;  --text-mo-t1--line-height: 24px;  --text-mo-t1--font-weight: 700;
-  --text-mo-t2: 14px;  --text-mo-t2--line-height: 20px;  --text-mo-t2--font-weight: 700;
-  --text-mo-b1: 16px;  --text-mo-b1--line-height: 24px;  --text-mo-b1--font-weight: 400;
-  --text-mo-b2: 14px;  --text-mo-b2--line-height: 20px;  --text-mo-b2--font-weight: 400;
-  --text-mo-c1: 12px;  --text-mo-c1--line-height: 16px;  --text-mo-c1--font-weight: 400;
-  --text-mo-c2: 12px;  --text-mo-c2--line-height: 16px;  --text-mo-c2--font-weight: 700;
-  --text-mo-c3: 11px;  --text-mo-c3--line-height: 14px;  --text-mo-c3--font-weight: 400;
-  --text-mo-c4: 10px;  --text-mo-c4--line-height: 14px;  --text-mo-c4--font-weight: 600;
+  --text-h1: 32px;  --text-h1--line-height: 40px;  --text-h1--font-weight: 700;
+  --text-h2: 24px;  --text-h2--line-height: 32px;  --text-h2--font-weight: 700;
+  --text-h3: 20px;  --text-h3--line-height: 28px;  --text-h3--font-weight: 700;
+  --text-t1: 18px;  --text-t1--line-height: 26px;  --text-t1--font-weight: 700;
+  --text-t2: 16px;  --text-t2--line-height: 24px;  --text-t2--font-weight: 700;
+  --text-t3: 14px;  --text-t3--line-height: 20px;  --text-t3--font-weight: 700;
+  --text-b1: 18px;  --text-b1--line-height: 26px;  --text-b1--font-weight: 400;
+  --text-b2: 16px;  --text-b2--line-height: 24px;  --text-b2--font-weight: 400;
+  --text-b3: 14px;  --text-b3--line-height: 20px;  --text-b3--font-weight: 400;
+  --text-c1: 12px;  --text-c1--line-height: 16px;  --text-c1--font-weight: 400;
+  --text-c2: 12px;  --text-c2--line-height: 16px;  --text-c2--font-weight: 700;
+  --text-c3: 11px;  --text-c3--line-height: 14px;  --text-c3--font-weight: 400;
+  --text-c4: 10px;  --text-c4--line-height: 14px;  --text-c4--font-weight: 600;
 
   /* Figma 컴포넌트에 쓰인 스타일 밖의 작은 글자 */
   --text-micro: 8px;  --text-micro--line-height: 10px;  --text-micro--font-weight: 600;

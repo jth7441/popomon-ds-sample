@@ -39,8 +39,8 @@ export function CampaignItemRec({
         <span className="flex flex-col gap-1">
           <Tags channels={channels} type={type} size="mo" />
           <span className="flex flex-col gap-0.5">
-            <span className={cn('block truncate', pc ? 'text-web-t2' : 'text-mo-b2')}>{title}</span>
-            <Description highlight={highlight} description={description} className={pc ? 'text-web-b3' : 'text-mo-c1'} />
+            <span className={cn('block truncate', pc ? 'text-t2' : 'text-b3')}>{title}</span>
+            <Description highlight={highlight} description={description} className={pc ? 'text-b3' : 'text-c1'} />
             {pc && price && <PriceRow price={price} size="pc" />}
           </span>
         </span>

@@ -23,10 +23,10 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const sizeCls: Record<ButtonSize, string> = {
-  L: 'h-12 px-4 py-3 gap-1 text-web-b2',
-  M: 'h-10 px-4 py-2.5 gap-1 text-web-b3',
-  S: 'h-8 px-3.5 py-1.5 gap-0.5 text-web-b3',
-  XS: 'h-6 px-2 py-1 gap-0.5 text-web-c1',
+  L: 'h-12 px-4 py-3 gap-1 text-b2',
+  M: 'h-10 px-4 py-2.5 gap-1 text-b3',
+  S: 'h-8 px-3.5 py-1.5 gap-0.5 text-b3',
+  XS: 'h-6 px-2 py-1 gap-0.5 text-c1',
 };
 const iconSize: Record<ButtonSize, number> = { L: 24, M: 20, S: 16, XS: 16 };
 

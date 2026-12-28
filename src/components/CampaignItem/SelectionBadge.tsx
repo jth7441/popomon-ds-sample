@@ -22,7 +22,7 @@ export function SelectionBadge({ type = 'FirstCome', size = 'm', className }: Se
     <span
       className={cn(
         'inline-flex shrink-0 flex-col items-center justify-center rounded-full border border-brand bg-bg-white text-center font-sans text-brand',
-        size === 'l' ? 'size-[54px] text-[12px] leading-4 font-normal' : 'size-[44px] text-mo-c4',
+        size === 'l' ? 'size-[54px] text-[12px] leading-4 font-normal' : 'size-[44px] text-c4',
         className,
       )}
     >

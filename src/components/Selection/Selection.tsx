@@ -62,7 +62,7 @@ interface BaseProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' |
 }
 
 export type SelectionSize = 'large' | 'medium';
-const LABEL_TEXT: Record<SelectionSize, string> = { large: 'text-web-b2', medium: 'text-web-b3 [&_svg]:size-[20px]' };
+const LABEL_TEXT: Record<SelectionSize, string> = { large: 'text-b2', medium: 'text-b3 [&_svg]:size-[20px]' };
 
 function Labeled({ id, label, disabled, checked, size = 'medium', children }: { id: string; label?: ReactNode; disabled?: boolean; checked?: boolean; size?: SelectionSize; children: ReactNode }) {
   return (

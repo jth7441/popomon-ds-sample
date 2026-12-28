@@ -9,7 +9,7 @@ export type CampaignItemProps = CampaignItemBaseProps;
 function Title({ title, pc }: { title: string; pc: boolean }) {
   const m = pc ? title.match(/^(\[[^\]]*\])(.*)$/) : null;
   return (
-    <span className={cn('block truncate', pc ? 'text-[16px] leading-[22px]' : 'text-mo-b2')}>
+    <span className={cn('block truncate', pc ? 'text-[16px] leading-[22px]' : 'text-b3')}>
       {m ? (
         <>
           <b className="font-bold">{m[1]}</b>
@@ -63,7 +63,7 @@ export function CampaignItem({
             <Description
               highlight={highlight}
               description={description}
-              className={pc ? 'text-web-b3' : 'text-mo-c1'}
+              className={pc ? 'text-b3' : 'text-c1'}
               highlightClass={pc ? 'text-purple-600' : 'text-brand'}
             />
             {price && <PriceRow price={price} size={pc ? 'pc' : 'mo'} />}
@@ -77,7 +77,7 @@ export function CampaignItem({
                 label={recruitLabel}
                 applicants={applicants}
                 capacity={capacity}
-                className={cn('text-text-secondary', pc ? 'text-web-b3' : 'text-mo-c1')}
+                className={cn('text-text-secondary', pc ? 'text-b3' : 'text-c1')}
               />
             )}
           </span>

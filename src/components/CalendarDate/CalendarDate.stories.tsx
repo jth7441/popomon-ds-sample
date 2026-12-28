@@ -60,7 +60,7 @@ export const MonthExample: Story = {
     const days = Array.from({ length: 35 }, (_, i) => i - 2);
     return (
       <div className="w-[280px] font-sans">
-        <div className="mb-2 grid grid-cols-7 text-center text-mo-c1 text-text-tertiary">
+        <div className="mb-2 grid grid-cols-7 text-center text-c1 text-text-tertiary">
           {['일', '월', '화', '수', '목', '금', '토'].map((d) => <span key={d}>{d}</span>)}
         </div>
         <div className="grid grid-cols-7">
