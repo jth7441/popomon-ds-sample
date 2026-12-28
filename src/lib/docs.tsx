@@ -1,5 +1,6 @@
 import { Children, type ReactNode } from 'react';
 import { cn } from './cn';
+import { bullets } from './figma';
 
 /* 문서(Storybook) 전용. 실제 화면에는 쓰지 않습니다. */
 
@@ -53,5 +54,5 @@ export const docs = { DocTable, DocCards, DocCard };
 
 /** 정해진 모양만 보여 주는 예시의 설정: 'Show code'에 나올 코드와 설명 */
 export function docsOnly(code: string, story?: string) {
-  return { controls: { disable: true }, docs: { source: { language: 'tsx' as const, code }, ...(story && { description: { story } }) } };
+  return { controls: { disable: true }, docs: { source: { language: 'tsx' as const, code }, ...(story && { description: { story: story.startsWith('- ') ? story : bullets(story) } }) } };
 }

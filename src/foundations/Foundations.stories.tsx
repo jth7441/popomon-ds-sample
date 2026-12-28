@@ -1,8 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { bullets } from '../lib/figma';
 
 const meta = {
   title: 'Foundations/Tokens',
-  parameters: { layout: 'padded', docs: { description: { component: 'Figma 변수와 텍스트 스타일을 Tailwind v4 토큰으로 옮긴 값입니다. 원본 파일: `src/styles/tokens.css`' } } },
+  parameters: { layout: 'padded', docs: { description: { component: bullets('Figma 변수와 텍스트 스타일을 Tailwind v4 토큰으로 옮긴 값입니다. 원본 파일: `src/styles/tokens.css`') } } },
 } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -63,7 +64,10 @@ export const Colors: Story = {
     <div className="grid max-w-[960px] gap-8 font-sans">
       <section>
         <h2 className="mb-3 text-h3">Semantic</h2>
-        <p className="mb-4 text-b3 text-text-secondary">실제 화면에는 Semantic 토큰을 우선 사용합니다. 각 값은 아래 Primitive 팔레트를 참조합니다.</p>
+        <ul className="mb-4 list-disc space-y-1 pl-4 text-b3 text-text-secondary">
+          <li>실제 화면에는 Semantic 토큰을 우선 사용합니다.</li>
+          <li>각 값은 아래 Primitive 팔레트를 참조합니다.</li>
+        </ul>
         {SEMANTIC.map(([g, rows]) => (
           <div key={g} className="mb-5">
             <h3 className="mb-2 text-t2">{g}</h3>
@@ -131,7 +135,9 @@ const TYPE: TypeRow[] = [
 export const Typography: Story = {
   render: () => (
     <div className="grid max-w-[960px] gap-4 font-sans">
-      <p className="text-b3 text-text-secondary">글꼴은 Pretendard를 사용하며, 클래스 하나로 크기·줄높이·굵기가 함께 적용됩니다.</p>
+      <ul className="list-disc space-y-1 pl-4 text-b3 text-text-secondary">
+        <li>글꼴은 Pretendard를 사용하며, 클래스 하나로 크기·줄높이·굵기가 함께 적용됩니다.</li>
+      </ul>
       <div>
         <div className="grid grid-cols-[210px_1fr_180px_190px] gap-4 pb-2 text-c2">
           <span>스타일</span><span>예시</span><span>PC 용도</span><span>모바일 용도</span>
@@ -162,7 +168,10 @@ export const SpacingAndRadius: Story = {
     <div className="grid max-w-[960px] gap-8 font-sans">
       <section>
         <h2 className="mb-2 text-h3">Spacing</h2>
-        <p className="mb-3 text-b3 text-text-secondary">Tailwind 기본 4px 스케일과 같습니다. Figma <code>space-N</code> = Tailwind <code>N÷4</code> (예: space-12 → <code>p-3</code>, space-20 → <code>gap-5</code>)</p>
+        <ul className="mb-3 list-disc space-y-1 pl-4 text-b3 text-text-secondary">
+          <li>Tailwind 기본 4px 스케일과 같습니다.</li>
+          <li>Figma <code>space-N</code> = Tailwind <code>N÷4</code> (예: space-12 → <code>p-3</code>, space-20 → <code>gap-5</code>)</li>
+        </ul>
         {SPACE.map((s) => (
           <div key={s} className="grid grid-cols-[120px_90px_1fr] items-center gap-3 border-t border-border-default py-1.5 text-c1">
             <span>Spacing/space-{s}</span>

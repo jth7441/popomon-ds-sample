@@ -4,8 +4,9 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # Popomon UI
 
-포포몬 디자인 시스템(Figma **Design System** 파일)을 React 컴포넌트로 옮긴 Storybook입니다.
-왼쪽 목록은 Figma 페이지 순서와 같습니다. 각 컴포넌트 문서 위쪽에 Figma 원본 링크가 있습니다.
+- 포포몬 디자인 시스템(Figma **Design System** 파일)을 React 컴포넌트로 옮긴 Storybook입니다.
+- 왼쪽 목록은 Figma 페이지 순서와 같습니다.
+- 각 컴포넌트 문서 위쪽에 Figma 원본 링크가 있습니다.
 
 ## 기술 스택
 
@@ -18,7 +19,8 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 ## 디자인 토큰 쓰는 법
 
-토큰은 `src/styles/tokens.css` 한 파일에 있습니다. Tailwind 기본 색·반경·글자 크기는 꺼 두었기 때문에 **디자인 시스템 값만** 클래스로 쓸 수 있습니다.
+- 토큰은 `src/styles/tokens.css` 한 파일에 있습니다.
+- Tailwind 기본 색·반경·글자 크기는 꺼 두었기 때문에 **디자인 시스템 값만** 클래스로 쓸 수 있습니다.
 
 | Figma | Tailwind 클래스 | CSS 변수 |
 | --- | --- | --- |
@@ -33,7 +35,8 @@ import { Meta } from '@storybook/addon-docs/blocks';
 | `Body/B3_14` | `text-b3` | `--text-b3` |
 | `Caption/C1_12` | `text-c1` | `--text-c1` |
 
-아이콘 색은 `Icon/*`를 사용합니다. 옆 텍스트(`Text/*`)와 같은 단계를 맞추고, 선택·활성 상태에는 `Brand/default`(`text-brand`)를 사용합니다.
+- 아이콘 색은 `Icon/*`를 사용합니다.
+- 옆 텍스트(`Text/*`)와 같은 단계를 맞추고, 선택·활성 상태에는 `Brand/default`(`text-brand`)를 사용합니다.
 
 ```tsx
 <p className="text-b3 text-text-secondary">보조 설명</p>
@@ -78,8 +81,9 @@ import '@popomon/ui/styles/index.css';
 
 ## 그래픽 자산
 
-로고·SNS·카테고리·결제 로고 같은 그림은 Figma에서 그대로 추출한 SVG입니다(`src/assets/graphics`).
-아이콘 142종은 `src/assets/icons/stroke`와 `src/assets/icons/filled`에 있습니다(Figma `Icons/<이름>` 세트의 `style=Stroke|Filled`). `<Icon name="home" variant="filled" />`처럼 고르고, 색은 `className="text-brand"`나 `color`로 바꿉니다.
+- 로고·SNS·카테고리·결제 로고 같은 그림은 Figma에서 그대로 추출한 SVG입니다(`src/assets/graphics`).
+- 아이콘 142종은 `src/assets/icons/stroke`와 `src/assets/icons/filled`에 있습니다(Figma `Icons/<이름>` 세트의 `style=Stroke|Filled`).
+- `<Icon name="home" variant="filled" />`처럼 고르고, 색은 `className="text-brand"`나 `color`로 바꿉니다.
 
 ## 알아 둘 점
 
