@@ -10,6 +10,7 @@ export interface ChipProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 /** 필터·카테고리 선택 칩(높이 40). Figma `Chip`(1:39105) */
 export function Chip({ kind = 'default', selected, className, children, ...rest }: ChipProps) {
+  const iconColor = selected ? undefined : 'text-icon-secondary';
   return (
     <button
       type="button"
@@ -23,13 +24,13 @@ export function Chip({ kind = 'default', selected, className, children, ...rest 
       {...rest}
     >
       {kind === 'check' && (
-        <svg width="18" height="24" viewBox="0 0 18 24" aria-hidden>
+        <svg width="18" height="24" viewBox="0 0 18 24" className={iconColor} aria-hidden>
           <path d="M1.5 12.3l3.6 3.6 7.4-7.4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       )}
       {children}
       {kind === 'dropdown' && (
-        <svg width="11" height="24" viewBox="0 0 11 24" aria-hidden>
+        <svg width="11" height="24" viewBox="0 0 11 24" className={iconColor} aria-hidden>
           <path d="M2 10l3.5 3.5L9 10" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       )}
