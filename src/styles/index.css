@@ -5,4 +5,6 @@
 
 @layer base {
   html { font-family: var(--font-sans); color: var(--color-text-primary); -webkit-font-smoothing: antialiased; }
+  /* 누를 수 있는 버튼 위에서는 손가락 커서 */
+  button:not(:disabled), [role='button']:not([aria-disabled='true']) { cursor: pointer; }
 }

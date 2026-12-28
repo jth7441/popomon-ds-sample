@@ -47,6 +47,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
           !disabled && status === 'error' && 'border-red-warning',
           !disabled && status === 'success' && 'border-green-positive',
           !disabled && status === 'default' && (focused ? 'border-border-active' : 'border-border-default'),
+          select && rest.readOnly && !disabled && 'cursor-pointer [&>input]:cursor-pointer',
         )}
       >
         <input
