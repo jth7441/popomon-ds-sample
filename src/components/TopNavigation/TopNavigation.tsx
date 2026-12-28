@@ -181,9 +181,9 @@ export function NaviTopPC({
         <label className="relative flex h-[30px] w-[320px] min-w-0 items-start border-b-[1.5px] border-gray-700">
           <span className="sr-only">검색</span>
           <input className="h-5 min-w-0 flex-1 bg-transparent pl-2.5 text-b3 text-text-primary outline-none placeholder:text-text-primary" placeholder={searchPlaceholder} />
-          <Icon name="search" className="shrink-0 text-icon-primary" />
+          <Icon name="search" className="shrink-0 text-icon-secondary" />
         </label>
-        <button type="button" aria-label="알림" className="shrink-0 text-icon-primary"><Icon name="alarm_On" /></button>
+        <button type="button" aria-label="알림" className="shrink-0 text-icon-secondary"><Icon name="alarm_On" /></button>
         {who === 'Logout' ? (
           <span className="flex shrink-0 gap-4 px-4 text-b3 whitespace-nowrap text-black">
             <a href="#" className="no-underline text-inherit">로그인</a>
@@ -197,10 +197,10 @@ export function NaviTopPC({
               <span className="flex size-8 items-center justify-center rounded-full bg-yellow-200 text-c2 text-text-primary">{name.slice(0, 1)}</span>
             )}
             {name}
-            <Icon name="dropdown" size={16} />
+            <Icon name="dropdown" size={16} className="text-icon-secondary" />
           </button>
         )}
-        <button type="button" aria-label="전체 메뉴" className="shrink-0 text-icon-primary"><Icon name="menu" /></button>
+        <button type="button" aria-label="전체 메뉴" className="shrink-0 text-icon-secondary"><Icon name="menu" /></button>
       </div>
       {sub && sub.length > 0 && (
         <nav aria-label="하위 메뉴" className="absolute top-full left-0 z-10 flex h-14 w-full gap-8 bg-white pl-[279px]">

@@ -78,7 +78,7 @@ const TOUCH_AREA_CLASS: Record<TouchAreaSize, string> = { 32: 'size-8', 40: 'siz
 /** 아이콘 하나만 있는 버튼. 누르는 범위(터치 영역)가 아이콘보다 큽니다. */
 export function IconButton({ icon, label, size = 44, iconSize = TOUCH_AREA_ICON[size], variant, className, ...rest }: IconButtonProps) {
   return (
-    <button type="button" aria-label={label} className={cn('inline-flex shrink-0 items-center justify-center rounded-8 text-icon-primary hover:bg-bg-gray focus-visible:outline-2 focus-visible:outline-brand', TOUCH_AREA_CLASS[size], className)} {...rest}>
+    <button type="button" aria-label={label} className={cn('inline-flex shrink-0 items-center justify-center rounded-8 text-icon-secondary hover:bg-bg-gray focus-visible:outline-2 focus-visible:outline-brand', TOUCH_AREA_CLASS[size], className)} {...rest}>
       <Icon name={icon} variant={variant} size={iconSize} className={hasTextColor(className) ? 'text-current' : undefined} />
     </button>
   );

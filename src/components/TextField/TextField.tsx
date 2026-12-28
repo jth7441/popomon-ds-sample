@@ -96,7 +96,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
         )}
         {status === 'error' && !disabled && <Icon name="report" className="text-red-warning" />}
         {status === 'success' && !disabled && <Icon name="Check_Circle" className="text-green-positive" />}
-        {select && <Icon name="arrow-down" className="text-text-primary" />}
+        {select && <Icon name="arrow-down" className="text-icon-secondary" />}
       </div>
       {helperText && (
         <p

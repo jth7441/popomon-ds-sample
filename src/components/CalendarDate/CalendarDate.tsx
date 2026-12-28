@@ -77,7 +77,7 @@ export function CalendarDate({
               onClick={onAddSchedule}
               className="flex h-[30px] w-[126px] items-center justify-center gap-0.5 rounded-4 border border-border-default bg-bg-white text-b3 text-text-primary"
             >
-              <Icon name="add" size={20} className="text-icon-primary" />
+              <Icon name="add" size={20} className="text-icon-secondary" />
               방문 일정 등록
             </button>
           </div>

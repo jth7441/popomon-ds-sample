@@ -55,7 +55,7 @@ export function Footer({ device = 'mobile', showSupportLinks, defaultOpen, onCon
       <div className={cn('flex flex-col', pc ? 'mt-6 gap-4' : 'mt-[38px] gap-2')}>
         <button type="button" aria-expanded={open} aria-controls={infoId} onClick={() => setOpen((o) => !o)} className="flex items-center gap-1 self-start text-[14px] leading-5">
           (주)위더스콘텐츠 사업자 정보
-          <Icon name={open ? 'arrow-up' : 'arrow-down'} className="text-icon-primary" />
+          <Icon name={open ? 'arrow-up' : 'arrow-down'} className="text-icon-secondary" />
         </button>
         {open && (
           <ul id={infoId} className={cn('flex flex-col text-text-secondary', pc ? 'gap-0 text-b3' : 'gap-1.5 text-[12px] leading-5')}>

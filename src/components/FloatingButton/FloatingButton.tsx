@@ -30,7 +30,7 @@ export function FloatingButton({ kind = 'campaign', className, ...rest }: Floati
   const content = () => {
     switch (kind) {
       case 'top':
-        return <Icon name="north" className="text-icon-primary" />;
+        return <Icon name="north" className="text-icon-secondary" />;
       case 'home':
         return <Icon name="home" className="text-white" />;
       case 'channel':

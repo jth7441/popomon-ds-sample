@@ -36,7 +36,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
-  render: (args) => <div className="text-text-primary"><Icon {...args} /></div>,
+  render: (args) => <div className="text-icon-secondary"><Icon {...args} /></div>,
 };
 
 const VARIANT_SAMPLES: IconName[] = ['home', 'bookmark', 'star', 'calendar', 'Check_Circle', 'mail'];
@@ -49,8 +49,8 @@ export const Variants: Story = {
       cols={VARIANT_SAMPLES}
       colWidth={112}
       rows={[
-        ['Stroke', ...VARIANT_SAMPLES.map((n) => <Icon name={n} />)],
-        ['Filled', ...VARIANT_SAMPLES.map((n) => <Icon name={n} variant="filled" />)],
+        ['Stroke', ...VARIANT_SAMPLES.map((n) => <Icon name={n} className="text-icon-secondary" />)],
+        ['Filled', ...VARIANT_SAMPLES.map((n) => <Icon name={n} variant="filled" className="text-icon-secondary" />)],
       ]}
     />
   ),
@@ -82,7 +82,7 @@ function Gallery() {
         {list.map((n) => (
           <DocCard key={n} name={n}>
             {iconVariants(n).map((v) => (
-              <button key={v} type="button" title={`${n} · ${v}`} onClick={() => copy(n, v)} className="rounded-4 p-0.5 hover:bg-bg-gray hover:text-brand">
+              <button key={v} type="button" title={`${n} · ${v}`} onClick={() => copy(n, v)} className="rounded-4 p-0.5 text-icon-secondary hover:bg-bg-gray hover:text-brand">
                 <Icon name={n} variant={v} />
               </button>
             ))}

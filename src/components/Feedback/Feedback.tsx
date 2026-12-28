@@ -34,7 +34,7 @@ export function Toast({ message, actionLabel, actionType = 'button', onAction, c
       {actionLabel && actionType === 'text' && (
         <button type="button" onClick={onAction} className="flex items-center gap-0.5 text-b3 font-semibold text-text-primary">
           {actionLabel}
-          <Icon name="arrow-next" size={20} className="text-icon-primary" />
+          <Icon name="arrow-next" size={20} className="text-icon-secondary" />
         </button>
       )}
     </div>

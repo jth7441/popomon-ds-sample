@@ -58,7 +58,7 @@ export function Dropdown({ options, value, defaultValue, onChange, placeholder =
         )}
       >
         <span className="truncate">{sel?.label ?? placeholder}</span>
-        <Icon name="arrow-down" />
+        <Icon name="arrow-down" className="text-icon-secondary" />
       </button>
       {open && (
         <ul
@@ -105,7 +105,7 @@ export function MoreMenu({ items, onSelect, defaultOpen, className }: MoreMenuPr
   useOutside(box, () => setOpen(false));
   return (
     <div ref={box} className={cn('relative inline-flex flex-col items-end gap-1.5 font-sans', className)}>
-      <button type="button" aria-label="더보기" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="text-text-primary">
+      <button type="button" aria-label="더보기" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="text-icon-secondary">
         <Icon name="more" />
       </button>
       {open && (
