@@ -10,7 +10,7 @@ const meta = {
   title: 'Components/Bottom Navigation',
   component: BottomNav,
   parameters: { docs: { description: { component: figmaDoc('모바일 하단 탭바(375×64)입니다. 사용자 유형에 따라 메뉴 구성이 달라지며, 인플루언서·광고주는 4번째 칸에 툴박스(광고주는 "광고주툴박스")가 표시됩니다.', '19606:815') } } },
-  argTypes: { className: { control: false } },
+  argTypes: { active: { table: { disable: true } }, className: { control: false } },
   args: { userType: 'influencer', active: 'Home' },
 } satisfies Meta<typeof BottomNav>;
 export default meta;

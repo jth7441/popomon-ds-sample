@@ -15,7 +15,7 @@ const meta = {
   parameters: {
     docs: { description: { component: figmaDoc('드롭다운 메뉴입니다. Off(닫힘) · Open(열림) · More(더보기) 형태를 지원합니다.', '19991:641') } },
   },
-  argTypes: { value: { control: false }, placeholder: { control: false }, className: { control: false } },
+  argTypes: { value: { control: false }, defaultValue: { table: { disable: true } }, placeholder: { control: false }, className: { control: false } },
   args: { options, defaultValue: 'default', defaultOpen: false, 'aria-label': '정렬' },
   // 목록이 펼쳐질 높이를 비워 둡니다. key는 defaultOpen을 바꾸면 바로 보이게 합니다.
   decorators: [(S, { args }) => <div key={String(args.defaultOpen)} style={{ minHeight: 186 }}><S /></div>],

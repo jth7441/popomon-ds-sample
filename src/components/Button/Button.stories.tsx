@@ -20,6 +20,7 @@ const meta = {
     },
   },
   argTypes: {
+    children: { control: 'text' },
     leftIcon: { control: 'select', options: [undefined, ...iconNames] },
     rightIcon: { control: 'select', options: [undefined, ...iconNames] },
   },

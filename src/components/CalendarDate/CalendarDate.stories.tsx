@@ -12,6 +12,7 @@ const meta = {
   parameters: {
     docs: { description: { component: figmaDoc('달력 날짜 셀입니다. 모바일(40px)·PC 중간(66×48)·PC 큰 칸(142×130, 일정 목록 및 등록 버튼 포함)을 지원합니다.', '20054:7') } },
   },
+  argTypes: { day: { control: { type: 'number', min: 1, max: 31 } } },
   args: { day: 12, device: 'mobile', selected: false, outside: false, hasData: false },
 } satisfies Meta<typeof CalendarDate>;
 export default meta;
