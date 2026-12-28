@@ -18,7 +18,7 @@ const meta = {
       },
     },
   },
-  args: { placeholder: '플레이스 홀더', label: '', helperText: '', status: 'default', disabled: false, select: false },
+  args: { placeholder: '플레이스 홀더', label: '', helperText: '', status: 'default', disabled: false, select: false, clearable: true },
 } satisfies Meta<typeof TextField>;
 export default meta;
 type Story = StoryObj<typeof meta>;

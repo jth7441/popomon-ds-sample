@@ -13,11 +13,11 @@ const meta = {
   title: 'Components/Dropdown',
   component: Dropdown,
   parameters: {
-    layout: 'padded',
     docs: { description: { component: figmaDoc('드롭다운 메뉴입니다. Off(닫힘) · Open(열림) · More(더보기) 형태를 지원합니다.', '19991:641') } },
   },
-  args: { options, defaultValue: 'default', 'aria-label': '정렬' },
-  decorators: [(S) => <div style={{ minHeight: 220 }}><S /></div>],
+  args: { options, defaultValue: 'default', defaultOpen: false, 'aria-label': '정렬' },
+  // 목록이 펼쳐질 높이를 비워 둡니다. key는 defaultOpen을 바꾸면 바로 보이게 합니다.
+  decorators: [(S, { args }) => <div key={String(args.defaultOpen)} style={{ minHeight: 186 }}><S /></div>],
 } satisfies Meta<typeof Dropdown>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -27,5 +27,5 @@ export const Open: Story = { name: 'Open', args: { defaultOpen: true, defaultVal
 export const More: Story = {
   name: 'More',
   render: () => <MoreMenu defaultOpen items={options.slice(1)} />,
-  decorators: [(S) => <div style={{ paddingLeft: 140 }}><S /></div>],
+  decorators: [(S) => <div style={{ width: 140, textAlign: 'right' }}><S /></div>],
 };

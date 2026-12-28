@@ -23,7 +23,9 @@ const meta = {
     leftIcon: { control: 'select', options: [undefined, ...iconNames] },
     rightIcon: { control: 'select', options: [undefined, ...iconNames] },
   },
-  args: { children: '다음', variant: 'primary', buttonStyle: 'solid', size: 'L', disabled: false },
+  args: { children: '다음', variant: 'primary', buttonStyle: 'solid', size: 'L', disabled: false, fullWidth: false },
+  // fullWidth를 켜면 넓어지는 것이 보이도록 모바일 폭을 줍니다.
+  decorators: [(S, { args }) => (args.fullWidth ? <div style={{ width: 328 }}><S /></div> : <S />)],
 } satisfies Meta<typeof Button>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -69,5 +71,4 @@ export const Secondary: Story = {
 export const FullWidth: Story = {
   name: 'Full Width',
   args: { fullWidth: true, children: '신청하기' },
-  decorators: [(S) => <div style={{ width: 328 }}><S /></div>],
 };
