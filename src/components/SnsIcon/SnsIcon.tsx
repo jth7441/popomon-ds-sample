@@ -18,11 +18,13 @@ const LABEL: Record<SnsChannel, string> = {
 };
 
 export interface SnsIconProps {
+  /** 채널 종류 */
   channel: SnsChannel;
   /** false면 회색(연결 안 됨) */
   active?: boolean;
   /** 크기(px), 기본 24 */
   size?: number;
+  /** 추가 스타일 */
   className?: string;
 }
 
@@ -32,8 +34,11 @@ export function SnsIcon({ channel, active = true, size = 24, className }: SnsIco
 }
 
 export interface WishlistButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onChange'> {
+  /** 찜 상태를 코드에서 직접 정할 때 */
   active?: boolean;
+  /** 켜면 처음부터 찜한 상태로 보입니다 */
   defaultActive?: boolean;
+  /** 찜을 켜거나 껐을 때 실행할 동작 */
   onChange?: (active: boolean) => void;
 }
 
@@ -63,6 +68,7 @@ export const TOUCH_AREA_ICON = { 32: 16, 40: 20, 44: 24, 48: 24 } as const;
 export type TouchAreaSize = keyof typeof TOUCH_AREA_ICON;
 
 export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  /** 아이콘 이름 */
   icon: IconName;
   /** 화면에 안 보이는 버튼 이름(접근성) */
   label: string;
@@ -70,6 +76,7 @@ export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>
   size?: TouchAreaSize;
   /** 아이콘 크기(px). 비워 두면 터치 영역에 맞춰 16, 20, 24, 24 */
   iconSize?: number;
+  /** 아이콘 스타일. 기본은 stroke */
   variant?: IconVariant;
 }
 

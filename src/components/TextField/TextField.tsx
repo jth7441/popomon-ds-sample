@@ -13,6 +13,7 @@ export interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElemen
   select?: boolean;
   /** 입력 중 지우기 버튼 표시 (Figma state=focus) */
   clearable?: boolean;
+  /** X를 눌러 지웠을 때 실행할 동작 */
   onClear?: () => void;
 }
 

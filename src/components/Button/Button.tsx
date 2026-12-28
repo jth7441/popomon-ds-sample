@@ -19,6 +19,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   rightIcon?: IconName;
   /** 부모 너비에 맞춤 (Full Width) */
   fullWidth?: boolean;
+  /** 버튼 글자 */
   children?: ReactNode;
 }
 

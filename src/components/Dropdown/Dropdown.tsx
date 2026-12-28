@@ -8,14 +8,20 @@ export interface DropdownOption {
 }
 
 export interface DropdownProps {
+  /** 목록에 나오는 항목 */
   options: DropdownOption[];
+  /** 지금 선택된 항목을 코드에서 직접 정할 때 */
   value?: string;
   defaultValue?: string;
+  /** 항목을 골랐을 때 실행할 동작 */
   onChange?: (value: string) => void;
+  /** 아무것도 고르지 않았을 때 보이는 글자 */
   placeholder?: string;
   /** 처음부터 펼친 상태로 보여 주기(문서용) */
   defaultOpen?: boolean;
+  /** 추가 스타일 */
   className?: string;
+  /** 화면을 읽어 주는 프로그램이 읽는 이름 */
   'aria-label'?: string;
 }
 

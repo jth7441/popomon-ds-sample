@@ -17,6 +17,7 @@ export interface CampaignItemBaseProps {
   channels?: ChannelBadgeChannel[];
   /** 유형 배지 글자(방문형·구매형 등) */
   type?: string;
+  /** 캠페인 제목 */
   title: string;
   /** 설명 앞에 보라색 굵게 붙는 글자(남은 기간 등) */
   highlight?: string;
@@ -28,6 +29,7 @@ export interface CampaignItemBaseProps {
   recruitLabel?: string;
   /** 신청 인원 / 모집 인원 */
   applicants?: number;
+  /** 모집 인원 */
   capacity?: number;
   /** 실구매가 줄. 값을 넣으면 보입니다(Figma `Price`) */
   price?: { sale: number; original?: number };
@@ -35,7 +37,9 @@ export interface CampaignItemBaseProps {
   selection?: SelectionBadgeType;
   /** 해외 캠페인 국가(Figma `Global`). 비우면 숨김 */
   countries?: Country[];
+  /** 카드를 눌렀을 때 이동할 주소 */
   href?: string;
+  /** 추가 스타일 */
   className?: string;
 }
 

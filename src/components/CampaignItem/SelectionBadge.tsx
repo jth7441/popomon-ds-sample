@@ -12,6 +12,7 @@ export interface SelectionBadgeProps {
   type?: SelectionBadgeType;
   /** l 54(PC 메인·커넥트관) · m 44(모바일·추천) */
   size?: 'l' | 'm';
+  /** 추가 스타일 */
   className?: string;
 }
 

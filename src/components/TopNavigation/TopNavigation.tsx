@@ -12,12 +12,19 @@ export function Logo({ height = 30, className }: { height?: number; className?: 
 export interface NaviTopProps {
   /** 아래에 붙는 탭. 있으면 Figma type=NaviTop-Tab */
   tabs?: TabItem[];
+  /** 지금 선택된 탭을 코드에서 직접 정할 때 */
   tab?: string;
+  /** 탭을 눌렀을 때 실행할 동작 */
   onTabChange?: (v: string) => void;
+  /** 검색 아이콘을 눌렀을 때 실행할 동작 */
   onSearch?: () => void;
+  /** 메시지 아이콘을 눌렀을 때 실행할 동작 */
   onMessage?: () => void;
+  /** 알림 아이콘을 눌렀을 때 실행할 동작 */
   onAlarm?: () => void;
+  /** 전체 메뉴 아이콘을 눌렀을 때 실행할 동작 */
   onMenu?: () => void;
+  /** 추가 스타일 */
   className?: string;
 }
 

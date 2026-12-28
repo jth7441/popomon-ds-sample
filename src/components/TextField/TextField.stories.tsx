@@ -18,6 +18,7 @@ const meta = {
       },
     },
   },
+  argTypes: { placeholder: { description: '입력하기 전에 보이는 안내 글자' }, disabled: { description: '입력할 수 없는 상태' } },
   args: { placeholder: '플레이스 홀더', label: '', helperText: '', status: 'default', disabled: false, select: false, clearable: true },
 } satisfies Meta<typeof TextField>;
 export default meta;

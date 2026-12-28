@@ -4,15 +4,21 @@ import { Icon } from '../Icon/Icon';
 import { Button } from '../Button/Button';
 
 export interface BottomSheetProps {
+  /** 위쪽 제목 */
   title: ReactNode;
+  /** 시트 안에 들어갈 내용 */
   children?: ReactNode;
   /** 하단 Primary 버튼 레이블 */
   actionLabel?: string;
+  /** 하단 버튼을 눌렀을 때 실행할 동작 */
   onAction?: () => void;
+  /** 닫기(X)를 눌렀을 때 실행할 동작. 비우면 X가 없어집니다 */
   onClose?: () => void;
   /** 화면 아래에 띄우기. false면 그 자리에 그립니다(문서용) */
   modal?: boolean;
+  /** 켜면 시트가 보이고, 끄면 사라집니다 */
   open?: boolean;
+  /** 추가 스타일 */
   className?: string;
 }
 

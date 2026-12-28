@@ -5,12 +5,15 @@ import { Icon } from '../Icon/Icon';
 
 /* ---------- Toast ---------- */
 export interface ToastProps {
+  /** 안내 글자 */
   message: ReactNode;
   /** 오른쪽 버튼 글자 */
   actionLabel?: string;
   /** button 빨간 작은 버튼 (Figma type=Button) · text 글자+화살표 (Figma type=Button_Text) */
   actionType?: 'button' | 'text';
+  /** 오른쪽 버튼을 눌렀을 때 실행할 동작 */
   onAction?: () => void;
+  /** 추가 스타일 */
   className?: string;
 }
 
@@ -43,9 +46,11 @@ export function Toast({ message, actionLabel, actionType = 'button', onAction, c
 
 /* ---------- Tooltip ---------- */
 export interface TooltipProps {
+  /** 말풍선 안의 글자 */
   children: ReactNode;
   /** black 검정 말풍선 · white 흰 말풍선(그림자). 글자는 둘 다 14px */
   theme?: 'black' | 'white';
+  /** 추가 스타일 */
   className?: string;
 }
 
@@ -66,11 +71,15 @@ export function Tooltip({ children, theme = 'black', className }: TooltipProps) 
 
 /* ---------- Notification ---------- */
 export interface NotificationProps {
+  /** 위쪽 제목(앱 이름) */
   title?: string;
+  /** 오른쪽 위 시간 */
   time?: string;
+  /** 알림 내용 */
   message: ReactNode;
   /** dark 어두운 반투명 · white 밝은 반투명 */
   theme?: 'dark' | 'white';
+  /** 추가 스타일 */
   className?: string;
 }
 
@@ -105,6 +114,7 @@ export interface LoaderProps {
   label?: string;
   /** 한 프레임 시간(ms) */
   speed?: number;
+  /** 추가 스타일 */
   className?: string;
 }
 

@@ -18,7 +18,9 @@ export interface FooterProps {
   showSupportLinks?: boolean;
   /** 사업자 정보를 펼친 상태로 시작 */
   defaultOpen?: boolean;
+  /** '연결하기' 버튼을 눌렀을 때 실행할 동작 */
   onConnect?: () => void;
+  /** 추가 스타일 */
   className?: string;
 }
 

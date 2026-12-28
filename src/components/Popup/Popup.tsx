@@ -11,7 +11,9 @@ export interface PopupProps {
   confirmLabel?: string;
   /** 취소 버튼 글자. 주면 버튼 2개(Figma buttons=two) */
   cancelLabel?: string;
+  /** 확인 버튼을 눌렀을 때 실행할 동작 */
   onConfirm?: () => void;
+  /** 취소 버튼을 눌렀을 때 실행할 동작 */
   onCancel?: () => void;
   /** 오른쪽 위 닫기(X) */
   onClose?: () => void;
@@ -19,7 +21,9 @@ export interface PopupProps {
   emphasizeConfirm?: boolean;
   /** 화면 위에 띄우기. false면 그 자리에 그립니다(문서용) */
   modal?: boolean;
+  /** 켜면 팝업이 보이고, 끄면 사라집니다 */
   open?: boolean;
+  /** 추가 스타일 */
   className?: string;
 }
 

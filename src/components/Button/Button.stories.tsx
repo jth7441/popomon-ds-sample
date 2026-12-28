@@ -21,6 +21,7 @@ const meta = {
   },
   argTypes: {
     children: { control: 'text' },
+    disabled: { description: '누를 수 없는 상태' },
     leftIcon: { control: 'select', options: [undefined, ...iconNames] },
     rightIcon: { control: 'select', options: [undefined, ...iconNames] },
   },

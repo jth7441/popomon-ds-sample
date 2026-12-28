@@ -17,10 +17,13 @@ export const CATEGORIES = {
 export type Category = keyof typeof CATEGORIES;
 
 export interface CategoryIconProps {
+  /** 카테고리 종류 */
   category: Category;
   /** 선택(컬러) · 비선택(회색) */
   active?: boolean;
+  /** 크기(px), 기본 20 */
   size?: number;
+  /** 추가 스타일 */
   className?: string;
 }
 

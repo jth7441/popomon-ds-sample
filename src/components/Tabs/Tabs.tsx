@@ -46,12 +46,19 @@ export interface TabItem {
 }
 
 export interface TabGroupProps {
+  /** 탭 목록 */
   items: TabItem[];
+  /** 지금 선택된 탭을 코드에서 직접 정할 때 */
   value?: string;
+  /** 처음에 선택되어 있을 탭. 비우면 첫 번째 탭 */
   defaultValue?: string;
+  /** 탭을 눌렀을 때 실행할 동작 */
   onChange?: (value: string) => void;
+  /** flex 글자 폭 · full 균등 분할 */
   tabStyle?: 'flex' | 'full';
+  /** 추가 스타일 */
   className?: string;
+  /** 화면을 읽어 주는 프로그램이 읽는 이름 */
   'aria-label'?: string;
 }
 

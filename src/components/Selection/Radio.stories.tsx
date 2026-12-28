@@ -9,7 +9,7 @@ const meta = {
   title: 'Components/Selections/Radio',
   component: Radio,
   parameters: { docs: { description: { component: figmaDoc('여러 항목 중 하나를 선택하는 라디오 버튼입니다. 같은 `name`으로 그룹이 묶이며, 레이블 크기는 `size`로 고릅니다: PC 폼은 large(16px), 좁은 영역과 모바일은 medium(14px).', '1:40380') } } },
-  argTypes: { size: { control: 'inline-radio', options: ['large', 'medium'] }, label: { control: 'text' } },
+  argTypes: { size: { control: 'inline-radio', options: ['large', 'medium'] }, label: { control: 'text' }, disabled: { description: '선택할 수 없는 상태' }, name: { description: '묶음 이름. 이름이 같은 것끼리 하나만 선택됩니다' } },
   args: { label: '라디오버튼 레이블', size: 'medium', disabled: false, name: 'demo' },
 } satisfies Meta<typeof Radio>;
 export default meta;

@@ -29,11 +29,13 @@ export const CHANNEL_BADGE = {
 export type ChannelBadgeChannel = keyof typeof CHANNEL_BADGE;
 
 export interface ChannelBadgeProps {
+  /** 채널 종류. 종류마다 글자와 색이 정해져 있습니다 */
   channel: ChannelBadgeChannel;
   /** pc 높이 24·12px · mo 높이 18·10px */
   size?: 'pc' | 'mo';
   /** 글자 바꾸기(Default 배지 등) */
   children?: React.ReactNode;
+  /** 추가 스타일 */
   className?: string;
 }
 

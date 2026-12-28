@@ -67,7 +67,9 @@ export interface BottomNavProps {
   /** influencer · client(광고주) · logout(비로그인). Figma `userType` */
   userType?: BottomNavUserType;
   active?: NaviItemIcon;
+  /** 메뉴를 눌렀을 때 실행할 동작 */
   onChange?: (icon: NaviItemIcon) => void;
+  /** 추가 스타일 */
   className?: string;
 }
 

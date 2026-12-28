@@ -10,6 +10,7 @@ const meta = {
   title: 'Components/Chips & Badges/Chip',
   component: Chip,
   parameters: { docs: { description: { component: figmaDoc('필터·카테고리 선택용 칩(높이 40px, 완전 둥근 모서리)입니다.', '1:39105') } } },
+  argTypes: { children: { description: '칩 안의 글자' } },
   args: { children: '텍스트', kind: 'default', selected: false },
 } satisfies Meta<typeof Chip>;
 export default meta;

@@ -12,7 +12,7 @@ export interface CalendarSchedule {
 export interface CalendarDateProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   /** 날짜 숫자 */
   day: number | string;
-  /** mobile 40×40 · pcM 66×48 · pcL 142×130 */
+  /** 날짜 칸 크기. mobile 40×40 · pcM 66×48 · pcL 142×130 */
   device?: CalendarDateDevice;
   /** 선택됨 */
   selected?: boolean;

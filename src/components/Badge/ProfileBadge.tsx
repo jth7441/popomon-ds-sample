@@ -21,7 +21,9 @@ export const PROFILE_BADGE = {
 export type ProfileBadgeType = keyof typeof PROFILE_BADGE;
 
 export interface ProfileBadgeProps {
+  /** 배지 종류. 종류마다 글자와 색이 정해져 있습니다 */
   type: ProfileBadgeType;
+  /** 추가 스타일 */
   className?: string;
 }
 

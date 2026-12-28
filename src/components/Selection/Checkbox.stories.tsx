@@ -11,7 +11,7 @@ const meta = {
   parameters: {
     docs: { description: { component: figmaDoc('체크박스입니다. 형태(round · square · simple)와 상태(Default · Checked · Disabled)를 지원하며, 레이블을 비우면 아이콘만 표시합니다. 레이블 크기는 `size`로 고릅니다: PC 폼은 large(16px), 좁은 영역과 모바일은 medium(14px).', '1:40420') } },
   },
-  argTypes: { size: { control: 'inline-radio', options: ['large', 'medium'] }, label: { control: 'text' }, defaultChecked: { table: { disable: true } } },
+  argTypes: { size: { control: 'inline-radio', options: ['large', 'medium'] }, label: { control: 'text' }, disabled: { description: '선택할 수 없는 상태' }, defaultChecked: { table: { disable: true } } },
   args: { label: '체크박스 레이블', size: 'medium', shape: 'round', disabled: false, defaultChecked: false },
 } satisfies Meta<typeof Checkbox>;
 export default meta;

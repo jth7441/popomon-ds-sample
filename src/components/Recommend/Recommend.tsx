@@ -7,8 +7,9 @@ const TEXT: Record<RecommendLevel, string> = { best: '매우추천', good: '추�
 export interface RecommendProps {
   /** best 매우추천(링 100%) · good 추천(80%) · normal 보통(50%) · none 비추천(0%) */
   level: RecommendLevel;
-  /** pc 84 · mobile 60 */
+  /** 크기. pc 84 · mobile 60 */
   device?: 'pc' | 'mobile';
+  /** 추가 스타일 */
   className?: string;
 }
 
