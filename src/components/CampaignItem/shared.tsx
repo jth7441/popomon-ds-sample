@@ -27,7 +27,7 @@ export interface CampaignItemBaseProps {
   point?: number;
   /** 모집 현황 앞 글자. 기본 '신청' (예: '선착순') */
   recruitLabel?: string;
-  /** 신청 인원 / 모집 인원 */
+  /** 신청 인원 */
   applicants?: number;
   /** 모집 인원 */
   capacity?: number;
