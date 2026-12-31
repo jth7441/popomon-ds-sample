@@ -169,8 +169,8 @@ export function NaviTopPC({
               aria-expanded={m.children ? m.children === sub : undefined}
               onMouseEnter={() => setHovered(m.label)}
               onFocus={() => setHovered(m.label)}
-              className={cn('relative flex h-[38px] items-center px-[18px] whitespace-nowrap no-underline first:pl-0',
-                m.label === activeMenu ? 'text-t2 text-brand' : 'text-b2 text-text-secondary hover:text-text-primary')}
+              className={cn('relative flex h-[38px] items-center px-[18px] text-b2 whitespace-nowrap no-underline first:pl-0',
+                m.label === activeMenu ? 'font-bold text-brand' : 'text-text-secondary hover:text-text-primary')}
             >
               {m.label}
               {m.badge && (
@@ -220,8 +220,8 @@ export function NaviTopPC({
               key={s.label}
               href={s.href ?? '#'}
               aria-current={s.label === activeSubMenu ? 'page' : undefined}
-              className={cn('flex items-center text-[16px] leading-[22px] font-semibold whitespace-nowrap no-underline',
-                s.label === activeSubMenu ? 'text-brand' : 'text-text-secondary hover:text-text-primary')}
+              className={cn('flex items-center text-b2 whitespace-nowrap no-underline',
+                s.label === activeSubMenu ? 'font-bold text-brand' : 'text-text-secondary hover:text-text-primary')}
             >
               {s.label}
             </a>
