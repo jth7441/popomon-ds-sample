@@ -6,10 +6,8 @@ import { cn } from '../../lib/cn';
  */
 export const CHANNEL_BADGE = {
   Blog: { label: '블로그', bg: '#dafde3', fg: '#06be34' },
-  'Blog+Receipt': { label: '블로그 + 영수증리뷰', bg: '#dafde3', fg: '#06be34' },
   Clip: { label: '클립', bg: '#dafde3', fg: '#06be34' },
   Instagram: { label: '인스타그램', bg: '#ffe0f9', fg: '#c340a6' },
-  'Instagram+ReceiptReview': { label: '인스타그램 + 영수증리뷰', bg: '#ffe0f9', fg: '#c340a6' },
   Reels: { label: '릴스', bg: '#ffe0f9', fg: '#c340a6' },
   YouTube: { label: '유튜브', bg: '#ffe2e2', fg: '#f95b5b' },
   Shorts: { label: '쇼츠', bg: '#ffe2e2', fg: '#f95b5b' },
