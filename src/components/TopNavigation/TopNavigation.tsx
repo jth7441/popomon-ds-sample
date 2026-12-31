@@ -185,7 +185,7 @@ export function NaviTopPC({
       </div>
       {/* 화면이 좁으면 검색창만 줄고, 로그인·이름은 줄바꿈되지 않습니다. */}
       <div className={cn('flex h-10 min-w-0 items-center', who !== 'Logout' && 'gap-5')}>
-        <div className="flex min-w-0 items-start gap-2">
+        <div className="flex h-9 min-w-0 items-start gap-2 pt-1.5">
           <label className="relative flex h-[30px] w-[321px] min-w-0 items-start border-b-[1.5px] border-gray-700">
             <span className="sr-only">검색</span>
             <input className="mt-0.5 h-5 min-w-0 flex-1 bg-transparent pl-2.5 text-b3 text-text-primary outline-none placeholder:text-text-primary" placeholder={searchPlaceholder} />
