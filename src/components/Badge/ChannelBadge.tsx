@@ -44,10 +44,11 @@ export function ChannelBadge({ channel, size = 'pc', children, className }: Chan
     <span
       style={{ background: c.bg, color: c.fg }}
       className={cn(
-        'inline-flex shrink-0 items-center px-1 font-sans whitespace-nowrap',
+        'inline-flex shrink-0 items-center font-sans whitespace-nowrap',
         size === 'pc' ? 'h-6 text-[12px] leading-4 font-semibold' : 'h-[18px] text-c4',
         size === 'pc' && !c.sharp ? 'rounded-4' : 'rounded-2',
-        c.border && 'border border-border-default',
+        // 테두리가 있으면 여백에서 1px을 빼서 폭을 Figma와 맞춥니다
+        c.border ? 'border border-border-default px-[3px]' : 'px-1',
         className,
       )}
     >

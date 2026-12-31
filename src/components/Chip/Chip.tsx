@@ -8,7 +8,8 @@ export interface ChipProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   selected?: boolean;
 }
 
-/** 필터·카테고리 선택 칩(높이 40). Figma `Chip`(1:39105) */
+/** 필터·카테고리 선택 칩(높이 40). Figma `Chip`(1:39105)
+ * 좌우 여백은 테두리 1px을 포함해 16px입니다. */
 export function Chip({ kind = 'default', selected, className, children, ...rest }: ChipProps) {
   const iconColor = selected ? undefined : 'text-icon-secondary';
   return (
@@ -16,7 +17,7 @@ export function Chip({ kind = 'default', selected, className, children, ...rest 
       type="button"
       aria-pressed={selected}
       className={cn(
-        'inline-flex h-10 shrink-0 items-center gap-1 rounded-full border bg-bg-white px-4 font-sans text-b3 whitespace-nowrap',
+        'inline-flex h-10 shrink-0 items-center gap-1 rounded-full border bg-bg-white px-[15px] font-sans text-b3 whitespace-nowrap',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand',
         selected ? 'border-border-active text-brand' : 'border-border-default text-text-primary hover:border-border-secondary',
         className,
