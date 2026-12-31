@@ -32,7 +32,7 @@ export interface NaviTopProps {
 export function NaviTop({ tabs, tab, onTabChange, onSearch, onMessage, onAlarm, onMenu, className }: NaviTopProps) {
   return (
     <header className={cn('w-[360px] max-w-full bg-white font-sans', className)}>
-      <div className={cn('flex justify-between pr-2', tabs ? 'h-[57px] items-start pt-[9px] pl-5' : 'h-16 items-center pl-4')}>
+      <div className={cn('flex justify-between pr-2', tabs ? 'h-[57px] items-start pt-[9px] pl-5' : 'h-16 items-center pl-[21px]')}>
         <a href="/" aria-label="포포몬 홈" className={cn('flex', tabs && 'pt-1')}>
           <Logo />
         </a>
@@ -43,7 +43,7 @@ export function NaviTop({ tabs, tab, onTabChange, onSearch, onMessage, onAlarm, 
           <IconButton size={40} iconSize={24} icon="menu" label="전체 메뉴" onClick={onMenu} />
         </nav>
       </div>
-      {tabs && <TabGroup items={tabs} value={tab} onChange={onTabChange} aria-label="카테고리" />}
+      {tabs && <TabGroup items={tabs} value={tab} onChange={onTabChange} aria-label="카테고리" className="shadow-[inset_0_-1px_0_var(--color-border-default)]" />}
     </header>
   );
 }
