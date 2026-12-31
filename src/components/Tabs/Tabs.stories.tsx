@@ -30,8 +30,8 @@ export const Counts: Story = {
       cols={['flex', 'full']}
       rows={[2, 3, 4, 5].map((n) => [
         `${n}개`,
-        <div className="w-[340px] border border-border-default"><TabGroup items={items.slice(0, n)} /></div>,
-        <div className="w-[340px] border border-border-default"><TabGroup tabStyle="full" items={items.slice(0, n)} /></div>,
+        <div className="w-[362px] border border-border-default"><TabGroup items={items.slice(0, n)} /></div>,
+        <div className="w-[362px] border border-border-default"><TabGroup tabStyle="full" items={items.slice(0, n)} /></div>,
       ])}
     />
   ),

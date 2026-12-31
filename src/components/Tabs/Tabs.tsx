@@ -67,7 +67,7 @@ export function TabGroup({ items, value, defaultValue, onChange, tabStyle = 'fle
   const [own, setOwn] = useState(defaultValue ?? items[0]?.value);
   const cur = value ?? own;
   return (
-    <div role="tablist" aria-label={aria['aria-label']} className={cn('flex h-[38px] w-full overflow-x-auto bg-bg-white', tabStyle === 'flex' && 'pl-5', className)}>
+    <div role="tablist" aria-label={aria['aria-label']} className={cn('flex h-[38px] w-full overflow-x-auto bg-bg-white [scrollbar-width:none] [&::-webkit-scrollbar]:hidden', tabStyle === 'flex' && 'pl-5', className)}>
       {items.map((it, i) => (
         <Tab
           key={it.value}
