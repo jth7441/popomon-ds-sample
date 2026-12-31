@@ -207,7 +207,7 @@ export function NaviTopPC({
             )}
             <span className="flex items-center">
               {name}
-              <span className="flex size-6 items-center justify-center text-icon-secondary"><Icon name="dropdown" variant="filled" size={16} /></span>
+              <Icon name="dropdown" variant="filled" className="text-icon-secondary" />
             </span>
           </button>
         )}

@@ -24,13 +24,6 @@ for v in F['5884:65697']['v']:
 # 로더 프레임
 for v in F['5775:64143']['v']:
     add('5775:64143',{'file':f"loader/frame-{v['a']['frame']}.svg",'gid':mj(v['n']),'rect':v['r']})
-# 하단 내비 아이콘 (Active 변형에서 24x24 영역)
-for v in F['19606:633']['v']:
-    a=v['a']
-    if a['state']!='Active' or a['noti']!='false': continue
-    x,y,w,h=v['r']; add('19606:633',{'file':f"navi/{a['icon']}.svg",'rect':[x+24,y+12,24,24],'mono':True})
-tb=V('19606:633','icon=Toolbox, state=Default, noti=false'); x,y,w,h=tb['r']
-add('19606:633',{'file':'navi/Toolbox.svg','rect':[x+24,y+12,24,24],'mono':True})
 # 로고 (NaviTop)
 v=V('1:40198','type=NaviTop'); x,y,w,h=v['r']; add('1:40198',{'file':'brand/popomon-logo.svg','rect':[x+8,y+8,140,48]})
 # 프로필 배지 아이콘

@@ -1,6 +1,6 @@
 import type { ButtonHTMLAttributes } from 'react';
 import { cn } from '../../lib/cn';
-import { Graphic } from '../../lib/Graphic';
+import { Icon, type IconName } from '../Icon/Icon';
 
 export const NAVI_ITEMS = {
   Home: '홈',
@@ -15,6 +15,20 @@ export const NAVI_ITEMS = {
   Toolbox: '툴박스',
 } as const;
 export type NaviItemIcon = keyof typeof NAVI_ITEMS;
+
+/** 메뉴마다 쓰는 아이콘(모두 filled). Figma `NaviItemMO`·`NaviItemPC`와 같습니다. */
+const NAVI_ICONS: Record<NaviItemIcon, IconName> = {
+  Home: 'home',
+  Search_Campaign: 'campaign',
+  Search_Influencer: 'performersearch',
+  Influencer_Folder: 'campaignmanagement',
+  Client_Folder: 'campaignmanagement',
+  Chat: 'chatting',
+  Login: 'mypage',
+  MyProfile: 'mypage',
+  Add_Campaign: 'AddCampaign',
+  Toolbox: 'Toolbox',
+};
 
 export interface NaviItemProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   icon: NaviItemIcon;
@@ -43,7 +57,7 @@ export function NaviItem({ icon, label, active, noti, device = 'mobile', classNa
       {...rest}
     >
       <span className="relative">
-        <Graphic name={`navi/${icon}`} />
+        <Icon name={NAVI_ICONS[icon]} variant="filled" />
         {!!noti && (
           <span className="absolute -top-px -right-[5px] flex size-[11px] items-center justify-center rounded-full bg-orange-noti text-[8px] leading-none text-white">
             {noti > 9 ? '9+' : noti}
