@@ -24,7 +24,7 @@ export function Tab({ selected, tabStyle = 'flex', count, noti, children, classN
         'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand',
         tabStyle === 'flex' ? 'px-[18px]' : 'flex-1 px-0',
         selected ? 'text-text-primary' : 'text-text-secondary hover:text-text-primary',
-        tabStyle === 'full' && (selected ? 'shadow-[inset_0_-2px_0_var(--color-text-primary)]' : 'shadow-[inset_0_-2px_0_var(--color-border-default)]'),
+        tabStyle === 'full' && (selected ? 'shadow-[inset_0_-2px_0_var(--color-text-primary)]' : 'shadow-[inset_0_-1px_0_var(--color-border-default)]'),
         className,
       )}
       {...rest}
