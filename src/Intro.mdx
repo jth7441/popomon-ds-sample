@@ -80,9 +80,3 @@ import '@popomon/ui/styles/index.css';
 - 로고·SNS·카테고리·결제 로고 같은 그림은 Figma에서 그대로 추출한 SVG입니다(`src/assets/graphics`).
 - 아이콘 142종은 `src/assets/icons/stroke`와 `src/assets/icons/filled`에 있습니다(Figma `Icons/<이름>` 세트의 `style=Stroke|Filled`).
 - `<Icon name="home" variant="filled" />`처럼 고르고, 색은 `className="text-brand"`나 `color`로 바꿉니다.
-
-## 알아 둘 점
-
-- 채널 배지·프로필 배지의 브랜드 색은 Figma에 변수가 없어 컴포넌트 안에 값으로 들어 있습니다(`CHANNEL_BADGE`, `PROFILE_BADGE`).
-- 버튼 아이콘 크기(M 20 · S/XS 16)는 Figma에 L(24)만 있어 비율로 정했습니다.
-- `NaviTopPC`의 프로필 사진은 `avatarSrc`로 넣고, 없으면 이름 첫 글자로 표시됩니다.

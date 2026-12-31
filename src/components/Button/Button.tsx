@@ -24,10 +24,18 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const sizeCls: Record<ButtonSize, string> = {
-  L: 'h-12 px-4 py-3 gap-1 text-b2',
-  M: 'h-10 px-4 py-2.5 gap-1 text-b3',
-  S: 'h-8 px-3.5 py-1.5 gap-0.5 text-b3',
-  XS: 'h-6 px-2 py-1 gap-0.5 text-c1',
+  L: 'h-12 py-3 text-b2',
+  M: 'h-10 py-2.5 gap-0.5 text-b3',
+  S: 'h-8 py-1.5 gap-0.5 text-b3',
+  XS: 'h-6 py-1 gap-0.5 text-c1',
+};
+/**
+ * 좌우 여백 [글자만, 아이콘 포함]. Figma처럼 M·S는 아이콘이 있으면 2px 줄어듭니다.
+ * Figma 버튼의 테두리는 폭에 포함되지 않으므로(Excluded), 테두리가 있으면 1px을 뺍니다.
+ */
+const padCls: Record<'plain' | 'border', Record<ButtonSize, [string, string]>> = {
+  plain: { L: ['px-4', 'px-4'], M: ['px-4', 'px-3.5'], S: ['px-3.5', 'px-3'], XS: ['px-2', 'px-2'] },
+  border: { L: ['px-[15px]', 'px-[15px]'], M: ['px-[15px]', 'px-[13px]'], S: ['px-[13px]', 'px-[11px]'], XS: ['px-[7px]', 'px-[7px]'] },
 };
 const iconSize: Record<ButtonSize, number> = { L: 24, M: 20, S: 16, XS: 16 };
 
@@ -60,6 +68,7 @@ export function Button({
   type = 'button',
   ...rest
 }: ButtonProps) {
+  const edge = variant === 'primary' && buttonStyle === 'solid' ? 'plain' : 'border';
   return (
     <button
       type={type}
@@ -68,6 +77,7 @@ export function Button({
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand',
         'hover:state-hover active:state-pressed disabled:cursor-not-allowed disabled:bg-none',
         sizeCls[size],
+        padCls[edge][size][leftIcon || rightIcon ? 1 : 0],
         toneCls[variant][buttonStyle],
         fullWidth && 'w-full',
         className,
