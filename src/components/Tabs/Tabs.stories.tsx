@@ -50,7 +50,7 @@ export const SingleTab: Story = {
 };
 export const Segmented: Story = {
   name: 'SegmentedControl',
-  parameters: docsOnly("<SegmentedControl aria-label=\"보기\" items={[{ value: 'a', label: 'TAB' }, { value: 'b', label: 'TAB' }]} />", figmaDoc('2~4칸으로 구성된 세그먼트 컨트롤(320×48)입니다.', '1:38993')),
+  parameters: docsOnly("<SegmentedControl aria-label=\"보기\" items={[{ value: 'a', label: 'TAB' }, { value: 'b', label: 'TAB' }]} />", figmaDoc('2~4칸으로 구성된 세그먼트 컨트롤(328×48)입니다.', '1:38993')),
   render: () => (
     <DocTable
       rows={[2, 3, 4].map((n) => [`${n}칸`, <SegmentedControl aria-label="보기" items={Array.from({ length: n }, (_, i) => ({ value: String(i), label: 'TAB' }))} />])}

@@ -59,7 +59,7 @@ export function Dropdown({ options, value, defaultValue, onChange, placeholder =
         aria-label={aria['aria-label']}
         onClick={() => setOpen((o) => !o)}
         className={cn(
-          'flex h-12 w-full items-center justify-between gap-1 rounded-4 border border-border-default bg-bg-white px-4 py-3 text-b2 text-text-primary',
+          'flex h-12 w-full items-center justify-between gap-1 rounded-4 border border-border-default bg-bg-white px-[15px] py-3 text-b2 text-text-primary',
           open && 'invisible',
         )}
       >
@@ -83,7 +83,8 @@ export function Dropdown({ options, value, defaultValue, onChange, placeholder =
                 onClick={() => pick(o.value)}
                 onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && pick(o.value)}
                 className={cn(
-                  'flex h-[46px] cursor-pointer items-center border-b border-border-default px-4 text-b2 last:border-b-0',
+                  // Figma는 46px 칸의 테두리가 1px씩 겹칩니다. 여기서는 선을 한 번만 그려 같은 높이로 맞춥니다
+                  'flex h-[45px] cursor-pointer items-center border-b border-border-default px-[15px] text-b2 last:h-11 last:border-b-0',
                   on ? 'bg-purple-50 font-bold text-purple-700' : 'text-text-secondary hover:bg-bg-gray',
                 )}
               >

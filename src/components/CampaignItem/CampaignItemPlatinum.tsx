@@ -28,11 +28,12 @@ export function CampaignItemPlatinum({
   href = '#',
   className,
 }: CampaignItemPlatinumProps) {
+  // 여백은 테두리 2px을 포함해 PC 16px, 모바일 12px입니다
   const box = 'flex flex-col rounded-8 border-2 border-gray-250 bg-bg-white font-sans text-text-primary no-underline';
 
   if (platform === 'pc') {
     return (
-      <a href={href} className={cn(box, 'w-[435px] gap-4 p-4', className)}>
+      <a href={href} className={cn(box, 'w-[435px] gap-4 p-3.5', className)}>
         <span className="flex items-center justify-between gap-4">
           <span className="flex h-[152px] min-w-0 flex-1 flex-col justify-between">
             <span className="flex flex-col gap-2">
@@ -59,7 +60,7 @@ export function CampaignItemPlatinum({
   }
 
   return (
-    <a href={href} className={cn(box, 'w-[328px] p-3', className)}>
+    <a href={href} className={cn(box, 'w-[328px] p-2.5', className)}>
       <span className="flex gap-2">
         <span className="flex min-w-0 flex-1 flex-col justify-between gap-2">
           <span className="flex flex-col gap-1">

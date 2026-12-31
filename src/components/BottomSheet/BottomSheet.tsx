@@ -29,7 +29,7 @@ export function BottomSheet({ title, children, actionLabel, onAction, onClose, m
     <section role={modal ? 'dialog' : undefined} aria-modal={modal || undefined} aria-label={typeof title === 'string' ? title : undefined}
       className={cn('flex w-[360px] max-w-full flex-col rounded-t-[20px] bg-white font-sans', className)}>
       <header className="flex h-[60px] items-start justify-between px-5 pt-5">
-        <h2 className="text-t1 text-gray-650">{title}</h2>
+        <h2 className="text-t1 leading-5 text-gray-650">{title}</h2>
         {onClose && (
           <button type="button" aria-label="닫기" onClick={onClose} className="text-text-secondary">
             <Icon name="close" size={20} />
@@ -38,7 +38,7 @@ export function BottomSheet({ title, children, actionLabel, onAction, onClose, m
       </header>
       <div className="min-h-[171px] px-5">{children}</div>
       {actionLabel && (
-        <footer className="px-5 pt-2 pb-3">
+        <footer className="flex h-[91px] flex-col justify-center px-5 pt-2 pb-3">
           <Button fullWidth onClick={onAction}>{actionLabel}</Button>
         </footer>
       )}

@@ -105,7 +105,7 @@ export function SegmentedControl({ items, value, defaultValue, onChange, classNa
   const [own, setOwn] = useState(defaultValue ?? items[0]?.value);
   const cur = value ?? own;
   return (
-    <div role="tablist" aria-label={aria['aria-label']} className={cn('flex w-[320px] max-w-full', className)}>
+    <div role="tablist" aria-label={aria['aria-label']} className={cn('flex w-[328px] max-w-full', className)}>
       {items.map((it, i) => {
         const on = it.value === cur;
         return (

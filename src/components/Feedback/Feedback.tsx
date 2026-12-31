@@ -24,7 +24,7 @@ export function Toast({ message, actionLabel, actionType = 'button', onAction, c
       role="status"
       aria-live="polite"
       className={cn(
-        'flex min-h-[52px] w-[328px] max-w-full items-center gap-2 overflow-hidden rounded-4 border border-red-warning bg-bg-red-warning p-4 font-sans shadow-[0_0_7px_rgb(0_0_0/0.25)]',
+        'flex min-h-[52px] w-[328px] max-w-full items-center gap-2 overflow-hidden rounded-4 border border-red-warning bg-bg-red-warning p-[15px] font-sans shadow-[0_0_7px_rgb(0_0_0/0.25)]',
         className,
       )}
     >

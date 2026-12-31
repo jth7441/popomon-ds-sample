@@ -34,8 +34,8 @@ export function NaviItem({ icon, label, active, noti, device = 'mobile', classNa
       type="button"
       aria-current={active ? 'page' : undefined}
       className={cn(
-        'relative flex h-16 flex-col items-center bg-bg-white font-sans',
-        device === 'pc' ? 'w-24 pt-[11px] text-c2' : 'min-w-[72px] flex-1 pt-3 text-[11px] leading-4',
+        'relative flex h-16 flex-col items-center border-t bg-bg-white pt-[11px] font-sans',
+        device === 'pc' ? 'w-24 border-border-default text-c2' : 'min-w-[72px] flex-1 border-border-secondary text-[11px] leading-4',
         active ? 'text-purple-700' : 'text-text-secondary',
         'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand',
         className,
@@ -77,7 +77,7 @@ export interface BottomNavProps {
 export function BottomNav({ userType = 'influencer', active = 'Home', onChange, className }: BottomNavProps) {
   const items = SETS[userType === 'guest' ? 'logout' : userType];
   return (
-    <nav aria-label="주요 메뉴" className={cn('flex w-[375px] max-w-full border-t border-border-default bg-bg-white', className)}>
+    <nav aria-label="주요 메뉴" className={cn('flex w-[375px] max-w-full bg-bg-white', className)}>
       {items.map(({ icon, label }) => (
         <NaviItem key={icon} icon={icon} label={label} active={icon === active} onClick={() => onChange?.(icon)} />
       ))}
