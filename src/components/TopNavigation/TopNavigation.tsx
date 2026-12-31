@@ -32,8 +32,8 @@ export interface NaviTopProps {
 export function NaviTop({ tabs, tab, onTabChange, onSearch, onMessage, onAlarm, onMenu, className }: NaviTopProps) {
   return (
     <header className={cn('w-[360px] max-w-full bg-white font-sans', className)}>
-      <div className={cn('flex items-center justify-between pr-2 pl-4', tabs ? 'h-[57px] pt-[9px] pl-5' : 'h-16')}>
-        <a href="/" aria-label="포포몬 홈" className="flex">
+      <div className={cn('flex justify-between pr-2', tabs ? 'h-[57px] items-start pt-[9px] pl-5' : 'h-16 items-center pl-4')}>
+        <a href="/" aria-label="포포몬 홈" className={cn('flex', tabs && 'pt-1')}>
           <Logo />
         </a>
         <nav className="flex">
@@ -65,7 +65,7 @@ export interface PageHeaderProps {
 /** 모바일 페이지 제목 바(높이 57). Figma `PageHeader`(1:40241) */
 export function PageHeader({ title, onBack, actions = [], className }: PageHeaderProps) {
   return (
-    <header className={cn('relative flex h-[57px] w-[360px] max-w-full items-center justify-between bg-white px-2 pt-[9px] font-sans', className)}>
+    <header className={cn('relative flex h-[57px] w-[360px] max-w-full items-start justify-between bg-white px-2 pt-[9px] font-sans', className)}>
       <h1 className="pointer-events-none absolute inset-x-0 top-4 truncate px-24 text-center text-t1 text-text-primary">{title}</h1>
       <IconButton size={40} iconSize={24} icon="arrow-back" label="뒤로 가기" onClick={onBack} />
       <div className="flex">
@@ -174,9 +174,9 @@ export function NaviTopPC({
             >
               {m.label}
               {m.badge && (
-                <span className="absolute top-[39px] left-1/2 z-20 flex -translate-x-1/2 flex-col items-center drop-shadow-[0_0_3.5px_rgb(0_0_0/0.25)]">
+                <span className="absolute top-[38px] left-1/2 z-20 flex -translate-x-1/2 flex-col items-center drop-shadow-[0_0_3.5px_rgb(0_0_0/0.25)]">
                   <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden><path d="M5 0l5 6H0z" fill="#ff5894" /></svg>
-                  <span className="rounded-4 bg-[#ff5894] px-2.5 py-1 text-[12px] leading-4 font-semibold whitespace-nowrap text-white">{m.badge}</span>
+                  <span className="-mt-px rounded-4 bg-[#ff5894] px-2.5 py-1 text-[12px] leading-4 font-semibold whitespace-nowrap text-white">{m.badge}</span>
                 </span>
               )}
             </a>
@@ -184,27 +184,31 @@ export function NaviTopPC({
         </nav>
       </div>
       {/* 화면이 좁으면 검색창만 줄고, 로그인·이름은 줄바꿈되지 않습니다. */}
-      <div className="flex min-w-0 items-center gap-5">
-        <label className="relative flex h-[30px] w-[320px] min-w-0 items-start border-b-[1.5px] border-gray-700">
-          <span className="sr-only">검색</span>
-          <input className="h-5 min-w-0 flex-1 bg-transparent pl-2.5 text-b3 text-text-primary outline-none placeholder:text-text-primary" placeholder={searchPlaceholder} />
-          <Icon name="search" className="shrink-0 text-icon-secondary" />
-        </label>
-        <button type="button" aria-label="알림" className="shrink-0 text-icon-secondary"><Icon name="alarm_On" /></button>
+      <div className={cn('flex h-10 min-w-0 items-center', who !== 'Logout' && 'gap-5')}>
+        <div className="flex min-w-0 items-start gap-2">
+          <label className="relative flex h-[30px] w-[321px] min-w-0 items-start border-b-[1.5px] border-gray-700">
+            <span className="sr-only">검색</span>
+            <input className="mt-0.5 h-5 min-w-0 flex-1 bg-transparent pl-2.5 text-b3 text-text-primary outline-none placeholder:text-text-primary" placeholder={searchPlaceholder} />
+            <Icon name="search" className="shrink-0 text-icon-secondary" />
+          </label>
+          <button type="button" aria-label="알림" className="shrink-0 text-icon-secondary"><Icon name="alarm_On" /></button>
+        </div>
         {who === 'Logout' ? (
-          <span className="flex shrink-0 gap-4 px-4 text-b3 whitespace-nowrap text-black">
+          <span className="mr-4 flex shrink-0 gap-4 px-4 text-b3 whitespace-nowrap text-black">
             <a href="#" className="no-underline text-inherit">로그인</a>
             <a href="#" className="no-underline text-inherit">회원가입</a>
           </span>
         ) : (
-          <button type="button" className="flex h-10 shrink-0 items-center gap-2 rounded-[20px] p-1 text-b3 font-bold whitespace-nowrap text-text-primary hover:bg-bg-gray">
+          <button type="button" className="flex h-10 shrink-0 items-center gap-2 rounded-[20px] p-1 text-[16px] leading-[22px] font-bold whitespace-nowrap text-text-primary hover:bg-bg-gray">
             {avatarSrc ? (
               <img src={avatarSrc} alt="" className="size-8 rounded-full object-cover" />
             ) : (
               <span className="flex size-8 items-center justify-center rounded-full bg-yellow-200 text-c2 text-text-primary">{name.slice(0, 1)}</span>
             )}
-            {name}
-            <Icon name="dropdown" size={16} className="text-icon-secondary" />
+            <span className="flex items-center">
+              {name}
+              <span className="flex size-6 items-center justify-center text-icon-secondary"><Icon name="dropdown" variant="filled" size={16} /></span>
+            </span>
           </button>
         )}
         <button type="button" aria-label="전체 메뉴" className="shrink-0 text-icon-secondary"><Icon name="menu" /></button>
@@ -216,8 +220,8 @@ export function NaviTopPC({
               key={s.label}
               href={s.href ?? '#'}
               aria-current={s.label === activeSubMenu ? 'page' : undefined}
-              className={cn('flex items-center text-[16px] leading-[22px] whitespace-nowrap no-underline',
-                s.label === activeSubMenu ? 'font-semibold text-brand' : 'font-normal text-text-secondary hover:text-text-primary')}
+              className={cn('flex items-center text-[16px] leading-[22px] font-semibold whitespace-nowrap no-underline',
+                s.label === activeSubMenu ? 'text-brand' : 'text-text-secondary hover:text-text-primary')}
             >
               {s.label}
             </a>

@@ -71,11 +71,11 @@ export function Popup({
       <div className="flex h-[60px] border-t border-border-default">
         {two && (
           <>
-            <button type="button" onClick={onCancel} className="flex-1 text-t2 text-text-primary hover:bg-bg-gray">{cancelLabel}</button>
+            <button type="button" onClick={onCancel} className="flex-1 text-[16px] leading-[22px] font-semibold text-text-primary hover:bg-bg-gray">{cancelLabel}</button>
             <span className="my-0 w-px bg-border-default" />
           </>
         )}
-        <button type="button" onClick={onConfirm} className={cn('flex-1 text-t2 hover:bg-bg-gray', strong ? 'text-purple-700' : 'text-text-primary')}>
+        <button type="button" onClick={onConfirm} className={cn('flex-1 text-[16px] leading-[22px] font-semibold hover:bg-bg-gray', strong ? 'text-purple-700' : 'text-text-primary')}>
           {confirmLabel}
         </button>
       </div>

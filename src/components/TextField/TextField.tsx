@@ -43,7 +43,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
       )}
       <div
         className={cn(
-          'flex h-12 items-center gap-2 rounded-4 border p-3',
+          'flex h-12 items-center gap-2 rounded-4 border px-[11px]',
           disabled ? 'border-border-default bg-bg-gray' : 'bg-bg-white',
           !disabled && status === 'error' && 'border-red-warning',
           !disabled && status === 'success' && 'border-green-positive',

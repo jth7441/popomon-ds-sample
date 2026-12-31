@@ -20,7 +20,7 @@ export function Tab({ selected, tabStyle = 'flex', count, noti, children, classN
       role="tab"
       aria-selected={selected}
       className={cn(
-        'relative inline-flex h-[38px] shrink-0 items-center justify-center font-sans text-t2 whitespace-nowrap',
+        'relative inline-flex h-[38px] shrink-0 items-center justify-center font-sans text-[16px] leading-[22px] font-semibold whitespace-nowrap',
         'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand',
         tabStyle === 'flex' ? 'px-[18px]' : 'flex-1 px-0',
         selected ? 'text-text-primary' : 'text-text-secondary hover:text-text-primary',

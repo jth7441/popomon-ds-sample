@@ -42,16 +42,17 @@ export function CalendarDate({
     return (
       <div
         className={cn(
-          'group relative flex h-[130px] w-[142px] flex-col gap-4 rounded-4 border bg-bg-white p-2 font-sans',
-          selected ? 'border-2 border-brand p-[7px]' : outside ? 'border-gray-150' : 'border-border-default',
+          'group relative flex h-[130px] w-[142px] flex-col gap-2 bg-bg-white font-sans',
+          selected ? 'rounded-4 border-2 border-brand p-1.5' : 'border border-gray-150 p-[7px]',
+          !selected && !outside && onAddSchedule && 'hover:rounded-4 hover:border-border-default',
           className,
         )}
       >
         <div className="flex justify-end">
           <span
             className={cn(
-              'rounded-4 px-1 text-b2',
-              selected ? 'bg-brand font-bold text-text-white' : outside ? 'text-text-tertiary' : 'text-text-primary',
+              'text-b2',
+              selected ? 'flex h-[22px] items-center rounded-4 bg-brand px-1 font-bold text-text-white' : outside ? 'text-text-tertiary' : 'text-text-primary',
             )}
           >
             {day}일
@@ -92,8 +93,8 @@ export function CalendarDate({
       aria-pressed={selected}
       disabled={outside}
       className={cn(
-        'relative flex flex-col items-center justify-center font-sans',
-        pc ? 'h-12 w-[66px] text-b2' : 'size-10 text-b3',
+        'relative flex flex-col items-center font-sans',
+        pc ? 'h-12 w-[66px] justify-start pt-2 text-b2' : 'size-10 justify-center text-b3',
         selected ? 'bg-brand text-text-white' : 'bg-bg-white',
         !selected && (outside ? 'text-text-tertiary' : 'text-text-primary hover:bg-bg-gray'),
         className,

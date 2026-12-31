@@ -23,7 +23,7 @@ export interface NaviItemProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   active?: boolean;
   /** 알림 숫자. 0이나 비우면 숨김 */
   noti?: number;
-  /** mobile 72×64 (11px) · pc 96×64 (12px Bold) */
+  /** mobile 72×64 (11px) · pc 96×64 (12px) */
   device?: 'mobile' | 'pc';
 }
 
@@ -35,7 +35,7 @@ export function NaviItem({ icon, label, active, noti, device = 'mobile', classNa
       aria-current={active ? 'page' : undefined}
       className={cn(
         'relative flex h-16 flex-col items-center border-t bg-bg-white pt-[11px] font-sans',
-        device === 'pc' ? 'w-24 border-border-default text-c2' : 'min-w-[72px] flex-1 border-border-secondary text-[11px] leading-4',
+        device === 'pc' ? 'w-24 border-border-default text-c1' : 'min-w-[72px] flex-1 border-border-secondary text-[11px] leading-4',
         active ? 'text-purple-700' : 'text-text-secondary',
         'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand',
         className,
