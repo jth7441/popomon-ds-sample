@@ -20,7 +20,7 @@ export type NaviItemIcon = keyof typeof NAVI_ITEMS;
 const NAVI_ICONS: Record<NaviItemIcon, IconName> = {
   Home: 'home',
   Search_Campaign: 'campaign',
-  Search_Influencer: 'performersearch',
+  Search_Influencer: 'Search_Influencer',
   Influencer_Folder: 'campaignmanagement',
   Client_Folder: 'campaignmanagement',
   Chat: 'chatting',
