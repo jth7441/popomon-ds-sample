@@ -20,19 +20,19 @@ export function Tab({ selected, tabStyle = 'flex', count, noti, children, classN
       role="tab"
       aria-selected={selected}
       className={cn(
-        'relative inline-flex h-[38px] shrink-0 items-center justify-center font-sans text-[16px] leading-[22px] font-semibold whitespace-nowrap',
+        'relative inline-flex h-[38px] shrink-0 items-center justify-center font-sans whitespace-nowrap',
         'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand',
         tabStyle === 'flex' ? 'px-[18px]' : 'flex-1 px-0',
-        selected ? 'text-text-primary' : 'text-text-secondary hover:text-text-primary',
+        selected ? 'text-t2 text-text-primary' : 'text-b2 text-text-secondary hover:text-text-primary',
         tabStyle === 'full' && (selected ? 'shadow-[inset_0_-2px_0_var(--color-text-primary)]' : 'shadow-[inset_0_-1px_0_var(--color-border-default)]'),
         className,
       )}
       {...rest}
     >
-      <span className={cn('relative py-2', selected && tabStyle === 'flex' && 'shadow-[inset_0_-2px_0_var(--color-text-primary)]')}>
+      <span className={cn('relative py-[7px]', selected && tabStyle === 'flex' && 'shadow-[inset_0_-2px_0_var(--color-text-primary)]')}>
         {children}
         {count !== undefined && ` ${count}`}
-        {noti && <i aria-label="새 소식" className="absolute top-2 -right-1 size-[3px] rounded-full bg-orange-noti" />}
+        {noti && <i aria-label="새 소식" className="absolute top-[7px] -right-1 size-[3px] rounded-full bg-orange-noti" />}
       </span>
     </button>
   );

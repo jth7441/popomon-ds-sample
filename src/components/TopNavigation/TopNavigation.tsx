@@ -169,8 +169,8 @@ export function NaviTopPC({
               aria-expanded={m.children ? m.children === sub : undefined}
               onMouseEnter={() => setHovered(m.label)}
               onFocus={() => setHovered(m.label)}
-              className={cn('relative flex h-[38px] items-center px-[18px] text-[16px] leading-[22px] font-semibold whitespace-nowrap no-underline first:pl-0',
-                m.label === activeMenu ? 'text-brand' : 'text-text-secondary hover:text-text-primary')}
+              className={cn('relative flex h-[38px] items-center px-[18px] whitespace-nowrap no-underline first:pl-0',
+                m.label === activeMenu ? 'text-t2 text-brand' : 'text-b2 text-text-secondary hover:text-text-primary')}
             >
               {m.label}
               {m.badge && (
